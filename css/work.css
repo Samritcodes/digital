@@ -2,7 +2,7 @@
 /* ==========================================================================
    SARGNEXUS Digital — Section 4 · Selected Work
    Filterable chips · Posters (lightbox) · Videos (9:16 slider + Drive modal)
-   Video Testimonials · Digital Experiences · 4 Campaigns · Marquees
+   Digital Experiences · 4 Campaigns · Marquees
    All colors from css/tokens.css. Zero hardcoded hex.
    ========================================================================== */
 
@@ -328,35 +328,11 @@
   color: var(--ink-light-3);
 }
 
-/* ── 3. Video Testimonials placeholder ────────────────────────────────── */
-.testi-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 32px;
-  border-radius: 16px;
-  background: var(--white);
-  border: 1.5px dashed var(--blue-soft);
-}
-.testi-box h4 {
-  margin: 0 0 6px;
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--navy-ink);
-}
-.testi-box p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-3);
-  max-width: 58ch;
-}
-
-/* ── 4. Digital Experiences (2 flagship sites) ────────────────────────── */
+/* ── 3. Digital Experiences (1 flagship site, centered) ───────────────── */
 .sites-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 880px);
+  justify-content: center;
   gap: 22px;
 }
 
