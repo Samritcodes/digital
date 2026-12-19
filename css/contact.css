@@ -178,6 +178,20 @@
   background: var(--blue-deep);
   transform: translateY(-2px);
 }
+.cform__err a {
+  color: var(--blue-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cform__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
 .cform__status {
   min-height: 0;
   font-size: 13px;

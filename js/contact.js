@@ -3,7 +3,7 @@
    partners@sargnexus.digital | wa.me/918917237415
    ========================================================================== */
 
-// TODO(owner): Set your live form endpoint (e.g. Formspree, Basin, or custom API)
+// TODO(owner): Paste your Formspree or Web3Forms endpoint URL below (leave empty to show fallback links).
 const FORM_ENDPOINT = '';
 
 export function initContact() {
@@ -16,6 +16,12 @@ export function initContact() {
   const btnSubmit = form.querySelector('[data-send-submit]');
   const linkEmail = form.querySelector('[data-send-email]');
   const btnWa = form.querySelector('[data-send-wa]');
+
+  const showFallbackError = (prefix, body) => {
+    const waHref = `https://wa.me/918917237415?text=${encodeURIComponent(body || 'Hi SARGNEXUS Digital, I would like to discuss a project.')}`;
+    const mailHref = `mailto:partners@sargnexus.digital?subject=${encodeURIComponent('New Project Inquiry')}&body=${encodeURIComponent(body || '')}`;
+    errBox.innerHTML = `${prefix} You can still reach us via <a href="${waHref}" target="_blank" rel="noopener">WhatsApp</a> or <a href="${mailHref}">email (partners@sargnexus.digital)</a>.`;
+  };
 
   chips.forEach(chip => {
     chip.addEventListener('click', () => {
@@ -85,13 +91,17 @@ export function initContact() {
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    // Spam honeypot check — silently ignore bots
+    if (form.elements._gotcha && form.elements._gotcha.value.trim()) {
+      form.reset();
+      if (statusBox) statusBox.textContent = 'Thanks! Your inquiry has been received.';
+      return;
+    }
     const data = collect();
     if (!data) return;
 
     if (!FORM_ENDPOINT) {
-      if (statusBox) {
-        statusBox.textContent = 'Direct submission is not connected yet — please use WhatsApp or the email link below.';
-      }
+      showFallbackError('Direct form submission is not connected yet.', data.body);
       return;
     }
 
@@ -110,7 +120,7 @@ export function initContact() {
       chips.forEach(c => { c.classList.remove('is-selected'); c.setAttribute('aria-pressed', 'false'); });
       if (statusBox) statusBox.textContent = 'Thanks! Your inquiry has been sent — we will get back to you shortly.';
     } catch {
-      errBox.textContent = 'Could not send right now. Please try WhatsApp or the email link below.';
+      showFallbackError('Could not send your inquiry right now.', data.body);
     } finally {
       if (btnSubmit) {
         btnSubmit.disabled = false;

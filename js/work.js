@@ -4,10 +4,16 @@
    4 Campaign Case Study modal · Accessible focus trap & Esc close
    ========================================================================== */
 
+/* HOW TO ADD A POSTER:
+   Append one object to POSTERS[] below with:
+   { id, src, width, height, title, brand, type, driveUrl, alt }
+   The Posters grid and lightbox update automatically. */
 const POSTERS = [
   {
     id: 'poster-01',
     src: 'public/brand/portfolio/poster-01.jpg',
+    width: 1600,
+    height: 2000,
     title: 'Blueprint Unrolled Into Reality',
     brand: 'PureSpace Studio',
     type: 'Promotional poster',
@@ -17,6 +23,8 @@ const POSTERS = [
   {
     id: 'poster-02',
     src: 'public/brand/portfolio/poster-02.jpg',
+    width: 1280,
+    height: 1600,
     title: 'Culinary Cloche Metaphor',
     brand: 'PureSpace Studio',
     type: 'Ad graphic',
@@ -26,6 +34,8 @@ const POSTERS = [
   {
     id: 'poster-03',
     src: 'public/brand/portfolio/poster-03.jpg',
+    width: 1280,
+    height: 1600,
     title: 'Bedroom Showcase Creative',
     brand: 'PureSpace Studio',
     type: 'Social creative',
@@ -35,6 +45,8 @@ const POSTERS = [
   {
     id: 'poster-04',
     src: 'public/brand/portfolio/poster-04.jpg',
+    width: 1280,
+    height: 1600,
     title: 'The Times of Bhubaneswar Broadsheet',
     brand: 'PureSpace Studio',
     type: 'Promotional poster',
@@ -44,6 +56,8 @@ const POSTERS = [
   {
     id: 'poster-05',
     src: 'public/brand/portfolio/poster-05.jpg',
+    width: 1280,
+    height: 1600,
     title: 'Living Room Cutaway Showcase',
     brand: 'PureSpace Studio',
     type: 'Promotional poster',
@@ -52,6 +66,10 @@ const POSTERS = [
   }
 ];
 
+/* HOW TO ADD A VIDEO:
+   Append one object to VIDEOS[] below with:
+   { num, title, client, cover, driveId }
+   The horizontal reel slider, counter, and Drive embed modal update automatically. */
 const VIDEOS = [
   { num: '01', title: 'Sculpted Entryway Reveal', client: 'Iconic Interiors', cover: 'public/brand/portfolio/video-01.jpg', driveId: '1kszHgjICS4rBsm5jeo8cYhqETERSEfwt' },
   { num: '02', title: 'Ceiling & Lighting Cut', client: 'Interior Reel', cover: 'public/brand/portfolio/video-02.jpg', driveId: '1r7_mHPkSl-SmPIeFCRc5Ngvgxf_YMT6T' },
@@ -72,40 +90,40 @@ const CAMPAIGNS = [
     brand: 'PureSpace Studio',
     img: 'public/brand/portfolio/poster-01.jpg',
     idea: 'Visualizes end-to-end execution by unrolling architectural linework directly into a warmly lit bedroom space.',
-    approach: 'Split-composition contrast pairing technical blueprint lines with finished residential lighting so prospects grasp the transformation in under a second.', // TODO(owner): Verify approach copy
-    execution: 'High-contrast 4:5 promotional poster designed for social feeds and direct inquiry campaigns in Bhubaneswar.', // TODO(owner): Verify execution copy
-    deliverables: 'Promotional poster, social feed export, ad-ready aspect ratio.', // TODO(owner): Verify deliverables
-    outcome: 'Establishes clear proof of turnkey design-to-execution capability. // TODO(owner): Add verified campaign outcome if available.'
+    approach: '',     // TODO(owner): Add verified approach copy to show this section
+    execution: '',    // TODO(owner): Add verified execution copy to show this section
+    deliverables: '', // TODO(owner): Add verified deliverables list to show this section
+    outcome: ''       // TODO(owner): Add verified outcome / metric to show this section
   },
   {
     title: 'The Times of Bhubaneswar Broadsheet',
     brand: 'PureSpace Studio',
     img: 'public/brand/portfolio/poster-04.jpg',
     idea: 'Anchors regional credibility across Odisha using a playful front-page newspaper delivery metaphor paired with finished living room work.',
-    approach: 'Borrow the familiarity and trust of a morning broadsheet to stop local audiences mid-scroll with an instantly recognizable city cue.', // TODO(owner): Verify approach copy
-    execution: 'Illustrated cyclist holding a branded front-page layout highlighting completed interior photography.', // TODO(owner): Verify execution copy
-    deliverables: 'Campaign hero poster, regional social awareness creative.', // TODO(owner): Verify deliverables
-    outcome: 'Drives local brand recall and shareability across Bhubaneswar audiences. // TODO(owner): Add verified campaign outcome if available.'
+    approach: '',     // TODO(owner): Add verified approach copy to show this section
+    execution: '',    // TODO(owner): Add verified execution copy to show this section
+    deliverables: '', // TODO(owner): Add verified deliverables list to show this section
+    outcome: ''       // TODO(owner): Add verified outcome / metric to show this section
   },
   {
     title: 'Culinary Cloche Metaphor',
     brand: 'PureSpace Studio',
     img: 'public/brand/portfolio/poster-02.jpg',
     idea: 'Positions modular kitchen craft under a sculpted gold serving cloche to create an unmistakable visual hook in crowded social feeds.',
-    approach: 'Reframe kitchen cabinetry as a plated luxury experience using an unexpected fine-dining metaphor.', // TODO(owner): Verify approach copy
-    execution: 'Lit modular kitchen reveal nested under a gold cloche composition built for paid social scroll-stop performance.', // TODO(owner): Verify execution copy
-    deliverables: 'Ad graphic, paid campaign static creative.', // TODO(owner): Verify deliverables
-    outcome: 'Differentiates modular kitchen offerings from standard catalogue posts. // TODO(owner): Add verified campaign outcome if available.'
+    approach: '',     // TODO(owner): Add verified approach copy to show this section
+    execution: '',    // TODO(owner): Add verified execution copy to show this section
+    deliverables: '', // TODO(owner): Add verified deliverables list to show this section
+    outcome: ''       // TODO(owner): Add verified outcome / metric to show this section
   },
   {
     title: 'Animated Pre-Build Consultation',
     brand: 'Iconic Interiors',
     img: 'public/brand/portfolio/video-06.jpg',
     idea: 'Uses expressive animated character storytelling to communicate design collaboration before construction begins.',
-    approach: 'Demystify the pre-build consultation phase with approachable visual storytelling rather than dry text slides.', // TODO(owner): Verify approach copy
-    execution: 'Short-form animated storyboard reel produced for Instagram and client onboarding touchpoints.', // TODO(owner): Verify execution copy
-    deliverables: 'Animated storyboard film (9:16), Google Drive master delivery.', // TODO(owner): Verify deliverables
-    outcome: 'Clarifies the client journey before the first site visit. // TODO(owner): Add verified campaign outcome if available.'
+    approach: '',     // TODO(owner): Add verified approach copy to show this section
+    execution: '',    // TODO(owner): Add verified execution copy to show this section
+    deliverables: '', // TODO(owner): Add verified deliverables list to show this section
+    outcome: ''       // TODO(owner): Add verified outcome / metric to show this section
   }
 ];
 
@@ -166,6 +184,21 @@ export function initWork() {
       });
     });
   });
+
+  // ── Render Posters & Videos from arrays (single source of truth) ──
+  const postersGrid = work.querySelector('.posters-grid');
+  if (postersGrid) {
+    postersGrid.innerHTML = POSTERS.map((p, i) => `
+      <article class="poster-card" tabindex="0" role="button" data-poster-idx="${i}" data-reveal-item aria-label="Open ${p.title} poster">
+        <div class="poster-card__media"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async"></div>
+        <div class="poster-card__meta"><b>${p.title}</b><span>${p.brand} · ${p.type}</span></div>
+      </article>`).join('');
+  }
+  const reelTrack = work.querySelector('[data-reel-track]');
+  if (reelTrack) {
+    reelTrack.innerHTML = VIDEOS.map((v, i) => `
+      <button class="reel-card" type="button" data-video-idx="${i}"><div class="reel-card__frame"><img src="${v.cover}" width="1080" height="1920" alt="${v.title}" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">${v.num}</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>${v.title}</h4><span>${v.client}</span></div></div></button>`).join('');
+  }
 
   // ── Posters Lightbox ──
   const pModal = document.getElementById('poster-modal');
@@ -263,11 +296,21 @@ export function initWork() {
   if (cModal) {
     const cTitle = cModal.querySelector('[data-c-title]');
     const cSub = cModal.querySelector('[data-c-sub]');
+    const cGrid = cModal.querySelector('.case-grid');
     const cIdea = cModal.querySelector('[data-c-idea]');
     const cApproach = cModal.querySelector('[data-c-approach]');
     const cExec = cModal.querySelector('[data-c-exec]');
     const cDeliv = cModal.querySelector('[data-c-deliv]');
     const cOut = cModal.querySelector('[data-c-out]');
+
+    const setCell = (el, val) => {
+      if (!el) return false;
+      const cell = el.closest('.case-cell');
+      const hasVal = Boolean(val && String(val).trim());
+      if (cell) cell.hidden = !hasVal;
+      el.textContent = hasVal ? String(val).trim() : '';
+      return hasVal;
+    };
 
     const cCtrl = bindModalA11y(cModal);
     work.querySelectorAll('[data-camp-idx]').forEach(el => {
@@ -276,11 +319,13 @@ export function initWork() {
         if (!item) return;
         cTitle.textContent = item.title;
         cSub.textContent = item.brand;
-        cIdea.textContent = item.idea;
-        cApproach.textContent = item.approach;
-        cExec.textContent = item.execution;
-        cDeliv.textContent = item.deliverables;
-        cOut.textContent = item.outcome.replace(/\s*\/\/\s*TODO.*$/, '');
+        let visibleCount = 0;
+        if (setCell(cIdea, item.idea)) visibleCount++;
+        if (setCell(cApproach, item.approach)) visibleCount++;
+        if (setCell(cExec, item.execution)) visibleCount++;
+        if (setCell(cDeliv, item.deliverables)) visibleCount++;
+        setCell(cOut, item.outcome);
+        if (cGrid) cGrid.classList.toggle('case-grid--single', visibleCount <= 1);
         cCtrl.open(el);
       });
     });

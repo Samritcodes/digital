@@ -666,6 +666,13 @@
   gap: 14px;
   margin-top: 14px;
 }
+.case-grid--single {
+  grid-template-columns: 1fr;
+}
+.case-grid--single .case-cell {
+  padding: 20px 22px;
+}
+.case-cell[hidden] { display: none; }
 .case-cell {
   padding: 16px;
   border-radius: 12px;
