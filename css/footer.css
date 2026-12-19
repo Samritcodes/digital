@@ -20,10 +20,10 @@
   border-top: 1px solid rgba(255, 255, 255, .07);
 }
 .after > section#about { background: #0d140f; }
-.after > section#services { background: #fcfcfc; color: #111; }
 .after > section#work { background: #fcfcfc; color: #111; }
 .after > section#team { background: #fdfdfd; color: #111; }
 .after > section#contact { background: #fefefe; color: #111; }
+.after > section.deck { min-height: 0; border-top: 0; }
 
 /* ── site footer ──────────────────────────────────────────────────────── */
 .foot {
