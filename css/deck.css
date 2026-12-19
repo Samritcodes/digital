@@ -1,8 +1,9 @@
 @charset "utf-8";
 /* ==========================================================================
-   SARGNEXUS Digital — Section 3 · Pinned Horizontal Deck
+   SARGNEXUS Digital — Section 3 · Pinned Horizontal Deck (All Widths)
    3 slides: Capabilities (6 items) → Why SARGNEXUS → Process (4 steps).
-   Scroll-scrubbed by js/deck.js; unpins cleanly at <= 1080px.
+   Scroll-scrubbed by js/deck.js via position: sticky + 100svh.
+   Stacks vertically only when prefers-reduced-motion: reduce is set.
    ========================================================================== */
 
 .deck {
@@ -16,7 +17,6 @@
 .deck__pin {
   position: sticky;
   top: 0;
-  height: 100vh;
   height: 100svh;
   overflow: hidden;
   background: var(--surface-alt);
@@ -24,60 +24,141 @@
 
 .deck__slide {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  min-height: 100vh;
-  min-height: 100svh;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
   background: var(--surface-alt);
   will-change: transform, opacity;
   transform: translate3d(100%, 0, 0);
 }
 .deck__slide:first-child { transform: none; }
 
-@media (min-width: 1081px) {
-  .deck .cap,
-  .deck .why,
-  .deck .proc {
-    position: absolute;
-    left: 50%;
-    top: calc(94 * var(--u));
-    translate: -50% 0;
-    width: min(100%, 1440px);
-    height: calc(100vh - 94 * var(--u));
-    height: calc(100svh - 94 * var(--u));
-    padding: clamp(24px, 3vh, 44px) clamp(28px, 4vw, 60px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+.deck .cap,
+.deck .why,
+.deck .proc {
+  position: absolute;
+  left: 50%;
+  top: calc(94 * var(--u));
+  translate: -50% 0;
+  width: min(100%, 1440px);
+  height: calc(100svh - 94 * var(--u));
+  padding: clamp(24px, 3svh, 44px) clamp(28px, 4vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Progress HUD (dots + thin bar + scroll hint) */
+.deck__hud {
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--navy-glass);
+  border: 1px solid var(--glow-ring-dim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--white);
+  pointer-events: none;
+}
+.deck__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.deck__dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ink-light-4);
+  transition: width .35s var(--e-out), background .35s var(--e-out);
+}
+.deck__dots i.is-active {
+  width: 18px;
+  background: var(--blue-accent);
+}
+.deck__bar {
+  position: relative;
+  width: 56px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--rule-dark);
+  overflow: hidden;
+}
+.deck__bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--blue-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.deck__hint {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-light-2);
+  white-space: nowrap;
+  transition: opacity .4s var(--e-out);
+}
+.deck__hint.is-hidden {
+  opacity: 0;
+  width: 0;
+  margin-left: -10px;
+  overflow: hidden;
 }
 
 @media (max-width: 1080px) {
-  .deck {
-    height: auto !important;
+  .deck .cap,
+  .deck .why,
+  .deck .proc {
+    top: 0;
+    left: 0;
+    translate: none;
+    width: 100%;
+    height: 100svh;
+    padding: calc(var(--bar-h, 58px) + clamp(8px, 1.5svh, 18px)) clamp(14px, 4vw, 28px) clamp(44px, 6.2svh, 56px);
+    justify-content: center;
   }
-  .deck__pin {
-    position: static;
-    height: auto;
-    overflow: visible;
+  .deck__hud {
+    gap: 8px;
+    padding: 6px 12px;
   }
+  .deck__bar { width: 42px; }
+  .deck__hint { font-size: 8.5px; letter-spacing: .14em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck { height: auto !important; }
+  .deck__pin { position: static; height: auto; overflow: visible; }
   .deck__slide {
     position: static;
-    min-height: 0;
+    height: auto;
     transform: none !important;
     opacity: 1 !important;
     visibility: visible !important;
+    transition: none;
   }
   .deck .cap,
   .deck .why,
   .deck .proc {
     position: relative;
-    padding: clamp(44px, 7vh, 72px) clamp(20px, 4vw, 48px);
+    top: auto;
+    left: auto;
+    translate: none;
+    height: auto;
+    padding: clamp(44px, 7svh, 72px) clamp(20px, 4vw, 48px);
     border-top: 1px solid var(--rule);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .deck__slide { transition: none; }
+  .deck__hud { display: none; }
 }

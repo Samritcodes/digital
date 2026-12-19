@@ -16,12 +16,11 @@ export function initDeck() {
 
   const slides = [...deck.querySelectorAll('[data-deck-slide]')];
   const story = deck.querySelector('[data-grow]');
+  const barEl = deck.querySelector('[data-deck-bar]');
+  const hintEl = deck.querySelector('[data-deck-hint]');
+  const dots = [...deck.querySelectorAll('[data-deck-dots] i')];
   const narrow = matchMedia('(max-width: 1080px)');
   const root = document.documentElement;
-
-  const HOLD = 0.35;
-  const MOVE = 1.0;
-  const STORY = 2.4;
 
   let vh = innerHeight;
   let top = 0;
@@ -29,8 +28,17 @@ export function initDeck() {
   let segs = [];
 
   function layout() {
-    vh = innerHeight;
-    const stacked = narrow.matches;
+    if (calmQuery.matches) {
+      deck.style.height = '';
+      top = deck.getBoundingClientRect().top + scrollY;
+      total = 0;
+      return;
+    }
+    const pinEl = deck.querySelector('.deck__pin');
+    vh = (pinEl && pinEl.clientHeight) || innerHeight;
+    const HOLD = narrow.matches ? 0.18 : 0.35;
+    const MOVE = narrow.matches ? 1.0 : 1.0;
+    const STORY = narrow.matches ? 0.9 : 2.2;
     segs = [];
     let pos = 0;
     const seg = (type, len, data = {}) => {
@@ -45,12 +53,10 @@ export function initDeck() {
         seg('move', MOVE * vh, { from: i, to: i + 1 });
       }
     });
-    if (!stacked) {
-      const move = segs[segs.length - 1];
-      const start = move.start + move.len * 0.15;
-      segs.push({ type: 'story', start, len: STORY * vh });
-      pos = start + STORY * vh;
-    }
+    const move = segs[segs.length - 1];
+    const start = move ? move.start + move.len * 0.15 : pos;
+    segs.push({ type: 'story', start, len: STORY * vh });
+    pos = start + STORY * vh;
     total = pos;
     deck.style.height = `${Math.round(vh + total)}px`;
     top = deck.getBoundingClientRect().top + scrollY;
@@ -58,7 +64,7 @@ export function initDeck() {
 
   let pinned = false;
   function updatePin() {
-    const now = !narrow.matches && scrollY > top - vh * 0.5 && scrollY < top + total + vh * 0.5;
+    const now = !calmQuery.matches && scrollY > top - vh * 0.5 && scrollY < top + total + vh * 0.5;
     if (now !== pinned) {
       pinned = now;
       root.classList.toggle('is-deck-pinned', now);
@@ -103,6 +109,13 @@ export function initDeck() {
     if (story) {
       story.style.setProperty('--story', cur.story.toFixed(4));
       story.dispatchEvent(new Event('story'));
+    }
+    const progress = total > 0 ? clamp((scrollY - top) / total) : 0;
+    if (barEl) barEl.style.transform = `scaleX(${progress.toFixed(4)})`;
+    if (hintEl && progress > 0.025) hintEl.classList.add('is-hidden');
+    if (dots.length) {
+      const activeIdx = cur.move[1] > 0.45 ? 2 : cur.move[0] > 0.45 ? 1 : 0;
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
     }
   }
 

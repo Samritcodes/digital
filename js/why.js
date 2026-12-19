@@ -21,7 +21,7 @@ export function initWhy() {
   };
 
   const deck = why.closest('[data-deck]');
-  if (deck && !matchMedia('(max-width: 1080px)').matches) {
+  if (deck) {
     deck.addEventListener('deck:activate', e => {
       if (e.detail === 1) play();
     });
