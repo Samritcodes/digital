@@ -116,7 +116,7 @@ export function initHeader() {
   function readScroll() {
     scrollQueued = false;
     const h = (hero && hero.offsetHeight) || innerHeight || 1;
-    if (bar) bar.classList.toggle('is-stuck', scrollY > h * 0.5);
+    if (bar) bar.classList.toggle('is-stuck', scrollY > (innerWidth <= 1080 ? 24 : h * 0.5));
 
     if (targets.length >= 2) {
       const line = innerHeight * 0.34;

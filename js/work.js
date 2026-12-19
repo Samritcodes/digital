@@ -135,7 +135,7 @@ function bindModalA11y(modal, onClose) {
 
   modal.querySelectorAll('[data-modal-close]').forEach(btn => btn.addEventListener('click', close));
   modal.addEventListener('click', e => { if (e.target === modal) close(); });
-  modal.addEventListener('keydown', e => {
+  document.addEventListener('keydown', e => {
     if (!modal.classList.contains('is-open')) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     if (e.key === 'Tab') {
