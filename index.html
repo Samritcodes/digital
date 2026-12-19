@@ -124,11 +124,12 @@
         </div>
       </div>
 
-      <!-- Mobile / tablet visual strip (hidden on desktop) -->
-      <div class="showcase-mobile" aria-hidden="true">
-        <div class="showcase-mobile__card"><img src="public/brand/portfolio/poster-01.jpg" alt=""></div>
-        <div class="showcase-mobile__card"><img src="public/brand/portfolio/video-01.jpg" alt=""></div>
-        <div class="showcase-mobile__card"><img src="public/brand/portfolio/poster-04.jpg" alt=""></div>
+      <!-- Mobile / tablet layered showcase stack (hidden on desktop) -->
+      <div class="showcase-mobile" data-showcase-mobile aria-hidden="true">
+        <span class="showcase-mobile__wm" data-mobile-wm>SARGNEXUS</span>
+        <div class="showcase-mobile__card showcase-mobile__card--left" data-mobile-card="1"><img src="public/brand/portfolio/video-01.jpg" alt="" decoding="async"></div>
+        <div class="showcase-mobile__card showcase-mobile__card--main" data-mobile-card="0"><img src="public/brand/portfolio/poster-01.jpg" alt="" decoding="async"></div>
+        <div class="showcase-mobile__card showcase-mobile__card--right" data-mobile-card="2"><img src="public/brand/portfolio/poster-04.jpg" alt="" decoding="async"></div>
       </div>
 
       <div class="hero__meta" data-reveal="lede">
@@ -405,8 +406,8 @@
         </div>
 
         <!-- 1 · Posters (original aspect ratios, no cropping) -->
-        <div class="wblock" id="cat-posters" data-wblock="posters">
-          <div class="wblock__head">
+        <div class="wblock" id="cat-posters" data-wblock="posters" data-reveal-root data-reveal-stagger="70" data-reveal-threshold="0.08">
+          <div class="wblock__head" data-reveal-item>
             <div>
               <span class="wblock__kicker">01 — Posters &amp; Ad Creatives</span>
               <h3 class="wblock__title">PureSpace Studio Campaign</h3>
@@ -414,23 +415,23 @@
             <span class="wblock__meta">5 Posters · Click for Lightbox</span>
           </div>
           <div class="posters-grid">
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="0" aria-label="Open Blueprint Unrolled Into Reality poster">
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="0" data-reveal-item aria-label="Open Blueprint Unrolled Into Reality poster">
               <div class="poster-card__media"><img src="public/brand/portfolio/poster-01.jpg" alt="Split architectural wireframe-to-finished bedroom render" loading="lazy" decoding="async"></div>
               <div class="poster-card__meta"><b>Blueprint Into Reality</b><span>PureSpace Studio · Poster</span></div>
             </article>
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="1" aria-label="Open Culinary Cloche Metaphor poster">
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="1" data-reveal-item aria-label="Open Culinary Cloche Metaphor poster">
               <div class="poster-card__media"><img src="public/brand/portfolio/poster-02.jpg" alt="Lit modular kitchen served under a gold cloche" loading="lazy" decoding="async"></div>
               <div class="poster-card__meta"><b>Culinary Cloche</b><span>PureSpace Studio · Ad Graphic</span></div>
             </article>
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="2" aria-label="Open Bedroom Showcase Creative poster">
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="2" data-reveal-item aria-label="Open Bedroom Showcase Creative poster">
               <div class="poster-card__media"><img src="public/brand/portfolio/poster-03.jpg" alt="Styled bedroom interior framed on white backdrop" loading="lazy" decoding="async"></div>
               <div class="poster-card__meta"><b>Bedroom Showcase</b><span>PureSpace Studio · Social</span></div>
             </article>
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="3" aria-label="Open The Times of Bhubaneswar Broadsheet poster">
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="3" data-reveal-item aria-label="Open The Times of Bhubaneswar Broadsheet poster">
               <div class="poster-card__media"><img src="public/brand/portfolio/poster-04.jpg" alt="Illustrated cyclist holding The Times of Bhubaneswar broadsheet" loading="lazy" decoding="async"></div>
               <div class="poster-card__meta"><b>Bhubaneswar Broadsheet</b><span>PureSpace Studio · Poster</span></div>
             </article>
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="4" aria-label="Open Living Room Cutaway Showcase poster">
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="4" data-reveal-item aria-label="Open Living Room Cutaway Showcase poster">
               <div class="poster-card__media"><img src="public/brand/portfolio/poster-05.jpg" alt="Living room cutaway showcase with pendant lights" loading="lazy" decoding="async"></div>
               <div class="poster-card__meta"><b>Living Room Cutaway</b><span>PureSpace Studio · Poster</span></div>
             </article>
@@ -439,8 +440,8 @@
         </div>
 
         <!-- 2 · Videos (horizontal 9:16 reel slider + lazy Drive embed modal) -->
-        <div class="wblock" id="cat-videos" data-wblock="videos">
-          <div class="wblock__head">
+        <div class="wblock" id="cat-videos" data-wblock="videos" data-reveal-root data-reveal-stagger="65" data-reveal-threshold="0.08">
+          <div class="wblock__head" data-reveal-item>
             <div>
               <span class="wblock__kicker">02 — Short-Form Video Reels</span>
               <h3 class="wblock__title">Reels &amp; Brand Films</h3>
@@ -453,7 +454,7 @@
               </div>
             </div>
           </div>
-          <div class="reel-track" data-reel-track>
+          <div class="reel-track" data-reel-track data-reveal-item>
             <button class="reel-card" type="button" data-video-idx="0"><div class="reel-card__frame"><img src="public/brand/portfolio/video-01.jpg" alt="Sculpted Entryway Reveal" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">01</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Sculpted Entryway Reveal</h4><span>Iconic Interiors</span></div></div></button>
             <button class="reel-card" type="button" data-video-idx="1"><div class="reel-card__frame"><img src="public/brand/portfolio/video-02.jpg" alt="Ceiling & Lighting Cut" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">02</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Ceiling &amp; Lighting Cut</h4><span>Interior Reel</span></div></div></button>
             <button class="reel-card" type="button" data-video-idx="2"><div class="reel-card__frame"><img src="public/brand/portfolio/video-03.jpg" alt="Geometric LED Walkthrough" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">03</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Geometric LED Walkthrough</h4><span>Cinematic Edit</span></div></div></button>
@@ -469,8 +470,8 @@
         </div>
 
         <!-- 3 · Digital Experiences -->
-        <div class="wblock" id="cat-websites" data-wblock="websites">
-          <div class="wblock__head">
+        <div class="wblock" id="cat-websites" data-wblock="websites" data-reveal-root data-reveal-stagger="80" data-reveal-threshold="0.1">
+          <div class="wblock__head" data-reveal-item>
             <div>
               <span class="wblock__kicker">03 — Digital Experiences</span>
               <h3 class="wblock__title">Interfaces Engineered for Clarity &amp; Speed</h3>
@@ -478,7 +479,7 @@
             <span class="wblock__meta">1 Flagship Build · Responsive</span>
           </div>
           <div class="sites-grid">
-            <article class="site-card">
+            <article class="site-card" data-reveal-item>
               <div class="site-card__mock">
                 <div class="site-card__chrome"><i></i><i></i><i></i><span>https://sargnexus.digital</span></div>
                 <div class="site-card__screen">
@@ -497,8 +498,8 @@
         </div>
 
         <!-- 4 · Campaign Case Studies (4 concepts) -->
-        <div class="wblock" id="cat-campaigns" data-wblock="campaigns">
-          <div class="wblock__head">
+        <div class="wblock" id="cat-campaigns" data-wblock="campaigns" data-reveal-root data-reveal-stagger="80" data-reveal-threshold="0.08">
+          <div class="wblock__head" data-reveal-item>
             <div>
               <span class="wblock__kicker">04 — Campaigns &amp; Concepts</span>
               <h3 class="wblock__title">The Thinking Behind Every Visual</h3>
@@ -506,7 +507,7 @@
             <span class="wblock__meta">4 Campaign Studies</span>
           </div>
           <div class="campaigns-grid">
-            <button class="camp-card" type="button" data-camp-idx="0">
+            <button class="camp-card" type="button" data-camp-idx="0" data-reveal-item>
               <div class="camp-card__thumb"><img src="public/brand/portfolio/poster-01.jpg" alt="" loading="lazy" decoding="async"></div>
               <div>
                 <span class="camp-card__num">Concept 01 · PureSpace Studio</span>
@@ -515,7 +516,7 @@
                 <span class="camp-card__more">Open Case Study →</span>
               </div>
             </button>
-            <button class="camp-card" type="button" data-camp-idx="1">
+            <button class="camp-card" type="button" data-camp-idx="1" data-reveal-item>
               <div class="camp-card__thumb"><img src="public/brand/portfolio/poster-04.jpg" alt="" loading="lazy" decoding="async"></div>
               <div>
                 <span class="camp-card__num">Concept 02 · PureSpace Studio</span>
@@ -524,7 +525,7 @@
                 <span class="camp-card__more">Open Case Study →</span>
               </div>
             </button>
-            <button class="camp-card" type="button" data-camp-idx="2">
+            <button class="camp-card" type="button" data-camp-idx="2" data-reveal-item>
               <div class="camp-card__thumb"><img src="public/brand/portfolio/poster-02.jpg" alt="" loading="lazy" decoding="async"></div>
               <div>
                 <span class="camp-card__num">Concept 03 · PureSpace Studio</span>
@@ -533,7 +534,7 @@
                 <span class="camp-card__more">Open Case Study →</span>
               </div>
             </button>
-            <button class="camp-card" type="button" data-camp-idx="3">
+            <button class="camp-card" type="button" data-camp-idx="3" data-reveal-item>
               <div class="camp-card__thumb"><img src="public/brand/portfolio/video-06.jpg" alt="" loading="lazy" decoding="async"></div>
               <div>
                 <span class="camp-card__num">Concept 04 · Iconic Interiors</span>
@@ -608,16 +609,16 @@
     </section>
 
     <!-- ══ CONTACT ══════════════════════════════════════════════════════ -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-reveal-root data-reveal-stagger="90" data-reveal-threshold="0.1">
       <div class="contact__wrap">
-        <div class="contact__head">
+        <div class="contact__head" data-reveal-item>
           <p class="contact__kicker"><i></i><span>Direct Studio Inquiry</span></p>
           <h2 class="contact__title" id="contact-title">Tell us what you are <em>building.</em></h2>
           <p class="contact__sub">Share your goals and scope—send your brief straight to our email or WhatsApp in one click.</p>
         </div>
 
         <div class="contact__grid">
-          <form class="cform" id="inquiry-form" novalidate>
+          <form class="cform" id="inquiry-form" novalidate data-reveal-item>
             <div class="cform__row">
               <div class="cform__field">
                 <label for="f-name">Name *</label>
@@ -670,7 +671,7 @@
             </div>
           </form>
 
-          <aside class="cdirect" aria-label="Direct contact details">
+          <aside class="cdirect" aria-label="Direct contact details" data-reveal-item>
             <p class="cdirect__kicker">Direct Channels</p>
             <div class="cdirect__list">
               <div class="cdirect__item">

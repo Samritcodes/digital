@@ -6,7 +6,7 @@
    ========================================================================== */
 
 .deck {
-  --fit: max(min(calc(1cqw / 15.36), calc((100vh - 94 * var(--u)) / 1024)),
+  --fit: max(min(calc(1cqw / 15.36), calc((100svh - 94 * var(--u)) / 1024)),
              min(calc(1cqw / 15.36), 0.84px));
   position: relative;
   container-type: inline-size;
@@ -17,6 +17,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
   overflow: hidden;
   background: var(--surface-alt);
 }
@@ -27,6 +28,7 @@
   right: 0;
   top: 0;
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--surface-alt);
   will-change: transform, opacity;
   transform: translate3d(100%, 0, 0);
@@ -43,6 +45,7 @@
     translate: -50% 0;
     width: min(100%, 1440px);
     height: calc(100vh - 94 * var(--u));
+    height: calc(100svh - 94 * var(--u));
     padding: clamp(24px, 3vh, 44px) clamp(28px, 4vw, 60px);
     display: flex;
     flex-direction: column;

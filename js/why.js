@@ -3,13 +3,16 @@
    Triggers on deck:activate (slide 1) or scroll on mobile <= 1080px.
    ========================================================================== */
 
-import { observeReveal, rise } from './reveal.js';
+import { observeReveal, rise, isReducedMotion } from './reveal.js';
 
 export function initWhy() {
   const why = document.querySelector('[data-why]');
   if (!why) return;
 
-  const cards = why.querySelectorAll('.why-card, .why__diff');
+  const cards = [...why.querySelectorAll('.why-card, .why__diff')];
+  if (!isReducedMotion()) {
+    cards.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translate3d(0, 24px, 0)'; });
+  }
   let played = false;
   const play = () => {
     if (played) return;

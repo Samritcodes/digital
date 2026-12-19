@@ -61,6 +61,8 @@ export function initHero() {
   const phone = matchMedia('(max-width: 720px)');
   const plate = hero.querySelector('[data-team]');
   const inkGrow = hero.querySelector('[data-ink="grow"]');
+  const mobileWm = hero.querySelector('[data-mobile-wm]');
+  const mobileCards = [...hero.querySelectorAll('[data-mobile-card]')];
   const shown = el => el && getComputedStyle(el).display !== 'none';
 
   function fitStack() {
@@ -99,8 +101,19 @@ export function initHero() {
     ui.style.transform = `translate3d(${(state.cx * amp * 0.78).toFixed(2)}px,${(state.cy * amp * 0.48).toFixed(2)}px,0)`;
 
     const s = state.scroll;
-    stage.style.transform = s ? `translate3d(0,${(-7 * s).toFixed(2)}%,0) scale(${(1 - 0.05 * s).toFixed(4)})` : '';
-    stage.style.opacity = s ? String(1 - 0.42 * s) : '';
+    if (stacked.matches) {
+      if (mobileWm) {
+        mobileWm.style.transform = s ? `translate3d(0,${(28 * s).toFixed(1)}px,0)` : '';
+      }
+      mobileCards.forEach(card => {
+        const order = Number(card.dataset.mobileCard || 0);
+        const factor = order === 0 ? -24 : order === 1 ? -14 : -18;
+        card.style.transform = s ? `translate3d(0,${(factor * s).toFixed(1)}px,0)` : '';
+      });
+    } else {
+      stage.style.transform = s ? `translate3d(0,${(-7 * s).toFixed(2)}%,0) scale(${(1 - 0.05 * s).toFixed(4)})` : '';
+      stage.style.opacity = s ? String(1 - 0.42 * s) : '';
+    }
   }
 
   let raf = 0;
@@ -210,7 +223,7 @@ export function initHero() {
       }
     })(performance.now());
 
-    // Team plate blur-rise
+    // Team plate blur-rise (desktop) + mobile poster stack depth-rise
     const people = [...hero.querySelectorAll('[data-person]')];
     people.forEach((layer, i) => {
       const order = layer.dataset.order !== undefined ? +layer.dataset.order : i;
@@ -219,6 +232,20 @@ export function initHero() {
         { opacity: 0.5, filter: `blur(${U(6)})`, offset: 0.34 },
         { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0px)' }
       ], { duration: 2700, delay: H + 40 + order * 110, easing: EASINGS.GLIDE });
+    });
+
+    if (mobileWm) {
+      A(mobileWm, [
+        { opacity: 0, transform: 'translate3d(0,36px,0) scale(1.05)' },
+        { opacity: 0.08, transform: 'translate3d(0,0,0) scale(1)' }
+      ], { duration: 1200, delay: H + 260, easing: EASINGS.GLIDE });
+    }
+    mobileCards.forEach((card, i) => {
+      const order = Number(card.dataset.mobileCard !== undefined ? card.dataset.mobileCard : i);
+      A(card, [
+        { opacity: 0, transform: 'translate3d(0,44px,0) scale(1.04)' },
+        { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }
+      ], { duration: 1100, delay: H + 120 + order * 110, easing: EASINGS.GLIDE });
     });
 
     // Masked light sweep across team cutout
@@ -336,6 +363,14 @@ export function initHero() {
       for (const layer of people) {
         layer.style.filter = '';
         layer.style.transform = '';
+      }
+      if (mobileWm) {
+        mobileWm.style.opacity = '';
+        mobileWm.style.transform = '';
+      }
+      for (const card of mobileCards) {
+        card.style.opacity = '';
+        card.style.transform = '';
       }
       hero.classList.add('is-settled');
     });

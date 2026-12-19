@@ -216,11 +216,11 @@
 }
 
 .deck {
-  --fit: max(min(calc(100vw / 1536), calc((100vh - 94 * var(--u)) / 1024)), min(calc(100vw / 1536), 0.84px));
+  --fit: max(min(calc(100vw / 1536), calc((100svh - 94 * var(--u)) / 1024)), min(calc(100vw / 1536), 0.84px));
 }
 @supports (width: 1cqw) {
   .deck {
-    --fit: max(min(calc(1cqw / 15.36), calc((100vh - 94 * var(--u)) / 1024)), min(calc(1cqw / 15.36), 0.84px));
+    --fit: max(min(calc(1cqw / 15.36), calc((100svh - 94 * var(--u)) / 1024)), min(calc(1cqw / 15.36), 0.84px));
   }
 }
 

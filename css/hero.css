@@ -353,7 +353,9 @@
 .js [data-hero]:not(.is-ready) .ui,
 .js [data-hero]:not(.is-ready) .plane { visibility: hidden; }
 [data-hero].is-ready.is-playing .h1 .line__in,
-[data-hero].is-ready.is-playing [data-reveal] { will-change: transform, opacity; }
+[data-hero].is-ready.is-playing [data-reveal],
+[data-hero].is-ready.is-playing .showcase-mobile__card,
+[data-hero].is-ready.is-playing .showcase-mobile__wm { will-change: transform, opacity; }
 .js [data-hero] [data-reveal] { opacity: 0; }
 .js .h1 .line__in { transform: translate3d(0, 105%, 0); }
 .js .eyebrow i { transform: scaleX(0); }
@@ -361,12 +363,17 @@
 .js .san span { opacity: 0; }
 .js .frame-card { opacity: 0; }
 .js .ink { opacity: 0; }
+.js [data-hero] .showcase-mobile__card { opacity: 0; transform: translate3d(0, 44px, 0) scale(1.04); }
+.js [data-hero] .showcase-mobile__wm { opacity: 0; transform: translate3d(0, 36px, 0) scale(1.05); }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-hero] [data-reveal],
-  .js .team__layer, .js .san span, .js .frame-card, .js .ink { opacity: 1 !important; }
+  .js .team__layer, .js .san span, .js .frame-card, .js .ink,
+  .js [data-hero] .showcase-mobile__card,
+  .js [data-hero] .showcase-mobile__wm { opacity: 1 !important; transform: none !important; }
   .js .h1 .line__in { transform: none !important; }
   .js .eyebrow i { transform: none !important; }
+  .showcase-mobile__card { animation: none !important; }
 }
 
 /* ══ responsive <= 1080px ═════════════════════════════════════════════ */
@@ -409,24 +416,58 @@
   }
   .hero__link { font-size: 14px; padding: 10px 14px; }
 
-  /* Mobile/tablet showcase grid directly in flow */
+  /* Mobile/tablet layered poster stack with subtle SARGNEXUS watermark */
   .showcase-mobile {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-    margin-top: 32px;
+    margin-top: 34px;
+    padding-top: 22px;
+    isolation: isolate;
+  }
+  .showcase-mobile__wm {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    translate: -50% -18%;
+    z-index: 0;
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: clamp(44px, 16vw, 108px);
+    line-height: .88;
+    letter-spacing: -.045em;
+    color: var(--navy-ink);
+    opacity: 0.08;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
   }
   .showcase-mobile__card {
+    position: relative;
+    z-index: 1;
     border-radius: 14px;
     overflow: hidden;
     aspect-ratio: 4 / 5;
     background: var(--navy-900);
-    box-shadow: 0 14px 32px var(--shadow-md);
+    box-shadow: 0 8px 20px var(--shadow-sm);
+    transform-origin: center bottom;
   }
+  .showcase-mobile__card--main { z-index: 2; }
   .showcase-mobile__card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  [data-hero].is-settled .showcase-mobile__card img {
+    animation: heroMobileFloat 7s ease-in-out infinite;
+  }
+  [data-hero].is-settled .showcase-mobile__card--left img { animation-delay: -1.8s; animation-duration: 7.8s; }
+  [data-hero].is-settled .showcase-mobile__card--right img { animation-delay: -3.4s; animation-duration: 8.4s; }
+
+  @keyframes heroMobileFloat {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1.03); }
+    50% { transform: translate3d(0, -6px, 0) scale(1.045); }
   }
 
   .hero__meta {

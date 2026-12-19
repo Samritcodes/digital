@@ -121,10 +121,14 @@ export function initReveals(rootSelector = '[data-reveal-root]') {
   for (const root of roots) {
     const items = [...root.querySelectorAll('[data-reveal-item]')];
     if (!items.length) continue;
-    items.forEach(el => { el.style.opacity = '0'; });
+    const distance = Number(root.dataset.revealDistance || 24);
+    items.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = `translate3d(0, ${distance}px, 0)`;
+    });
     observeReveal(root, () => {
       rise(items, {
-        distance: Number(root.dataset.revealDistance || 24),
+        distance,
         duration: Number(root.dataset.revealDuration || 980),
         stagger: Number(root.dataset.revealStagger || 90)
       });
