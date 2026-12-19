@@ -91,6 +91,23 @@
   object-fit: cover;
   transition: transform .7s var(--e-out);
 }
+.cap-card__media--icon {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--blue-deep) 55%, var(--blue-primary) 100%);
+}
+.cap-card__glyph {
+  width: clamp(34px, 4.2vw, 48px);
+  height: clamp(34px, 4.2vw, 48px);
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.92;
+  transition: transform .5s var(--e-out);
+}
+.cap-card:hover .cap-card__glyph { transform: scale(1.08); }
 .cap-card:hover .cap-card__media img { transform: scale(1.05); }
 
 .cap-card__badge {

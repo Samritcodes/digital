@@ -1,0 +1,4 @@
+# Pre-launch: block indexing while staging. Remove Disallow line at launch.
+User-agent: *
+Allow: /
+Sitemap: https://sargnexus.digital/sitemap.xml

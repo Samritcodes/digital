@@ -183,13 +183,13 @@ export function initWork() {
       pImg.alt = item.alt;
       pTitle.textContent = item.title;
       pSub.textContent = `${item.brand} · ${item.type} (${pIdx + 1}/${POSTERS.length})`;
-      if (item.driveUrl) {
+      if (item.driveUrl && /^https?:\/\//i.test(item.driveUrl)) {
         pLink.href = item.driveUrl;
-        pLink.hidden = false;
-      } else {
-        pLink.href = item.src;
         pLink.textContent = 'Open full file ↗';
         pLink.hidden = false;
+      } else {
+        pLink.removeAttribute('href');
+        pLink.hidden = true;
       }
     };
 
@@ -238,7 +238,13 @@ export function initWork() {
         if (!item) return;
         vTitle.textContent = item.title;
         vSub.textContent = `Video ${item.num}/${String(VIDEOS.length).padStart(2, '0')} · ${item.client}`;
-        vLink.href = `https://drive.google.com/file/d/${item.driveId}/view`;
+        if (item.driveId) {
+          vLink.href = `https://drive.google.com/file/d/${item.driveId}/view`;
+          vLink.hidden = false;
+        } else {
+          vLink.removeAttribute('href');
+          vLink.hidden = true;
+        }
         // Lazy-create Drive embed iframe only when user clicks play
         const iframe = document.createElement('iframe');
         iframe.src = `https://drive.google.com/file/d/${item.driveId}/preview`;
