@@ -17,6 +17,14 @@ export function initContact() {
   const linkEmail = form.querySelector('[data-send-email]');
   const btnWa = form.querySelector('[data-send-wa]');
 
+  if (!FORM_ENDPOINT) {
+    if (btnSubmit) btnSubmit.hidden = true;
+    if (linkEmail) {
+      linkEmail.className = 'cform__btn cform__btn--primary';
+      linkEmail.textContent = 'Send via Email →';
+    }
+  }
+
   const showFallbackError = (prefix, body) => {
     const waHref = `https://wa.me/918917237415?text=${encodeURIComponent(body || 'Hi SARGNEXUS Digital, I would like to discuss a project.')}`;
     const mailHref = `mailto:partners@sargnexus.digital?subject=${encodeURIComponent('New Project Inquiry')}&body=${encodeURIComponent(body || '')}`;

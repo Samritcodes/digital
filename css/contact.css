@@ -174,6 +174,7 @@
   gap: 10px;
   transition: background .25s, transform .25s var(--e-out);
 }
+.cform__btn[hidden] { display: none; }
 .cform__btn--primary:hover, .cform__btn--primary:focus-visible {
   background: var(--blue-deep);
   transform: translateY(-2px);
