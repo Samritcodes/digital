@@ -222,12 +222,13 @@ export function initHeader() {
         { transform: 'translate3d(0,0,0)' }
       ], { duration: 840, delay: BEAT.word });
 
-      // 3 — pause morphs into play with lime glow pulse
+      // 3 — pause morphs into play with blue glow pulse (reads RGB from tokens.css)
+      const glowRgb = getComputedStyle(document.documentElement).getPropertyValue('--brand-glow-rgb').trim() || '11, 95, 255';
       morphRun(BEAT.morph, 640);
       A(mark, [
-        { filter: 'drop-shadow(0 0 0 rgba(152,240,20,0))' },
-        { filter: `drop-shadow(0 0 ${(7 * f.scale).toFixed(0)}px rgba(152,240,20,.8))`, offset: 0.45 },
-        { filter: 'drop-shadow(0 0 0 rgba(152,240,20,0))' }
+        { filter: `drop-shadow(0 0 0 rgba(${glowRgb},0))` },
+        { filter: `drop-shadow(0 0 ${(7 * f.scale).toFixed(0)}px rgba(${glowRgb},.8))`, offset: 0.45 },
+        { filter: `drop-shadow(0 0 0 rgba(${glowRgb},0))` }
       ], { duration: 1040, delay: BEAT.morph, easing: EASINGS.SOFT });
 
       // 4 — lockup arcs into header position with slight left overshoot

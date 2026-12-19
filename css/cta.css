@@ -1,8 +1,8 @@
 @charset "utf-8";
 /* ==========================================================================
    SAN Media Solution — Calls to Action, Nav Bob, Floating WhatsApp FAB
-   Unified sweep button treatment: white with black type at rest; on hover,
-   focus, or active, a #0a0a0a fill sweeps in from the right and text inverts.
+   Unified sweep button treatment: white with navy type at rest; on hover,
+   focus, or active, a primary blue fill sweeps in from the right and text inverts.
    ========================================================================== */
 
 :where(.pill, .tier__btn, .svc-card__go, .card__go, .tail__go) { position: relative; }
@@ -12,10 +12,10 @@
   white-space: nowrap;
   isolation: isolate;
   overflow: hidden;
-  background: #fff;
-  color: #0a0a0a;
-  border: 1.5px solid #0a0a0a;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+  background: var(--white);
+  color: var(--navy-ink);
+  border: 1.5px solid var(--navy-ink);
+  box-shadow: 0 6px 18px var(--shadow-xs);
   transition: transform .45s var(--e-out), box-shadow .45s var(--e-out);
   --sweep: .62s cubic-bezier(.65, 0, .15, 1);
 }
@@ -24,7 +24,7 @@
   width: calc(20 * var(--u));
   height: auto;
   fill: none;
-  stroke: #fff;
+  stroke: var(--white);
   stroke-width: calc(1.5 * var(--u));
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -38,8 +38,8 @@
 .tail__go {
   isolation: isolate;
   overflow: hidden;
-  background: #fff;
-  color: #0a0a0a;
+  background: var(--white);
+  color: var(--navy-ink);
   --sweep: .62s cubic-bezier(.65, 0, .15, 1);
 }
 
@@ -52,7 +52,7 @@
   position: absolute;
   inset: -1px;
   z-index: 0;
-  background: #0a0a0a;
+  background: var(--navy-ink);
   transform: translate3d(101%, 0, 0);
   transition: transform var(--sweep);
   pointer-events: none;
@@ -69,13 +69,13 @@
 .pill > *, .tier__btn > *, .svc-card__go > *, .card__go > *, .tail__go > * {
   position: relative;
   z-index: 1;
-  color: #fff;
+  color: var(--white);
   mix-blend-mode: difference;
 }
 
 .pill:hover, .pill:focus-visible {
   transform: translateY(calc(-2 * var(--u)));
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .14);
+  box-shadow: 0 10px 26px var(--shadow-md);
 }
 .pill:hover svg, .pill:focus-visible svg {
   transform: translateX(calc(3 * var(--u)));
@@ -116,18 +116,18 @@
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: #25d366;
-  color: #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .22), 0 0 0 0 rgba(37, 211, 102, .35);
+  background: var(--wa-bg);
+  color: var(--wa-fg);
+  box-shadow: 0 8px 24px var(--shadow-lg), 0 0 0 0 var(--wa-ring);
   transition: transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s, opacity .35s;
   -webkit-tap-highlight-color: transparent;
 }
 .wa svg { width: 32px; height: 32px; fill: currentColor; }
 .wa:hover, .wa:focus-visible {
   transform: translateY(-2px) scale(1.06);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .26), 0 0 0 8px rgba(37, 211, 102, .18);
+  box-shadow: 0 12px 28px var(--shadow-lg), 0 0 0 8px var(--wa-ring-hover);
 }
-.wa:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.wa:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 .is-deck-pinned .wa {
   opacity: 0;
   transform: translateY(24px);

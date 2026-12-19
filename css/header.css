@@ -15,10 +15,10 @@
   transition: background .4s var(--e-soft), box-shadow .4s var(--e-soft);
 }
 .bar.is-stuck {
-  background: rgba(255, 255, 255, .84);
+  background: var(--surface-header-stuck);
   backdrop-filter: saturate(1.6) blur(16px);
   -webkit-backdrop-filter: saturate(1.6) blur(16px);
-  box-shadow: 0 1px 0 rgba(12, 14, 10, .07), 0 18px 40px -28px rgba(12, 14, 10, .5);
+  box-shadow: 0 1px 0 var(--shadow-xs), 0 18px 40px -28px var(--shadow-xl);
 }
 
 /* ── brand lockup (also the live element flown by the Overture intro) ── */
@@ -46,9 +46,9 @@
   letter-spacing: calc(-.2 * var(--u));
   line-height: calc(22 * var(--u));
   white-space: nowrap;
-  color: #111;
+  color: var(--navy-ink);
 }
-.brand__name em { font-style: normal; color: var(--lime); }
+.brand__name em { font-style: normal; color: var(--blue-primary); }
 .brand__sub {
   display: block;
   margin-top: calc(5 * var(--u));
@@ -56,7 +56,7 @@
   font-weight: 600;
   letter-spacing: calc(2.55 * var(--u));
   line-height: 1;
-  color: #2a2a2e;
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
@@ -89,8 +89,8 @@
   color: var(--ink-5);
   transition: color .32s var(--e-soft);
 }
-.nav a:hover, .nav a:focus-visible { color: #16161a; }
-.nav a.is-current { color: #101014; font-weight: 600; }
+.nav a:hover, .nav a:focus-visible { color: var(--ink-2); }
+.nav a.is-current { color: var(--navy-ink); font-weight: 600; }
 
 /* single lime underline that travels to whichever section is on screen */
 .nav__ul {
@@ -99,7 +99,7 @@
   bottom: calc(-13 * var(--u));
   width: calc(19 * var(--u));
   height: calc(3.4 * var(--u));
-  background: var(--lime);
+  background: var(--blue-primary);
   border-radius: 2px;
   transform-origin: 0 50%;
   translate: var(--ul-x, 0) 0;
@@ -151,7 +151,7 @@
 .burger__box i {
   display: block;
   height: calc(2 * var(--u));
-  background: #111;
+  background: var(--navy-ink);
   border-radius: 2px;
   transition: transform .42s var(--e-out), opacity .24s linear, width .42s var(--e-out);
   transform-origin: 50% 50%;
@@ -216,10 +216,10 @@
     inset: 0 0 auto;
     z-index: 30;
     padding: 78px clamp(22px, 6vw, 40px) clamp(26px, 7vw, 44px);
-    background: rgba(255, 255, 255, .97);
+    background: var(--surface-drawer);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 24px 60px rgba(10, 12, 8, .12);
+    box-shadow: 0 24px 60px var(--shadow-sm);
     transform: translate3d(0, -101%, 0);
     transition: transform .62s var(--e-out), visibility .62s;
     visibility: hidden;
@@ -231,9 +231,9 @@
     font-size: clamp(21px, 6.4vw, 29px);
     font-weight: 600;
     line-height: 1.72;
-    color: #131317;
+    color: var(--ink-2);
   }
-  .nav a.is-current { color: #000; }
+  .nav a.is-current { color: var(--navy-ink); }
   .nav__ul { display: none; }
 
   .brand { gap: clamp(5px, 1.8vw, 8px); }

@@ -15,7 +15,7 @@
              min(calc(1cqw / 15.36), 0.84px));
   position: relative;
   container-type: inline-size;
-  background: #fcfcfc;
+  background: var(--surface-alt);
   /* height is set by deck.js: one screen plus every slide's travel and every transition */
 }
 .deck__pin {
@@ -23,13 +23,13 @@
   top: 0;
   height: 100vh;
   overflow: hidden;
-  background: #fcfcfc;
+  background: var(--surface-alt);
 }
 .deck__slide {
   position: absolute;
   left: 0; right: 0; top: 0;
   min-height: 100vh;                      /* taller where its content is: the pin does the clipping */
-  background: #fcfcfc;
+  background: var(--surface-alt);
   will-change: transform, opacity;
   transform: translate3d(100%, 0, 0);     /* a slide waits to the right until the deck sets it */
 }
