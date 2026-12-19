@@ -32,10 +32,11 @@
   gap: calc(11 * var(--u));
 }
 .brand__mark {
-  width: calc(50 * var(--u));
+  width: calc(46 * var(--u));
   height: auto;
   overflow: visible;
   flex: none;
+  object-fit: contain;
 }
 .brand__text { display: block; }
 .brand__slide { display: block; }

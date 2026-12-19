@@ -1,6 +1,5 @@
 /* ==========================================================================
-   SARGNEXUS Digital — Foundation Entry Module
-   Wires header/overture, back-to-top pill, and shared reveal utility.
+   SARGNEXUS Digital — Application Entry Module
    ========================================================================== */
 
 import { initHeader } from './header.js';
@@ -8,8 +7,10 @@ import { initHero } from './hero.js';
 import { initAbout } from './about.js';
 import { initDeck } from './deck.js';
 import { initServices } from './services.js';
-import { initSnake } from './snake.js';
+import { initWhy } from './why.js';
 import { initGrow } from './grow.js';
+import { initWork } from './work.js';
+import { initContact } from './contact.js';
 import { initBackToTop } from './hints.js';
 import { initReveals } from './reveal.js';
 
@@ -18,7 +19,9 @@ initHero();
 initAbout();
 initDeck();
 initServices();
-initSnake();
+initWhy();
 initGrow();
+initWork();
+initContact();
 initBackToTop();
 initReveals();

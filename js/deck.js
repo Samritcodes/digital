@@ -1,6 +1,6 @@
 /* ==========================================================================
    SARGNEXUS Digital — Section 4 · Pinned Horizontal Deck
-   Three slides: Services → AI Snake Marketing → Our Approach / Growth System.
+   Three slides: Capabilities → Why SARGNEXUS → Process.
    Scroll-scrubbed via requestAnimationFrame + CSS custom properties (--story).
    Toggles `is-deck-pinned` on <html> while pinned so WhatsApp & Back-to-Top
    step aside cleanly.

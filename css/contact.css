@@ -1,0 +1,293 @@
+@charset "utf-8";
+/* ==========================================================================
+   SARGNEXUS Digital — Section 5 · Contact & Section 6 · Final CTA
+   All colors from css/tokens.css. Zero hardcoded hex.
+   ========================================================================== */
+
+.contact,
+.after > section.contact {
+  position: relative;
+  background: var(--paper);
+  color: var(--navy-ink);
+  overflow-x: clip;
+}
+
+.contact__wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(60px, 7vw, 110px) clamp(20px, 4vw, 60px);
+}
+
+.contact__head {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.contact__kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.contact__kicker i { display: block; width: 34px; height: 2px; background: var(--blue-primary); }
+
+.contact__title {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 4.4vw, 58px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  color: var(--navy-ink);
+}
+.contact__title em { font-style: normal; color: var(--blue-primary); }
+
+.contact__sub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  max-width: 56ch;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+
+/* ── Inquiry Form Card ────────────────────────────────────────────────── */
+.cform {
+  padding: clamp(24px, 3vw, 38px);
+  border-radius: 22px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 46px var(--shadow-xs);
+  display: grid;
+  gap: 18px;
+}
+
+.cform__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cform__field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cform__field label,
+.cform__label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy-ink);
+}
+.cform__field input,
+.cform__field select,
+.cform__field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border-input);
+  background: var(--surface-input);
+  color: var(--navy-ink);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+.cform__field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.cform__field input:focus,
+.cform__field select:focus,
+.cform__field textarea:focus {
+  background: var(--white);
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.cform__field.is-error input,
+.cform__field.is-error select,
+.cform__field.is-error textarea {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.cform__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.schip {
+  appearance: none;
+  border: 1px solid var(--border-input);
+  background: var(--surface-chip);
+  color: var(--ink-2);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.schip:hover { border-color: var(--blue-primary); }
+.schip.is-selected {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+  color: var(--white);
+}
+
+.cform__err {
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.cform__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cform__btn {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cform__btn--primary {
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue-primary);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background .25s, transform .25s var(--e-out);
+}
+.cform__btn--primary:hover, .cform__btn--primary:focus-visible {
+  background: var(--blue-deep);
+  transform: translateY(-2px);
+}
+
+/* ── Dark Navy Direct Details Card ────────────────────────────────────── */
+.cdirect {
+  padding: clamp(26px, 3vw, 38px);
+  border-radius: 22px;
+  background: var(--navy-900);
+  color: var(--white);
+  border: 1px solid var(--rule-dark);
+  display: grid;
+  gap: 20px;
+}
+.cdirect__kicker {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--blue-accent);
+}
+.cdirect__list {
+  display: grid;
+  gap: 16px;
+}
+.cdirect__item {
+  display: grid;
+  gap: 3px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule-dark-faint);
+}
+.cdirect__item:last-child { border-bottom: 0; padding-bottom: 0; }
+.cdirect__item span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+.cdirect__item a, .cdirect__item p {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-light-2);
+  word-break: break-word;
+}
+.cdirect__item a:hover { color: var(--blue-accent); }
+
+.cdirect__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+}
+.cdirect__soc {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--navy-800);
+  border: 1px solid var(--rule-dark);
+  color: var(--ink-light-2);
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color .2s, background .2s;
+}
+.cdirect__soc:hover {
+  border-color: var(--blue-accent);
+  background: var(--blue-primary);
+  color: var(--white);
+}
+
+/* ── Final CTA Band ───────────────────────────────────────────────────── */
+.cta-final,
+.after > section.cta-final {
+  background: var(--navy-950);
+  color: var(--white);
+  border-top: 1px solid var(--rule-dark-faint);
+}
+.cta-final__wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.cta-final__kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--blue-accent);
+  margin-bottom: 12px;
+}
+.cta-final__title {
+  margin: 0;
+  font-size: clamp(32px, 4.6vw, 62px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.035em;
+  color: var(--white);
+}
+.cta-final__title em { font-style: normal; color: var(--blue-accent); }
+.cta-final__btn { height: 52px; padding: 0 30px; font-size: 15px; font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .contact__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .cform__row { grid-template-columns: 1fr; }
+  .cform__actions { flex-direction: column; }
+  .cform__btn { width: 100%; justify-content: center; }
+}

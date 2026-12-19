@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SARGNEXUS Digital — Brands Today. Bigger Tomorrows.</title>
-    <meta name="description" content="SARGNEXUS Digital — [TAGLINE]. Strategy, content, technology, and performance marketing all under one roof.">
+  <title>SARGNEXUS Digital — Company Portfolio</title>
+  <meta name="description" content="We help businesses get noticed, reach the right people, and turn online attention into real customers.">
+  <link rel="canonical" href="https://sargnexus.digital/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SARGNEXUS Digital">
-  <meta property="og:title" content="SARGNEXUS Digital — Brands Today. Bigger Tomorrows.">
-  <meta property="og:description" content="[TAGLINE] — Strategy. Content. Technology. Performance.">
+  <meta property="og:title" content="SARGNEXUS Digital — Company Portfolio">
+  <meta property="og:description" content="We help businesses get noticed, reach the right people, and turn online attention into real customers.">
   <meta property="og:url" content="https://sargnexus.digital/">
-  <!-- TODO: replace og:image & favicons with public/brand/og-cover.* and public/brand/favicon.* -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5fff'/%3E%3Cpath d='M42 20H26a6 6 0 0 0 0 12h12a6 6 0 0 1 0 12H22' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:image" content="public/brand/portfolio/poster-01-og.jpg">
+  <link rel="icon" type="image/png" href="public/brand/sargnexus_digital_icon.png">
+  <link rel="apple-touch-icon" href="public/brand/sargnexus_digital_icon.png">
   <link rel="preload" href="public/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className += " js";</script>
   <link rel="stylesheet" href="css/tokens.css">
@@ -20,8 +22,10 @@
   <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/deck.css">
   <link rel="stylesheet" href="css/services.css">
-  <link rel="stylesheet" href="css/snake.css">
+  <link rel="stylesheet" href="css/why.css">
   <link rel="stylesheet" href="css/grow.css">
+  <link rel="stylesheet" href="css/work.css">
+  <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/cta.css">
   <link rel="stylesheet" href="css/hints.css">
@@ -29,25 +33,13 @@
 <body>
   <a class="skip" href="#about">Skip to content</a>
 
+  <!-- ══ HEADER & OVERTURE ══════════════════════════════════════════════ -->
   <header class="bar" data-bar>
     <a class="brand" href="#hero" data-brand>
-      <!-- TODO: replace with public/brand/logo.* / logo-mark.* -->
-      <svg class="brand__mark" viewBox="0 0 411 402" aria-hidden="true" data-mark>
-        <defs>
-          <mask id="snx-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="411" height="402">
-            <rect width="411" height="402" fill="var(--mask-on)"/>
-            <path data-sym
-              d="M170.00 134.00L228.00 167.50L228.00 234.50L170.00 268.00Z M228.00 167.50L286.00 201.00L286.00 201.00L228.00 234.50Z"
-              data-play="M170.00 134.00L228.00 167.50L228.00 234.50L170.00 268.00Z M228.00 167.50L286.00 201.00L286.00 201.00L228.00 234.50Z"
-              data-pause="M168.00 134.00L200.00 134.00L200.00 268.00L168.00 268.00Z M234.00 134.00L266.00 134.00L266.00 268.00L234.00 268.00Z"
-              fill="var(--mask-off)" stroke="var(--mask-off)" stroke-width="6" stroke-linejoin="round"/>
-          </mask>
-        </defs>
-        <rect x="20" y="18" width="371" height="366" rx="88" fill="var(--blue-primary)" mask="url(#snx-cut)"/>
-      </svg>
+      <img class="brand__mark" src="public/brand/sargnexus_digital_icon.png" width="46" height="40" alt="" data-mark>
       <span class="brand__text"><span class="brand__slide" data-brand-text>
         <span class="brand__name">SARGNEXUS <em>DIGITAL</em></span>
-        <span class="brand__sub">[TAGLINE]</span>
+        <span class="brand__sub">Grow Your Business Online.</span>
       </span></span>
       <span class="u-sr">SARGNEXUS Digital — home</span>
     </a>
@@ -62,514 +54,783 @@
       <ul>
         <li data-reveal="bar"><a href="#hero" class="is-current" aria-current="page"><span>Home</span></a></li>
         <li data-reveal="bar"><a href="#about"><span>About</span></a></li>
-        <li data-reveal="bar"><a href="#services"><span>Services</span></a></li>
-        <li data-reveal="bar"><a href="#work"><span>Our Work</span></a></li>
-        <li data-reveal="bar"><a href="#team"><span>Team</span></a></li>
+        <li data-reveal="bar"><a href="#services"><span>Capabilities</span></a></li>
+        <li data-reveal="bar"><a href="#work"><span>Work</span></a></li>
+        <li data-reveal="bar"><a href="#process"><span>Process</span></a></li>
         <li data-reveal="bar"><a href="#contact"><span>Contact</span></a></li>
       </ul>
-      <a class="pill nav__cta" href="#contact"><span>Let’s Build Your Growth</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg></a>
+      <a class="pill nav__cta" href="#contact"><span>Start a Project</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg></a>
     </nav>
 
     <a class="pill pill--sm" href="#contact" data-reveal="bar">
-      <span>Let’s Build Your Growth</span>
+      <span>Start a Project</span>
       <svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg>
     </a>
   </header>
 
-  <section class="hero" id="hero" data-hero>
-  <div class="stage" data-stage>
-
-    <!-- ══ depth stack ═══════════════════════════════════════════════ -->
-    <div class="world" data-world>
-
-      <!-- backdrop: paper, arc sweep, outline card -->
-      <div class="plane plane--back" data-depth="-260">
-        <div class="paper"></div>
-        <img class="arc" src="public/assets/img/arc-left.webp" alt="" aria-hidden="true" decoding="async">
-        <div class="frame-card" aria-hidden="true"></div>
-      </div>
-
-      <!-- the oversized house mark -->
-      <div class="plane plane--san" data-depth="-168">
-        <div class="san" data-san aria-hidden="true"><span>SNX</span></div>
-      </div>
-
-      <!-- handwritten line, painted on the wall behind the team -->
-      <div class="plane plane--ink" data-depth="-132">
-        <div class="ink ink--grow" data-ink="grow"><svg viewBox="0 0 354 180" role="img" aria-label="Grow Together"><defs><mask id="pen-grow" maskUnits="userSpaceOnUse" x="-24" y="-24" width="402" height="228"><path class="pen" stroke-width="7.4" d="M56.0 26.0L58.0 21.0L58.0 15.0L54.0 10.0L51.0 10.0L43.0 17.0L31.0 33.0L24.0 47.0L19.0 61.0L18.0 69.0L17.0 70.0L17.0 85.0L23.0 90.0L32.0 87.0L39.0 80.0L43.0 74.0L44.0 70.0L47.0 68.0L49.0 68.0"/><path class="pen" stroke-width="7.4" d="M39.0 52.0L50.0 46.0L56.0 45.0L59.0 42.0L60.0 39.0L61.0 40.0L67.0 40.0"/><path class="pen" stroke-width="7.4" d="M46.0 104.0L46.0 91.0L47.0 90.0L48.0 77.0L50.0 71.0L49.0 66.0L56.0 49.0L56.0 45.0"/><path class="pen" stroke-width="7.4" d="M56.0 86.0L60.0 79.0L61.0 75.0L63.0 73.0L64.0 69.0L69.0 65.0L75.0 53.0L75.0 47.0"/><path class="pen" stroke-width="7.4" d="M70.0 68.0L68.0 66.0L68.0 67.0L67.0 67.0"/><path class="pen" stroke-width="7.4" d="M96.0 45.0L99.0 40.0L102.0 40.0L103.0 41.0L103.0 45.0"/><path class="pen" stroke-width="7.4" d="M120.0 32.0L118.0 34.0L116.0 41.0L113.0 43.0L111.0 43.0L108.0 45.0L96.0 46.0L93.0 48.0L86.0 48.0L84.0 46.0L82.0 46.0L75.0 51.0"/><path class="pen" stroke-width="7.4" d="M92.0 48.0L93.0 49.0L93.0 58.0L94.0 59.0L97.0 59.0L101.0 53.0L102.0 46.0"/><path class="pen" stroke-width="7.4" d="M114.0 42.0L115.0 43.0L115.0 49.0L116.0 50.0L121.0 49.0L122.0 46.0L126.0 43.0"/><path class="pen" stroke-width="7.4" d="M129.0 31.0L126.0 40.0L126.0 44.0L128.0 47.0L132.0 47.0L135.0 44.0L135.0 42.0L138.0 36.0L138.0 33.0L139.0 32.0L139.0 26.0L138.0 25.0L139.0 23.0"/><path class="pen" stroke-width="7.4" d="M155.0 24.0L149.0 31.0L144.0 33.0L140.0 33.0L139.0 32.0"/><path class="pen" stroke-width="7.4" d="M177.0 65.0L176.0 66.0L176.0 69.0"/><path class="pen" stroke-width="7.4" d="M136.0 91.0L150.0 82.0L166.0 74.0L173.0 73.0L177.0 68.0L183.0 67.0L193.0 62.0L202.0 59.0L205.0 59.0L206.0 58.0L216.0 58.0"/><path class="pen" stroke-width="7.4" d="M160.0 147.0L160.0 136.0L161.0 135.0L163.0 117.0L164.0 116.0L166.0 101.0L167.0 100.0L168.0 92.0L169.0 91.0L171.0 80.0L173.0 76.0L173.0 73.0"/><path class="pen" stroke-width="7.4" d="M182.0 104.0L183.0 105.0L188.0 105.0"/><path class="pen" stroke-width="7.4" d="M178.0 109.0L179.0 106.0L183.0 103.0L183.0 100.0L185.0 98.0L187.0 98.0L189.0 101.0L189.0 104.0L187.0 106.0L187.0 111.0L184.0 117.0L181.0 119.0L178.0 117.0"/><path class="pen" stroke-width="7.4" d="M189.0 103.0L190.0 104.0L193.0 104.0L194.0 103.0L203.0 104.0L205.0 103.0L207.0 100.0L212.0 96.0L212.0 90.0L211.0 89.0L207.0 89.0L200.0 96.0L199.0 103.0"/><path class="pen" stroke-width="7.4" d="M211.0 97.0L213.0 98.0L213.0 102.0L214.0 103.0"/><path class="pen" stroke-width="7.4" d="M172.0 167.0L174.0 164.0L181.0 158.0L194.0 150.0L195.0 148.0L194.0 145.0L195.0 134.0L201.0 121.0L206.0 115.0L210.0 114.0L213.0 104.0L224.0 96.0L225.0 93.0L231.0 86.0L233.0 82.0"/><path class="pen" stroke-width="7.4" d="M203.0 137.0L205.0 135.0L205.0 132.0L208.0 126.0L208.0 123.0L210.0 119.0L210.0 114.0"/><path class="pen" stroke-width="7.4" d="M229.0 71.0L234.0 67.0L244.0 62.0L249.0 62.0L253.0 57.0L254.0 47.0L258.0 38.0"/><path class="pen" stroke-width="7.4" d="M203.0 137.0L203.0 143.0"/><path class="pen" stroke-width="7.4" d="M222.0 98.0L223.0 98.0L224.0 101.0L227.0 103.0L232.0 101.0L242.0 92.0"/><path class="pen" stroke-width="7.4" d="M252.0 57.0L253.0 56.0L256.0 57.0L263.0 55.0L265.0 56.0"/><path class="pen" stroke-width="7.4" d="M275.0 33.0L271.0 42.0L270.0 49.0L265.0 56.0L265.0 59.0L260.0 72.0L260.0 84.0L258.0 90.0L254.0 92.0L247.0 100.0L244.0 100.0L243.0 99.0L242.0 91.0L244.0 86.0L246.0 74.0L249.0 66.0L249.0 62.0"/><path class="pen" stroke-width="7.4" d="M275.0 51.0L269.0 49.0L269.0 50.0"/><path class="pen" stroke-width="7.4" d="M294.0 62.0L287.0 71.0L286.0 75.0L282.0 78.0L278.0 83.0L274.0 84.0L272.0 82.0L272.0 76.0L273.0 75.0L273.0 72.0L272.0 71.0L269.0 72.0L264.0 79.0L260.0 80.0"/><path class="pen" stroke-width="7.4" d="M213.0 153.0L227.0 146.0L236.0 144.0L241.0 140.0L245.0 139.0L254.0 134.0L264.0 131.0L273.0 126.0L284.0 123.0L289.0 119.0L298.0 117.0"/><path class="pen" stroke-width="7.4" d="M338.0 99.0L332.0 99.0L331.0 98.0L317.0 99.0L316.0 100.0L306.0 101.0L302.0 103.0L298.0 103.0L287.0 107.0L284.0 107.0L260.0 117.0L258.0 117.0L244.0 124.0L242.0 124.0L230.0 131.0L223.0 133.0L208.0 142.0L201.0 144.0L199.0 146.0L195.0 146.0"/><path class="pen" stroke-width="7.4" d="M284.0 77.0L285.0 77.0L288.0 81.0L291.0 81.0L296.0 78.0L300.0 73.0L304.0 72.0"/><path class="pen" stroke-width="7.4" d="M303.0 75.0L304.0 74.0L304.0 70.0L307.0 65.0L307.0 62.0L309.0 58.0L317.0 54.0L320.0 56.0L323.0 56.0L326.0 53.0"/></mask></defs><image href="public/assets/img/grow-together.webp" data-mask="pen-grow" x="0" y="0" width="354" height="180"/></svg></div>
-      </div>
-
-      <!-- the team, foreground. `Hero section replacement .PNG` shipped exactly
-           as delivered (team.webp is a lossless encode of the same pixels). Each
-           [data-person] layer rises on its own beat; with the group supplied
-           as one cutout there is one layer, so the group rises whole. -->
-      <div class="plane plane--team" data-depth="0">
-        <!-- TODO: replace with public/brand/team-hero.* -->
-        <div class="team" data-team role="img" aria-label="SARGNEXUS Digital team placeholder">
-          <div class="team__layer team__placeholder" data-person></div>
-          <i class="team__light" data-light aria-hidden="true"><b></b></i>
+  <!-- ══ HERO (No-people 5-plane parallax showcase) ═════════════════════ -->
+  <section class="hero" id="hero" data-hero aria-label="SARGNEXUS Digital">
+    <div class="stage" data-stage aria-hidden="true">
+      <div class="world" data-world>
+        <div class="plane plane--back" data-depth="-260">
+          <div class="paper"></div>
+          <div class="frame-card"></div>
         </div>
 
+        <div class="plane plane--san" data-depth="-168">
+          <div class="san" data-san><span>SARGNEXUS</span></div>
+        </div>
 
-      <!-- foliage, closest to the lens -->
-      <div class="plane plane--fronds" data-depth="150">
+        <div class="plane plane--ink" data-depth="-132">
+          <div class="ink ink--tag">Bhubaneswar · Odisha · India</div>
+        </div>
+
+        <div class="plane plane--team" data-depth="0">
+          <div class="showcase" data-team>
+            <figure class="showcase__card showcase__card--left team__layer" data-person data-order="1">
+              <img src="public/brand/portfolio/video-01.jpg" alt="" decoding="async">
+            </figure>
+            <figure class="showcase__card showcase__card--main team__layer" data-person data-order="0">
+              <img src="public/brand/portfolio/poster-01.jpg" alt="" fetchpriority="high" decoding="async">
+            </figure>
+            <figure class="showcase__card showcase__card--right team__layer" data-person data-order="2">
+              <img src="public/brand/portfolio/poster-04.jpg" alt="" decoding="async">
+            </figure>
+            <figure class="showcase__card showcase__card--mini team__layer" data-person data-order="3">
+              <img src="public/brand/portfolio/video-09.jpg" alt="" decoding="async">
+            </figure>
+            <div class="showcase__badge team__layer" data-person data-order="4">
+              <img src="public/brand/sargnexus_digital_icon.png" alt="">
+            </div>
+            <i class="team__light" data-light aria-hidden="true"><b></b></i>
+          </div>
+        </div>
+
+        <div class="plane plane--fronds" data-depth="150"></div>
       </div>
     </div>
 
-    <!-- ══ interface ═════════════════════════════════════════════════ -->
     <div class="ui">
-
-
       <div class="lede">
-        <p class="eyebrow" data-reveal="lede"><span>[TAGLINE]</span><i></i></p>
-
+        <p class="eyebrow" data-reveal="lede"><i></i><span>SARGNEXUS Digital</span></p>
         <h1 class="h1">
-          <span class="line" data-line><span class="line__in">BRANDS TODAY.</span></span>
-          <span class="line" data-line><span class="line__in"><em>BIGGER</em> TOMORROWS.</span></span>
+          <span class="line"><span class="line__in">Grow Your</span></span>
+          <span class="line"><span class="line__in">Business <em>Online.</em></span></span>
         </h1>
-
-        <p class="sub" data-reveal="lede">Strategy. Content. Technology. Performance.<br>All under one roof.</p>
-
-        <a class="pill pill--lg" href="#contact" data-reveal="lede">
-          <span>Let’s Work Together</span>
-          <svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg>
-        </a>
+        <p class="sub" data-reveal="lede">Built for brands that want to look better, show up consistently, and turn online attention into real customers.</p>
+        <div class="hero__ctas" data-reveal="lede">
+          <a class="pill pill--lg" href="#cat-videos"><span>Watch Work</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg></a>
+          <a class="hero__link" href="#contact">Start a Conversation →</a>
+        </div>
       </div>
 
-      <aside class="rail">
-        <ul class="rail__list">
-          <li data-reveal="rail">PEOPLE</li>
-          <li data-reveal="rail">IDEAS</li>
-          <li data-reveal="rail">STRATEGY</li>
-          <li data-reveal="rail">CREATIVITY</li>
-          <li data-reveal="rail"><span>REAL RESULTS</span><i></i></li>
+      <!-- Mobile / tablet visual strip (hidden on desktop) -->
+      <div class="showcase-mobile" aria-hidden="true">
+        <div class="showcase-mobile__card"><img src="public/brand/portfolio/poster-01.jpg" alt=""></div>
+        <div class="showcase-mobile__card"><img src="public/brand/portfolio/video-01.jpg" alt=""></div>
+        <div class="showcase-mobile__card"><img src="public/brand/portfolio/poster-04.jpg" alt=""></div>
+      </div>
+
+      <div class="hero__meta" data-reveal="lede">
+        <ul class="hero__disciplines">
+          <li>Social Media</li>
+          <li>Web Development</li>
+          <li>Performance Ads</li>
+          <li>Branding</li>
+          <li>Video &amp; Motion</li>
+          <li>SEO &amp; GBP</li>
         </ul>
-        <p class="rail__note" data-reveal="rail">More than marketing.<br>A growth partner for<br>brands that aim higher.</p>
-      </aside>
-
-      <div class="ink ink--quote" data-ink="quote"><svg viewBox="0 0 170 218" role="img" aria-label="Ideas. Execution. Growth."><defs><mask id="pen-quote" maskUnits="userSpaceOnUse" x="-24" y="-24" width="218" height="266"><path class="pen" stroke-width="7.8" d="M9.0 42.0L11.0 41.0L11.0 39.0L13.0 36.0"/><path class="pen" stroke-width="7.8" d="M28.0 60.0L29.0 59.0L31.0 48.0L33.0 44.0L34.0 37.0L36.0 33.0L36.0 30.0L38.0 26.0L38.0 21.0"/><path class="pen" stroke-width="7.8" d="M26.0 28.0L33.0 22.0L38.0 21.0L42.0 17.0L47.0 15.0"/><path class="pen" stroke-width="7.8" d="M43.0 50.0L48.0 45.0L49.0 41.0L52.0 38.0L57.0 22.0L63.0 9.0"/><path class="pen" stroke-width="7.8" d="M23.0 116.0L21.0 114.0L21.0 110.0L22.0 109.0L22.0 106.0L26.0 100.0L26.0 94.0L27.0 93.0L28.0 86.0"/><path class="pen" stroke-width="7.8" d="M35.0 97.0L26.0 100.0"/><path class="pen" stroke-width="7.8" d="M20.0 71.0L27.0 67.0L29.0 64.0L36.0 62.0"/><path class="pen" stroke-width="7.8" d="M18.0 91.0L22.0 87.0L28.0 86.0L29.0 83.0L33.0 79.0L36.0 79.0L40.0 76.0L42.0 76.0L47.0 73.0L50.0 73.0"/><path class="pen" stroke-width="7.8" d="M28.0 60.0L28.0 63.0L29.0 64.0"/><path class="pen" stroke-width="7.8" d="M52.0 57.0L50.0 53.0L50.0 49.0L47.0 46.0L47.0 47.0L46.0 47.0"/><path class="pen" stroke-width="7.8" d="M51.0 54.0L53.0 54.0L56.0 51.0L58.0 46.0L61.0 43.0L61.0 39.0L65.0 35.0"/><path class="pen" stroke-width="7.8" d="M59.0 45.0L66.0 44.0L69.0 39.0"/><path class="pen" stroke-width="7.8" d="M94.0 74.0L92.0 78.0L92.0 82.0L90.0 84.0"/><path class="pen" stroke-width="7.8" d="M83.0 24.0L79.0 30.0L79.0 33.0"/><path class="pen" stroke-width="7.8" d="M67.0 32.0L65.0 34.0L65.0 36.0L69.0 39.0L72.0 38.0L77.0 33.0L79.0 33.0L81.0 35.0L91.0 33.0L93.0 30.0L92.0 28.0L92.0 22.0L96.0 19.0L99.0 21.0L101.0 21.0L104.0 19.0"/><path class="pen" stroke-width="7.8" d="M86.0 82.0L87.0 84.0L91.0 84.0L92.0 85.0L95.0 85.0L98.0 82.0L101.0 82.0L106.0 61.0L110.0 56.0L110.0 50.0L113.0 47.0"/><path class="pen" stroke-width="7.8" d="M95.0 65.0L97.0 65.0L103.0 61.0L106.0 61.0"/><path class="pen" stroke-width="7.8" d="M90.0 37.0L91.0 33.0"/><path class="pen" stroke-width="7.8" d="M93.0 29.0L98.0 25.0L99.0 21.0"/><path class="pen" stroke-width="7.8" d="M118.0 54.0L117.0 55.0L110.0 56.0"/><path class="pen" stroke-width="7.8" d="M152.0 54.0L152.0 56.0L147.0 63.0L143.0 64.0"/><path class="pen" stroke-width="7.8" d="M62.0 131.0L64.0 128.0L64.0 122.0L63.0 121.0L59.0 122.0L52.0 129.0L42.0 147.0L38.0 161.0L38.0 168.0L40.0 171.0L45.0 171.0L52.0 163.0L58.0 158.0"/><path class="pen" stroke-width="7.8" d="M29.0 122.0L38.0 115.0L41.0 114.0L43.0 112.0L45.0 107.0L48.0 104.0L48.0 99.0L47.0 99.0L45.0 96.0"/><path class="pen" stroke-width="7.8" d="M53.0 147.0L55.0 147.0L58.0 145.0L62.0 145.0L66.0 139.0L69.0 139.0"/><path class="pen" stroke-width="7.8" d="M54.0 92.0L51.0 97.0L48.0 100.0L47.0 99.0"/><path class="pen" stroke-width="7.8" d="M65.0 90.0L63.0 92.0L63.0 94.0L59.0 97.0L59.0 101.0L57.0 101.0L56.0 103.0L52.0 106.0L47.0 105.0"/><path class="pen" stroke-width="7.8" d="M63.0 94.0L67.0 97.0"/><path class="pen" stroke-width="7.8" d="M58.0 101.0L59.0 100.0L60.0 101.0L64.0 101.0L68.0 96.0L70.0 96.0L72.0 94.0L72.0 90.0L75.0 85.0L78.0 84.0L83.0 88.0L85.0 87.0L87.0 84.0"/><path class="pen" stroke-width="7.8" d="M71.0 95.0L77.0 94.0L82.0 87.0"/><path class="pen" stroke-width="7.8" d="M119.0 140.0L118.0 131.0L122.0 121.0L123.0 115.0"/><path class="pen" stroke-width="7.8" d="M113.0 69.0L110.0 80.0L104.0 85.0L102.0 85.0L101.0 82.0"/><path class="pen" stroke-width="7.8" d="M113.0 118.0L118.0 115.0L123.0 115.0L126.0 111.0L126.0 106.0L128.0 100.0"/><path class="pen" stroke-width="7.8" d="M140.0 95.0L137.0 102.0L137.0 106.0L135.0 107.0L135.0 109.0L133.0 111.0L132.0 123.0L130.0 126.0L129.0 131.0L126.0 135.0L121.0 138.0L119.0 138.0"/><path class="pen" stroke-width="7.8" d="M126.0 110.0L127.0 111.0L128.0 110.0L134.0 110.0"/><path class="pen" stroke-width="7.8" d="M110.0 79.0L111.0 80.0L114.0 80.0L120.0 75.0L120.0 71.0L122.0 68.0L127.0 66.0L134.0 66.0"/><path class="pen" stroke-width="7.8" d="M120.0 74.0L123.0 75.0L125.0 73.0L126.0 67.0"/><path class="pen" stroke-width="7.8" d="M134.0 70.0L134.0 66.0L138.0 61.0L142.0 61.0L143.0 62.0L143.0 66.0"/><path class="pen" stroke-width="7.8" d="M155.0 95.0L155.0 93.0L157.0 90.0"/><path class="pen" stroke-width="7.8" d="M57.0 170.0L58.0 157.0L60.0 154.0L62.0 145.0"/><path class="pen" stroke-width="7.8" d="M63.0 166.0L66.0 159.0L70.0 155.0L74.0 144.0L77.0 142.0L87.0 143.0L89.0 141.0L90.0 137.0"/><path class="pen" stroke-width="7.8" d="M72.0 197.0L74.0 195.0L88.0 188.0L101.0 184.0L107.0 179.0L120.0 176.0"/><path class="pen" stroke-width="7.8" d="M85.0 151.0L86.0 150.0L86.0 145.0L87.0 143.0"/><path class="pen" stroke-width="7.8" d="M100.0 132.0L98.0 137.0L98.0 141.0L89.0 141.0"/><path class="pen" stroke-width="7.8" d="M106.0 131.0L105.0 133.0L105.0 139.0L98.0 141.0"/><path class="pen" stroke-width="7.8" d="M72.0 181.0L74.0 181.0L91.0 172.0L105.0 167.0L110.0 164.0L134.0 156.0L138.0 156.0L139.0 155.0L148.0 154.0L149.0 153.0L158.0 153.0"/><path class="pen" stroke-width="7.8" d="M113.0 125.0L112.0 126.0L112.0 131.0L110.0 136.0L107.0 139.0L105.0 139.0"/><path class="pen" stroke-width="7.8" d="M112.0 130.0L113.0 131.0L118.0 131.0"/><path class="pen" stroke-width="7.8" d="M149.0 116.0L147.0 118.0L145.0 123.0L141.0 126.0L139.0 126.0L136.0 122.0L132.0 122.0"/></mask></defs><image href="public/assets/img/ideas-growth.webp" data-mask="pen-quote" x="0" y="0" width="170" height="218"/></svg></div>
-
-      <footer class="stats" data-stats>
-        <ul class="stats__list">
-          <li class="stat" data-reveal="stat">
-            <svg class="stat__icon" viewBox="2.4 4.6 19.3 14.6" aria-hidden="true"><path d="M8.6 11.2a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Zm7.6.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2ZM8.6 13c-3 0-6 1.5-6 3.4V19h12v-2.6c0-1.9-3-3.4-6-3.4Zm7.6.5c-.7 0-1.5.1-2.2.3 1.2.9 2 2 2 3.6V19h6v-2.2c0-1.7-2.7-3.3-5.8-3.3Z"/></svg>
-            <span class="stat__body"><b data-count="75" data-suffix="+">75+</b><em>Businesses Served</em></span>
-          </li>
-          <li class="stat" data-reveal="stat"><i class="rule-v"></i>
-            <svg class="stat__icon" viewBox="3 4 18 16" aria-hidden="true"><rect x="3" y="13.5" width="4.6" height="6.5" rx="1"/><rect x="9.7" y="9" width="4.6" height="11" rx="1"/><rect x="16.4" y="4" width="4.6" height="16" rx="1"/></svg>
-            <span class="stat__body"><b data-count="2" data-prefix="" data-suffix="Cr+">2Cr+</b><em>Revenue Generated</em></span>
-          </li>
-          <li class="stat" data-reveal="stat"><i class="rule-v"></i>
-            <svg class="stat__icon" viewBox="4.4 1.8 14.4 20.4" aria-hidden="true"><path d="M13.6 2 4.5 13.4h5.4L9.2 22l9.4-11.7h-5.6L13.6 2Z"/></svg>
-            <span class="stat__body"><b data-count="5" data-suffix="X">5X</b><em>Average Growth</em></span>
-          </li>
-          <li class="stat" data-reveal="stat"><i class="rule-v"></i>
-            <svg class="stat__icon stat__icon--line" viewBox="2.4 2.2 25.2 13.6" aria-hidden="true"><path d="M15 9c2-3.4 3.7-5.2 6-5.2A5.2 5.2 0 0 1 21 14.2c-2.3 0-4-1.8-6-5.2Zm0 0c-2 3.4-3.7 5.2-6 5.2A5.2 5.2 0 0 1 9 3.8c2.3 0 4 1.8 6 5.2Z"/></svg>
-            <span class="stat__body"><b data-count="100" data-suffix="%">100%</b><em>Commitment to Results</em></span>
-          </li>
-        </ul>
-
-        <p class="pull" data-reveal="stat">
-          <i class="rule-v"></i>
-          <i class="pull__rule"></i>
-          <svg class="pull__q pull__q--open" viewBox="0 0 20 16" aria-hidden="true"><path d="M0 16V8.6C0 3.9 2.5.9 7 0l.9 2.9C5.4 3.6 4 5.1 3.9 7.2H8V16H0Zm11 0V8.6c0-4.7 2.5-7.7 7-8.6l.9 2.9c-2.5.7-3.9 2.2-4 4.3H19V16h-8Z"/></svg>
-          <span class="pull__text">Great brands aren’t built alone.<br>They’re built by people who care.</span>
-          <svg class="pull__q pull__q--close" viewBox="0 0 20 16" aria-hidden="true"><path d="M20 0v7.4c0 4.7-2.5 7.7-7 8.6l-.9-2.9c2.5-.7 3.9-2.2 4-4.3H12V0h8ZM9 0v7.4c0 4.7-2.5 7.7-7 8.6l-.9-2.9c2.5-.7 3.9-2.2 4-4.3H1V0h8Z"/></svg>
-        </p>
-      </footer>
+        <span class="hero__loc">sargnexus.digital</span>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
   <main class="after">
-    <section class="about" id="about" data-about aria-labelledby="founder-name">
-    <div class="founder" data-founder>
-      <figure class="founder__photo" data-photo>
-        <!-- TODO: replace with public/brand/founder.* --><div class="founder__placeholder" role="img" aria-label="[FOUNDER NAME]"></div>
-        <img class="founder__ink" src="public/assets/img/ink-impact.webp" width="180" height="162" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      </figure>
-
-      <div class="founder__copy" data-copy>
-        <p class="kicker" data-in><i></i><span>The Founder</span></p>
-        <h2 class="name" id="founder-name" data-in><span class="name__first">[FOUNDER</span><span class="name__last">NAME]</span></h2>
-        <p class="role" data-in>[FOUNDER ROLE / TITLE]</p>
-        <p class="bio" data-in>A bigger vision. A bolder tomorrow.<br> Building businesses at the intersection<br> of creativity, technology and real opportunities.</p>
-        <a class="watch" href="#contact" data-placeholder="[SOCIAL / STORY LINK]" data-in>
-          <span class="watch__ring" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 1.5v19l16-9.5z"/></svg></span>
-          <span class="watch__label">Watch<br>My Story</span>
-        </a>
-      </div>
-
-      <div class="founder__quote" data-quote>
-        <span class="quote__mark" aria-hidden="true"><svg viewBox="0 0 20 16"><path d="M0 16V8.6C0 3.9 2.5.9 7 0l.9 2.9C5.4 3.6 4 5.1 3.9 7.2H8V16H0Zm11 0V8.6c0-4.7 2.5-7.7 7-8.6l.9 2.9c-2.5.7-3.9 2.2-4 4.3H19V16h-8Z"/></svg></span>
-        <blockquote class="quote__text">Don’t just build a brand<br> people see. Build a brand<br> people remember —<br> and a business that grows.</blockquote>
-        <i class="quote__rule" aria-hidden="true"></i>
-        <!-- TODO: replace with public/brand/signature.* --><span class="quote__sign quote__sign--placeholder">[FOUNDER NAME]</span>
-        <span class="quote__who">Founder</span>
-      </div>
-
-      <aside class="founder__rail" data-rail>
-        <i class="rail__rule" aria-hidden="true"></i>
-        <ul class="rail__values"><li>People</li><li>Ideas</li><li>Strategy</li><li>Execution</li><li>Growth</li></ul>
-        <i class="rail__tick" aria-hidden="true"></i>
-        <dl class="rail__stats">
-          <div><dt>4+</dt><dd>Businesses</dd></div>
-          <div><dt>10+</dt><dd>Years experience</dd></div>
-          <div><dt><span role="img" aria-label="Infinite">∞</span></dt><dd>Bigger tomorrows</dd></div>
-        </dl>
-      </aside>
-    </div>
-
-    <div class="group" data-group>
-      <div class="group__copy" data-gcopy>
-        <p class="kicker kicker--dark" data-in><span>The Group</span><i></i></p>
-        <h3 class="group__title" data-in><span>One founder.</span><em>Multiple industries.</em></h3>
-        <p class="group__sub" data-in>Different industries. A common mindset —<br> to create real value.</p>
-      </div>
-
-      <ul class="cards" data-cards>
-      <li class="card card--dark" data-card>
-        <a class="card__link" href="#services" aria-label="[DIVISION 1 NAME]">
-          <span class="card__badge"><span class="card__num">01</span><span class="card__name">[DIVISION 1 NAME]</span></span>
-          <span class="card__text">[One-line description for Division 1]</span>
-          <span class="card__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></span>
-        </a>
-      </li>
-      <li class="card card--dark" data-card>
-        <a class="card__link" href="#services" aria-label="[DIVISION 2 NAME]">
-          <span class="card__badge"><span class="card__num">02</span><span class="card__name">[DIVISION 2 NAME]</span></span>
-          <span class="card__text">[One-line description for Division 2]</span>
-          <span class="card__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></span>
-        </a>
-      </li>
-      <li class="card card--light" data-card>
-        <a class="card__link" href="#services" aria-label="[DIVISION 3 NAME]">
-          <span class="card__badge"><span class="card__num">03</span><span class="card__name">[DIVISION 3 NAME]</span></span>
-          <span class="card__text">[One-line description for Division 3]</span>
-          <span class="card__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></span>
-        </a>
-      </li>
-      <li class="card card--dark" data-card>
-        <a class="card__link" href="#services" aria-label="[DIVISION 4 NAME]">
-          <span class="card__badge"><span class="card__num">04</span><span class="card__name">[DIVISION 4 NAME]</span></span>
-          <span class="card__text">[One-line description for Division 4]</span>
-          <span class="card__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></span>
-        </a>
-      </li>
-    </ul>
-    </div>
-  </section>
-    <section class="deck" id="services" data-deck aria-label="Services, AI Snake Marketing and Our Approach">
-    <div class="deck__pin">
-      <div class="deck__slide" data-deck-slide>
-  <section class="svc" id="services-slide" data-services aria-labelledby="services-title">
-    <div class="svc__top">
-      <div class="svc__copy" data-copy>
-        <p class="svc__kicker" data-in><span>Our Services</span><i></i></p>
-        <h2 class="svc__title" id="services-title">
-          <span data-in>Ideas</span><span data-in>Strategy</span><span data-in>Execution</span><span data-in><em>Growth</em></span>
-        </h2>
-        <p class="svc__lede" data-in>A complete suite of marketing, creative and<br> technology services to help your brand grow<br> faster, stronger and longer.</p>
-        <a class="pill pill--svc" href="#contact" data-in><span>Explore Our Services</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg></a>
-      </div>
-
-      <figure class="svc__team" data-frame>
-        <!-- TODO: replace with public/brand/services-team.* --><div class="svc__placeholder" data-reveal-up role="img" aria-label="SARGNEXUS Digital studio placeholder"></div>
-      </figure>
-
-      <aside class="svc__rail" data-rail>
-        <p class="svc__rail-label" data-in>Services<br>that create<br>real outcomes</p>
-        <i class="svc__rail-rule" data-in></i>
-        <ul class="svc__rail-list" data-in><li>Brands</li><li>People</li><li>Markets</li><li>Opportunities</li><li>Growth</li></ul>
-        <i class="svc__rail-tick" data-in></i>
-        <p class="svc__rail-brand" data-in>SARGNEXUS Digital</p>
-      </aside>
-
-      <figure class="svc__side">
-        <!-- TODO: replace with public/brand/services-side.* --><div class="svc__placeholder" aria-hidden="true"></div>
-      </figure>
-    </div>
-
-    <ul class="svc__cards" data-cards>
-        <li class="svc-card is-first" data-card>
-          <span class="svc-card__n"><b>01</b><i></i></span>
-          <h3 class="svc-card__t">Social Media<br>Marketing</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s01.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">Build presence. Create engagement. Drive growth.</p>
-          <a class="svc-card__go" href="#contact" aria-label="Social Media Marketing — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>02</b><i></i></span>
-          <h3 class="svc-card__t">Performance<br>Marketing</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s02.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">Meta &amp; Google Ads that deliver real results.</p>
-          <a class="svc-card__go" href="#contact" aria-label="Performance Marketing — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>03</b><i></i></span>
-          <h3 class="svc-card__t">Branding<br>&amp; Design</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s03.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">Memorable brands that make an impact.</p>
-          <a class="svc-card__go" href="#contact" aria-label="Branding & Design — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>04</b><i></i></span>
-          <h3 class="svc-card__t">Video<br>Production</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s04.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">High-quality videos that tell your story.</p>
-          <a class="svc-card__go" href="#contact" aria-label="Video Production — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>05</b><i></i></span>
-          <h3 class="svc-card__t">Website<br>Development</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s05.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">Modern, responsive websites that convert.</p>
-          <a class="svc-card__go" href="#contact" aria-label="Website Development — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>06</b><i></i></span>
-          <h3 class="svc-card__t">App<br>Development</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s06.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">Custom apps to scale your business.</p>
-          <a class="svc-card__go" href="#contact" aria-label="App Development — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>07</b><i></i></span>
-          <h3 class="svc-card__t">App<br>&amp; Product</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s07.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">Digital products built to perform and last.</p>
-          <a class="svc-card__go" href="#contact" aria-label="App & Product — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>08</b><i></i></span>
-          <h3 class="svc-card__t">Photoshoot<br>&amp; Production</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s08.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">Professional shoots for products, people &amp; brands.</p>
-          <a class="svc-card__go" href="#contact" aria-label="Photoshoot & Production — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>09</b><i></i></span>
-          <h3 class="svc-card__t">Event<br>Management</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s09.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">Plan. Promote. Execute. Events that create buzz.</p>
-          <a class="svc-card__go" href="#contact" aria-label="Event Management — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>10</b><i></i></span>
-          <h3 class="svc-card__t">Social Media<br>Handling</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s10.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">End-to-end management for consistent growth.</p>
-          <a class="svc-card__go" href="#contact" aria-label="Social Media Handling — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-        <li class="svc-card" data-card>
-          <span class="svc-card__n"><b>11</b><i></i></span>
-          <h3 class="svc-card__t">Business<br>Growth Strategy</h3>
-          <span class="svc-card__frame"><img src="public/assets/img/services/s11.jpg" width="116" height="132" alt="" loading="lazy" decoding="async" data-slide></span>
-          <p class="svc-card__d">Data-driven strategies to scale faster.</p>
-          <a class="svc-card__go" href="#contact" aria-label="Business Growth Strategy — start a project"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></a>
-        </li>
-      </ul>
-
-    <div class="svc__tail">
-      <i class="tail__rule" aria-hidden="true"></i>
-      <p class="tail__line">More than services. A partner in your growth.</p>
-      <img class="tail__ink" src="public/assets/img/ink-grow-together.webp" width="184" height="100" alt="Let’s Grow Together." loading="lazy" decoding="async">
-      <a class="tail__cta" href="#contact"><span class="tail__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3 11 7l-3.5 4"/></svg></span><span>Start a Project</span></a>
-    </div>
-  </section>
-      </div>
-      <div class="deck__slide" data-deck-slide>
-  <!-- ══ Section 4 · AI Snake Marketing ════════════════════════════════════
-       Built to `Section 4 refrence services .PNG` (1536 wide; --k is one of
-       its pixels). The snakes and the corner textures are stand-ins lifted
-       from the reference until the real files arrive. -->
-  <section class="snk" id="ai-snake" data-snake aria-labelledby="snake-title">
-    <img class="snk__glow snk__glow--tr" src="public/assets/img/snake/glow-tr.jpg" width="436" height="185" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img class="snk__glow snk__glow--br" src="public/assets/img/snake/glow-br.jpg" width="156" height="260" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img class="snk__rock" src="public/assets/img/snake/rock.jpg" width="470" height="424" alt="" aria-hidden="true" loading="lazy" decoding="async">
-
-    <div class="snk__copy" data-copy>
-      <p class="snk__kicker" data-in><span>Our Signature System</span><i></i></p>
-      <h2 class="snk__title" id="snake-title"><span data-in>AI Snake</span><span data-in><em>Marketing<sup>™</sup></em></span></h2>
-      <p class="snk__sub" data-in>Strategy <b>×</b> Content <b>×</b> Technology <b>×</b> Performance</p>
-      <p class="snk__lede" data-in>A powerful marketing system<br> designed to help businesses<br> grow at every stage.</p>
-      <img class="snk__ink" src="public/assets/img/ink-snake.webp" width="270" height="216" alt="The more powerful the snake, the more aggressive the marketing." loading="lazy" decoding="async" data-in>
-    </div>
-
-    <p class="snk__steps" data-steps><span>Evolve</span><i>→</i><b>Attack</b><i>→</i><b>Dominate</b></p>
-
-    <div class="snk__stage">
-      <img class="snk__snakes" src="public/assets/img/snake/snakes.jpg" width="820" height="365" alt="Three snakes — a sleek blue-lit snake, a striking viper and a king cobra — rising in front of the word Growth" loading="lazy" decoding="async" data-snakes>
-    </div>
-
-    <ul class="snk__tiers" data-tiers>
-        <li class="tier" data-card>
-          <span class="tier__n"><b>01</b><i></i></span>
-          <h3 class="tier__t">Non-Venomous Marketing<em>Basic | Foundation Package</em></h3>
-          <p class="tier__d">For businesses that need a strong digital foundation.</p>
-          <p class="tier__d tier__d--2">A practical marketing system to establish consistency, visibility and professional online presence.</p>
-          <p class="tier__label">Includes:</p>
-          <ul class="tier__list"><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Social Media Management</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Instagram &amp; Facebook</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Content Planning</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Monthly Content Calendar</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Niche-Based Carousel Content</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Meta Ad Campaign Setup</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Campaign Creative Support</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Lead Tracking / CRM</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Basic Marketing Strategy</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Social Media Handling</li></ul>
-          <p class="tier__label">Best for:</p>
-          <p class="tier__for">Startups • Local Businesses • New Brands • Businesses Starting Digital Marketing</p>
-          <a class="tier__btn" href="#contact"><span>Explore Foundation</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg></a>
-        </li>
-        <li class="tier" data-card>
-          <span class="tier__n"><b>02</b><i></i></span>
-          <h3 class="tier__t">Venomous Snake<em>Premium | Growth Package</em></h3>
-          <p class="tier__d">For businesses that are ready to attack the market.</p>
-          <p class="tier__d tier__d--2">More content. More strategy. More creative execution. More opportunities to generate leads and build authority.</p>
-          <p class="tier__label">Includes:</p>
-          <ul class="tier__list"><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Complete Social Media Management</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Instagram + Facebook</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Monthly Content Strategy</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Monthly Content Calendar</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>8 Video Contents / Month</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Speaking Head Videos</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Montage / Service Videos</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Client-Supplied Video Editing</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>2 Niche-Based Carousel Posts</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>2 Meta Ad Creatives</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Meta Ads Campaign Setup</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Lead Tracking / Excel CRM</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Content Strategy</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Brand Communication</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Audience Research</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Competitor Analysis</li></ul>
-          <p class="tier__label">Best for:</p>
-          <p class="tier__for">Growing Businesses • Service Businesses • Clinics • Academies • Retail Brands • Personal Brands</p>
-          <a class="tier__btn" href="#contact"><span>Explore Growth</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg></a>
-        </li>
-        <li class="tier tier--elite" data-card>
-          <span class="tier__crown" aria-hidden="true"><svg viewBox="0 0 34 26"><path d="M3 22h28v3H3zM2 6l7.5 6L17 2l7.5 10L32 6l-3 14H5z"/></svg></span>
-          <span class="tier__n"><b>03</b><i></i></span>
-          <h3 class="tier__t">King Cobra<em>Highly Venomous | Elite Growth Package</em></h3>
-          <p class="tier__d">For businesses that don’t want to simply participate in the market—they want to dominate attention.</p>
-          <p class="tier__d tier__d--2">This is our complete growth + personal branding + performance marketing system.</p>
-          <p class="tier__label">Strategy</p>
-          <ul class="tier__list"><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Monthly Growth Strategy</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Personal Branding Strategy</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Audience Research</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Competitor Research</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Content Planning &amp; Optimization</li><li><i aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></i>Brand Positioning</li></ul>
-          <a class="tier__btn tier__btn--dark" href="#contact"><span>Explore Elite Growth</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg></a>
-        </li>
-    </ul>
-
-    <aside class="snk__side" data-side>
-      <ul class="snk__values" data-in><li>Brands</li><li>Markets</li><li>Attention</li><li>Revenue</li><li>Longevity<i></i></li></ul>
-      <p class="snk__why" data-in>Different businesses. Different goals.<br> That’s why we built a flexible growth<br> system inspired by nature’s most<br> strategic creature — the snake.</p>
-      <p class="snk__why snk__why--2" data-in>Three levels. One mission.<br> Your growth.</p>
-      <a class="pill pill--snk" href="#contact" data-in><span>Find Your Growth Level</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg></a>
-    </aside>
-
-    <p class="snk__vert" aria-hidden="true"><i></i><span>Smarter brands. Bigger futures.</span></p>
-
-    <p class="snk__nature"><i aria-hidden="true"></i>Nature teaches strategy.<br>We turn it into growth.</p>
-
-    <ul class="snk__stats" data-stats>
-      <li data-stat>
-        <svg class="snk__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6"/></svg>
-        <span><b>75+</b><em>Businesses Served</em></span>
-      </li>
-      <li data-stat>
-        <svg class="snk__icon" viewBox="3 4 18 16" aria-hidden="true"><rect x="3" y="13.5" width="4.6" height="6.5" rx="1"/><rect x="9.7" y="9" width="4.6" height="11" rx="1"/><rect x="16.4" y="4" width="4.6" height="16" rx="1"/></svg>
-        <span><b>2Cr+</b><em>Revenue Generated</em></span>
-      </li>
-      <li data-stat>
-        <svg class="snk__icon" viewBox="4.4 1.8 14.4 20.4" aria-hidden="true"><path d="M13.6 2 4.5 13.4h5.4L9.2 22l9.4-11.7h-5.6L13.6 2Z"/></svg>
-        <span><b>5X</b><em>Average Growth</em></span>
-      </li>
-      <li data-stat>
-        <svg class="snk__icon" viewBox="2.4 4.6 19.3 14.6" aria-hidden="true"><path d="M8.6 11.2a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Zm7.6.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2ZM8.6 13c-3 0-6 1.5-6 3.4V19h12v-2.6c0-1.9-3-3.4-6-3.4Zm7.6.5c-.7 0-1.5.1-2.2.3 1.2.9 2 2 2 3.6V19h6v-2.2c0-1.7-2.7-3.3-5.8-3.3Z"/></svg>
-        <span><b>100%</b><em>Commitment to Results</em></span>
-      </li>
-    </ul>
-
-    <p class="snk__evolves"><i aria-hidden="true"></i><span>Marketing<br>that evolves<br>with you.</span></p>
-  </section>
-      </div>
-      <div class="deck__slide" data-deck-slide>
-  <!-- ══ Section 4b · Our Approach ═══════════════════════════════════════
-       Built to `Section 4 reference 2.PNG` (1536 x 1024; --g is one of its
-       pixels, fitted to the viewport). The stage pins while the reader scrolls
-       and the story is a function of how far they have come (grow.js). -->
-  <section class="grow" id="approach" data-grow aria-labelledby="approach-title">
-    <div class="grow__pin">
-      <div class="grow__art">
-        <img class="grow__glow" src="public/assets/img/growth/glow-tr.jpg" width="184" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="grow__swoosh" src="public/assets/img/growth/swoosh.webp" width="92" height="482" alt="" aria-hidden="true" loading="lazy" decoding="async">
-
-        <div class="grow__copy" data-copy>
-          <p class="grow__kicker" data-in><span>Our Approach</span><i></i></p>
-          <h2 class="grow__title" id="approach-title"><span data-in>We don’t just</span><span data-in>do marketing.</span><span data-in><em>We build</em></span><span data-in><em>Growth Systems.</em></span></h2>
-          <p class="grow__lede" data-in>Most agencies focus on posting.<br> We focus on what happens after people see your brand.</p>
+    <!-- ══ ABOUT / WHO WE ARE ═══════════════════════════════════════════ -->
+    <section class="about" id="about" data-about aria-labelledby="about-title">
+      <div class="about__wrap">
+        <div class="about__top">
+          <div>
+            <p class="about__kicker" data-about-in><i></i><span>Who We Are</span></p>
+            <h2 class="about__title" id="about-title" data-about-in>Creativity meets <em>strategy.</em></h2>
+          </div>
+          <div class="about__copy">
+            <p class="about__lead" data-about-in>SARGNEXUS Digital (a division of Sargnexus Private Limited) helps businesses get noticed, reach the right audience, and turn online attention into real customers. We unite content creation, brand design, custom web development, and performance marketing under one cohesive team.</p>
+            <p class="about__parent" data-about-in>A division of Sargnexus Private Limited · <a href="https://sargnexus.com" target="_blank" rel="noopener">sargnexus.com ↗</a></p>
+          </div>
         </div>
 
-        <figure class="grow__mtn" data-mtn>
-          <img class="grow__rock" src="public/assets/img/growth/mountain.jpg" width="1020" height="379" alt="A dark rocky summit above a sea of mist" loading="lazy" decoding="async">
-          <svg class="grow__path" viewBox="680 766 364 240" aria-hidden="true">
-            <defs><mask id="grow-path-mask" maskUnits="userSpaceOnUse" x="660" y="746" width="404" height="280"><path data-draw d="M1020.0 989.0 C1015.0 987.0 1002.5 982.0 990.0 977.0 C977.5 972.0 960.0 964.5 945.0 959.0 C930.0 953.5 915.0 948.7 900.0 944.0 C885.0 939.3 870.8 935.5 855.0 931.0 C839.2 926.5 820.8 921.5 805.0 917.0 C789.2 912.5 773.3 908.7 760.0 904.0 C746.7 899.3 734.2 894.0 725.0 889.0 C715.8 884.0 708.8 879.3 705.0 874.0 C701.2 868.7 700.0 864.0 702.0 857.0 C704.0 850.0 710.7 839.2 717.0 832.0 C723.3 824.8 732.0 819.0 740.0 814.0 C748.0 809.0 757.2 807.0 765.0 802.0 C772.8 797.0 783.3 787.0 787.0 784.0" fill="none" stroke="var(--mask-on)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
-            <image href="public/assets/img/growth/path.webp" x="680" y="766" width="364" height="240" mask="url(#grow-path-mask)"/>
-          </svg>
-          <img class="grow__man" src="public/assets/img/growth/person.webp" width="86" height="158" alt="A man standing on the summit, looking out" loading="lazy" decoding="async" data-man>
-        </figure>
+        <div class="about__pillars">
+          <article class="pillar" data-pillar>
+            <div class="pillar__head"><span class="pillar__num">01</span><span class="pillar__tag">Direction</span></div>
+            <div>
+              <h3 class="pillar__title">Mission</h3>
+              <p class="pillar__desc">Equip businesses with clear strategy, distinctive design, and high-converting digital campaigns.</p>
+            </div>
+          </article>
+          <article class="pillar" data-pillar>
+            <div class="pillar__head"><span class="pillar__num">02</span><span class="pillar__tag">Direction</span></div>
+            <div>
+              <h3 class="pillar__title">Vision</h3>
+              <p class="pillar__desc">Serve as the long-term creative and growth partner for ambitious, modern brands.</p>
+            </div>
+          </article>
+          <article class="pillar pillar--light" data-pillar>
+            <div class="pillar__head"><span class="pillar__num">03</span><span class="pillar__tag">Ethos</span></div>
+            <div>
+              <h3 class="pillar__title">Clarity Over Noise</h3>
+              <p class="pillar__desc">Every visual, reel, and interface is built for immediate comprehension and lasting trust.</p>
+            </div>
+          </article>
+          <article class="pillar" data-pillar>
+            <div class="pillar__head"><span class="pillar__num">04</span><span class="pillar__tag">Ethos</span></div>
+            <div>
+              <h3 class="pillar__title">Creative + Data</h3>
+              <p class="pillar__desc">Strong storytelling paired with performance insights so creative decisions drive measurable outcomes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <svg class="grow__curve" viewBox="0 0 1536 1024" aria-hidden="true"><path data-curve d="M52.0 644.0 C75.2 639.8 118.4 624.4 168.0 623.0 C217.6 621.6 249.2 638.0 300.0 637.0 C350.8 636.0 374.0 623.8 422.0 618.0 C470.0 612.2 494.2 614.0 540.0 608.0 C585.8 602.0 605.0 592.4 651.0 588.0 C697.0 583.6 723.4 590.4 770.0 586.0 C816.6 581.6 836.0 570.0 884.0 566.0 C932.0 562.0 959.4 569.6 1010.0 566.0 C1060.6 562.4 1089.0 553.2 1137.0 548.0 C1185.0 542.8 1204.0 546.4 1250.0 540.0 C1296.0 533.6 1329.0 524.4 1367.0 516.0 C1405.0 507.6 1425.4 501.6 1440.0 498.0" fill="none" stroke="var(--blue-primary)" stroke-width="2.2" stroke-linecap="round"/></svg>
-
-        <ol class="grow__stages" data-stages>
-        <li class="gstage" style="--x:127;--y:538;--cx:168;--cy:623" data-stage>
-          <span class="gstage__head" data-pop><b>01</b><strong>Strategy</strong><i></i></span>
-          <span class="gstage__dot" data-pop><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2Zm-3 18h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 21.5V20Z"/><path d="M3.5 11h2M18.5 11h2M5.6 4.6l1.4 1.4M18.4 4.6 17 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-          <p class="gstage__d" data-pop>Understand<br> your business,<br> market and goals.</p>
-        </li>
-        <li class="gstage" style="--x:376;--y:532;--cx:422;--cy:618" data-stage>
-          <span class="gstage__head" data-pop><b>02</b><strong>Content</strong><i></i></span>
-          <span class="gstage__dot" data-pop><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2Zm2 2v16h10V8h-4V4H8Zm2 7h6v1.6h-6V11Zm0 3h6v1.6h-6V14Zm0 3h4v1.6h-4V17Z"/></svg></span>
-          <p class="gstage__d" data-pop>Create ideas<br> that make people<br> stop, watch and care.</p>
-        </li>
-        <li class="gstage" style="--x:598;--y:505;--cx:651;--cy:588" data-stage>
-          <span class="gstage__head" data-pop><b>03</b><strong>Distribution</strong><i></i></span>
-          <span class="gstage__dot" data-pop><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.5 21 3l-4.5 18-5.2-6.4L2.5 11.5Zm9.4 2.2 4.1 5.1 2.7-12.9-14 6.1 5.4 1.6 6.9-4.4-5.1 4.5Z"/></svg></span>
-          <p class="gstage__d" data-pop>Put your brand<br> in front of the<br> right audience.</p>
-        </li>
-        <li class="gstage" style="--x:833;--y:478;--cx:884;--cy:566" data-stage>
-          <span class="gstage__head" data-pop><b>04</b><strong>Performance</strong><i></i></span>
-          <span class="gstage__dot" data-pop><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13.5" width="4.6" height="7.5" rx="1"/><rect x="9.7" y="8.5" width="4.6" height="12.5" rx="1"/><rect x="16.4" y="3" width="4.6" height="18" rx="1"/></svg></span>
-          <p class="gstage__d" data-pop>Run data-driven<br> campaigns that<br> generate opportunities.</p>
-        </li>
-        <li class="gstage" style="--x:1088;--y:458;--cx:1137;--cy:548" data-stage>
-          <span class="gstage__head" data-pop><b>05</b><strong>Conversion</strong><i></i></span>
-          <span class="gstage__dot" data-pop><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 11.2a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Zm7.6.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2ZM8.6 13c-3 0-6 1.5-6 3.4V19h12v-2.6c0-1.9-3-3.4-6-3.4Zm7.6.5c-.7 0-1.5.1-2.2.3 1.2.9 2 2 2 3.6V19h6v-2.2c0-1.7-2.7-3.3-5.8-3.3Z"/></svg></span>
-          <p class="gstage__d" data-pop>Turn opportunities<br> into loyal customers.</p>
-        </li>
-        <li class="gstage gstage--last" style="--x:1330;--y:438;--cx:1367;--cy:516" data-stage>
-          <span class="gstage__head" data-pop><b>06</b><strong>Growth</strong><i></i></span>
-          <span class="gstage__dot" data-pop><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18v2.2H3V19ZM2.4 6.5l5.2 4.2L12 3.6l4.4 7.1 5.2-4.2-2 11H4.4l-2-11Z"/></svg></span>
-          <p class="gstage__d" data-pop>Scale what works<br> and build a stronger,<br> bigger future.</p>
-        </li>
-        </ol>
-
-        <aside class="grow__side" data-side>
-          <ul class="grow__values" data-in><li>Strategy</li><li>Creativity</li><li>Technology</li><li>Real Results<i></i></li></ul>
-          <p class="grow__why" data-in>We bring strategy, content,<br> performance and technology together<br> to help businesses grow with purpose.<br> Not just more visibility, but real<br> opportunities, real customers, and<br> real business impact.</p>
-          <a class="pill pill--grow" href="#contact" data-in><span>Let’s Build Your Growth</span><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg></a>
-        </aside>
-
-        <div class="grow__kpi" data-kpi>
-          <i class="grow__kpi-rule" data-in></i>
-          <p class="grow__same" data-in>Same businesses.</p>
-          <p class="grow__bigger" data-in><span>Bigger</span><em>Tomorrows.</em></p>
-          <ul class="grow__stats">
-            <li data-stat><b>75+</b><em>Businesses<br>Served</em></li>
-            <li data-stat><b>2Cr+</b><em>Revenue<br>Generated</em></li>
-            <li data-stat><b>5X</b><em>Average<br>Growth</em></li>
-            <li data-stat><b>100%</b><em>Commitment<br>to Results</em></li>
-          </ul>
+    <!-- ══ PINNED HORIZONTAL DECK (Capabilities → Why → Process) ════════ -->
+    <section class="deck" id="services" data-deck aria-label="Capabilities, Why SARGNEXUS, and Process">
+      <div class="deck__pin">
+        <!-- Panel 1 · Capabilities (6 Core Disciplines) -->
+        <div class="deck__slide" data-deck-slide>
+          <section class="cap" data-services aria-labelledby="cap-title">
+            <div class="cap__head">
+              <div>
+                <p class="cap__kicker"><i></i><span>01 / 03 — Core Disciplines</span></p>
+                <h2 class="cap__title" id="cap-title">Integrated <em>Capabilities.</em></h2>
+              </div>
+              <p class="cap__sub">Social presence, custom web builds, performance ads, and visual production aligned around real business growth.</p>
+            </div>
+            <div class="cap__grid">
+              <article class="cap-card">
+                <div class="cap-card__media">
+                  <img src="public/brand/portfolio/poster-03.jpg" alt="Social media creative preview" loading="lazy" decoding="async">
+                  <span class="cap-card__badge">SMM</span>
+                </div>
+                <div class="cap-card__body">
+                  <div class="cap-card__row"><h3 class="cap-card__title">Social Media Management</h3><span class="cap-card__num">01</span></div>
+                  <p class="cap-card__desc">Content calendars, community management, connecting grids, and consistent publishing.</p>
+                </div>
+              </article>
+              <article class="cap-card">
+                <div class="cap-card__media">
+                  <img src="public/brand/portfolio/sargnexus-site-hero.png" alt="Custom website preview" loading="lazy" decoding="async">
+                  <span class="cap-card__badge">WEB DEV</span>
+                </div>
+                <div class="cap-card__body">
+                  <div class="cap-card__row"><h3 class="cap-card__title">Website Development</h3><span class="cap-card__num">02</span></div>
+                  <p class="cap-card__desc">Responsive custom websites and landing pages engineered for speed and conversion.</p>
+                </div>
+              </article>
+              <article class="cap-card">
+                <div class="cap-card__media">
+                  <img src="public/brand/portfolio/poster-02.jpg" alt="Performance ad creative preview" loading="lazy" decoding="async">
+                  <span class="cap-card__badge">META &amp; GOOGLE</span>
+                </div>
+                <div class="cap-card__body">
+                  <div class="cap-card__row"><h3 class="cap-card__title">Performance Marketing</h3><span class="cap-card__num">03</span></div>
+                  <p class="cap-card__desc">Targeted Meta &amp; Google Ads campaigns, A/B creative testing, and conversion tracking.</p>
+                </div>
+              </article>
+              <article class="cap-card">
+                <div class="cap-card__media">
+                  <img src="public/brand/portfolio/poster-01.jpg" alt="Branding poster preview" loading="lazy" decoding="async">
+                  <span class="cap-card__badge">IDENTITY</span>
+                </div>
+                <div class="cap-card__body">
+                  <div class="cap-card__row"><h3 class="cap-card__title">Branding &amp; Graphic Design</h3><span class="cap-card__num">04</span></div>
+                  <p class="cap-card__desc">Visual identities, logos, posters, carousels, and cohesive campaign artwork.</p>
+                </div>
+              </article>
+              <article class="cap-card">
+                <div class="cap-card__media">
+                  <img src="public/brand/portfolio/video-03.jpg" alt="Video editing reel preview" loading="lazy" decoding="async">
+                  <span class="cap-card__badge">VIDEO &amp; MOTION</span>
+                </div>
+                <div class="cap-card__body">
+                  <div class="cap-card__row"><h3 class="cap-card__title">Video Editing &amp; Motion</h3><span class="cap-card__num">05</span></div>
+                  <p class="cap-card__desc">Promotional reels, brand storytelling, UGC cuts, and clean motion graphics.</p>
+                </div>
+              </article>
+              <article class="cap-card">
+                <div class="cap-card__media">
+                  <img src="public/brand/portfolio/poster-04.jpg" alt="Local SEO regional campaign preview" loading="lazy" decoding="async">
+                  <span class="cap-card__badge">SEARCH &amp; GBP</span>
+                </div>
+                <div class="cap-card__body">
+                  <div class="cap-card__row"><h3 class="cap-card__title">SEO &amp; Google Business Profile</h3><span class="cap-card__num">06</span></div>
+                  <p class="cap-card__desc">Technical &amp; local SEO and Google Business Profile optimization for high-intent search.</p>
+                </div>
+              </article>
+            </div>
+          </section>
         </div>
 
-        <img class="grow__ink" src="public/assets/img/ink-force.webp" width="230" height="176" alt="“More Than a Team — A Force”." loading="lazy" decoding="async" data-late>
+        <!-- Panel 2 · Why SARGNEXUS -->
+        <div class="deck__slide" data-deck-slide>
+          <section class="why" data-why aria-labelledby="why-title">
+            <div class="why__head">
+              <div>
+                <p class="why__kicker"><i></i><span>02 / 03 — Our Strengths</span></p>
+                <h2 class="why__title" id="why-title">Why <em>SARGNEXUS.</em></h2>
+              </div>
+              <p class="why__sub">SARGNEXUS Digital unites strategy, creative production, web engineering, SEO, and paid media into one accountable team.</p>
+            </div>
+            <div class="why__layout">
+              <div class="why__grid">
+                <article class="why-card">
+                  <span class="why-card__num">01</span>
+                  <h3 class="why-card__title">Simple Strategy</h3>
+                  <p class="why-card__desc">We keep digital marketing clear, transparent, and easy to understand.</p>
+                </article>
+                <article class="why-card">
+                  <span class="why-card__num">02</span>
+                  <h3 class="why-card__title">Right Audience</h3>
+                  <p class="why-card__desc">We focus on reaching people who are most likely to become paying customers.</p>
+                </article>
+                <article class="why-card">
+                  <span class="why-card__num">03</span>
+                  <h3 class="why-card__title">Creative + Data</h3>
+                  <p class="why-card__desc">We combine standout creative ideas with real campaign performance data.</p>
+                </article>
+                <article class="why-card">
+                  <span class="why-card__num">04</span>
+                  <h3 class="why-card__title">Focused on Growth</h3>
+                  <p class="why-card__desc">We don’t just chase vanity likes—we focus on visibility, qualified leads, and business growth.</p>
+                </article>
+              </div>
+              <aside class="why__diff">
+                <div>
+                  <p class="why__diff-kicker">What Makes Us Different</p>
+                  <h3 class="why__diff-title">Built for Consistency &amp; ROI.</h3>
+                  <ul class="why__list">
+                    <li><span class="why__check" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></span><span><b>No Complicated Plans:</b> Transparent deliverables and custom growth plans tailored to your budget and goals.</span></li>
+                    <li><span class="why__check" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></span><span><b>Tight Creative-to-Ad Loop:</b> Live Meta &amp; Google Ads insights directly refine next week’s hooks, static creatives, and reels.</span></li>
+                    <li><span class="why__check" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></span><span><b>On-Site &amp; Studio Production:</b> Photoshoots, UGC, and product showcase shoots across Bhubaneswar and remotely worldwide.</span></li>
+                    <li><span class="why__check" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.4 8 10.5 1.8"/></svg></span><span><b>Dedicated Support:</b> Direct partner access via partners@sargnexus.digital and WhatsApp.</span></li>
+                  </ul>
+                </div>
+                <a class="pill why__cta" href="#contact"><span>Partner With Us</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg></a>
+              </aside>
+            </div>
+          </section>
+        </div>
+
+        <!-- Panel 3 · Process (4 Steps) -->
+        <div class="deck__slide" data-deck-slide>
+          <section class="proc" id="process" data-grow aria-labelledby="proc-title">
+            <div class="proc__head">
+              <div>
+                <p class="proc__kicker"><i></i><span>03 / 03 — Our Working Approach</span></p>
+                <h2 class="proc__title" id="proc-title">Discover. Strategize. <em>Create. Grow.</em></h2>
+              </div>
+              <p class="proc__sub">Four focused stages designed to turn creative direction into measurable business momentum.</p>
+            </div>
+
+            <div class="proc__stage">
+              <svg class="proc__curve" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+                <path data-curve d="M 10 30 Q 190 5, 370 30 T 730 30 T 1190 22"/>
+              </svg>
+              <div class="proc__grid">
+                <article class="pstage" data-stage>
+                  <div class="pstage__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+                  <div class="pstage__card">
+                    <span class="pstage__num">01</span>
+                    <h3 class="pstage__title">Discover</h3>
+                    <span class="pstage__label">Audit &amp; Positioning</span>
+                    <p class="pstage__desc">Deep dive into your brand, audience, competitors, funnel leaks, and growth goals.</p>
+                  </div>
+                </article>
+                <article class="pstage" data-stage>
+                  <div class="pstage__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 15l4-5 3 3 5-7"/></svg></div>
+                  <div class="pstage__card">
+                    <span class="pstage__num">02</span>
+                    <h3 class="pstage__title">Strategize</h3>
+                    <span class="pstage__label">Roadmap &amp; Architecture</span>
+                    <p class="pstage__desc">Define messaging pillars, visual direction, web structure, and channel budget split.</p>
+                  </div>
+                </article>
+                <article class="pstage" data-stage>
+                  <div class="pstage__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m10 9 5 2-5 2V9Z"/></svg></div>
+                  <div class="pstage__card">
+                    <span class="pstage__num">03</span>
+                    <h3 class="pstage__title">Create</h3>
+                    <span class="pstage__label">Build &amp; Launch</span>
+                    <p class="pstage__desc">Produce creatives, reels, websites, and SEO/GBP assets, then launch campaigns cleanly.</p>
+                  </div>
+                </article>
+                <article class="pstage pstage--last" data-stage>
+                  <div class="pstage__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18 10 12l4 4 6-8M15 8h5v5"/></svg></div>
+                  <div class="pstage__card">
+                    <span class="pstage__num">04</span>
+                    <h3 class="pstage__title">Grow</h3>
+                    <span class="pstage__label">Test &amp; Compound</span>
+                    <p class="pstage__desc">Iterate winning hooks, optimize landing conversion rates, and scale profitable channels.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="proc__foot">
+              <p>Ready to map out your next 90 days of digital growth?</p>
+              <a class="pill proc__cta" href="#contact"><span>Book a Strategy Call</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg></a>
+            </div>
+          </section>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ══ WORK ═════════════════════════════════════════════════════════ -->
+    <section class="work" id="work" data-work aria-labelledby="work-title">
+      <div class="work__wrap">
+        <div class="work__head">
+          <div>
+            <p class="work__kicker"><i></i><span>Selected Portfolio</span></p>
+            <h2 class="work__title" id="work-title">Creative <em>Work.</em></h2>
+          </div>
+          <p class="work__sub">Posters, short-form video reels, digital experiences, and campaign concepts built for clarity and real business outcomes.</p>
+        </div>
+
+        <div class="work__chips" role="tablist" aria-label="Filter work by category">
+          <button class="wchip is-active" type="button" data-filter="all">All</button>
+          <button class="wchip" type="button" data-filter="posters">Posters</button>
+          <button class="wchip" type="button" data-filter="videos">Videos</button>
+          <button class="wchip" type="button" data-filter="testimonials">Testimonials</button>
+          <button class="wchip" type="button" data-filter="websites">Websites</button>
+          <button class="wchip" type="button" data-filter="campaigns">Campaigns</button>
+        </div>
+
+        <!-- 1 · Posters (original aspect ratios, no cropping) -->
+        <div class="wblock" id="cat-posters" data-wblock="posters">
+          <div class="wblock__head">
+            <div>
+              <span class="wblock__kicker">01 — Posters &amp; Ad Creatives</span>
+              <h3 class="wblock__title">PureSpace Studio Campaign</h3>
+            </div>
+            <span class="wblock__meta">5 Posters · Click for Lightbox</span>
+          </div>
+          <div class="posters-grid">
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="0" aria-label="Open Blueprint Unrolled Into Reality poster">
+              <div class="poster-card__media"><img src="public/brand/portfolio/poster-01.jpg" alt="Split architectural wireframe-to-finished bedroom render" loading="lazy" decoding="async"></div>
+              <div class="poster-card__meta"><b>Blueprint Into Reality</b><span>PureSpace Studio · Poster</span></div>
+            </article>
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="1" aria-label="Open Culinary Cloche Metaphor poster">
+              <div class="poster-card__media"><img src="public/brand/portfolio/poster-02.jpg" alt="Lit modular kitchen served under a gold cloche" loading="lazy" decoding="async"></div>
+              <div class="poster-card__meta"><b>Culinary Cloche</b><span>PureSpace Studio · Ad Graphic</span></div>
+            </article>
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="2" aria-label="Open Bedroom Showcase Creative poster">
+              <div class="poster-card__media"><img src="public/brand/portfolio/poster-03.jpg" alt="Styled bedroom interior framed on white backdrop" loading="lazy" decoding="async"></div>
+              <div class="poster-card__meta"><b>Bedroom Showcase</b><span>PureSpace Studio · Social</span></div>
+            </article>
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="3" aria-label="Open The Times of Bhubaneswar Broadsheet poster">
+              <div class="poster-card__media"><img src="public/brand/portfolio/poster-04.jpg" alt="Illustrated cyclist holding The Times of Bhubaneswar broadsheet" loading="lazy" decoding="async"></div>
+              <div class="poster-card__meta"><b>Bhubaneswar Broadsheet</b><span>PureSpace Studio · Poster</span></div>
+            </article>
+            <article class="poster-card" tabindex="0" role="button" data-poster-idx="4" aria-label="Open Living Room Cutaway Showcase poster">
+              <div class="poster-card__media"><img src="public/brand/portfolio/poster-05.jpg" alt="Living room cutaway showcase with pendant lights" loading="lazy" decoding="async"></div>
+              <div class="poster-card__meta"><b>Living Room Cutaway</b><span>PureSpace Studio · Poster</span></div>
+            </article>
+          </div>
+          <!-- TODO(owner): Add Google Drive full-file URLs from MEDIA.md into POSTERS[] in js/work.js -->
+        </div>
+
+        <!-- 2 · Videos (horizontal 9:16 reel slider + lazy Drive embed modal) -->
+        <div class="wblock" id="cat-videos" data-wblock="videos">
+          <div class="wblock__head">
+            <div>
+              <span class="wblock__kicker">02 — Short-Form Video Reels</span>
+              <h3 class="wblock__title">Reels &amp; Brand Films</h3>
+            </div>
+            <div class="reel-bar">
+              <span class="reel-count" data-reel-count>01/11</span>
+              <div class="reel-nav">
+                <button class="icon-btn" type="button" data-reel-prev aria-label="Previous video"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+                <button class="icon-btn" type="button" data-reel-next aria-label="Next video"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="reel-track" data-reel-track>
+            <button class="reel-card" type="button" data-video-idx="0"><div class="reel-card__frame"><img src="public/brand/portfolio/video-01.jpg" alt="Sculpted Entryway Reveal" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">01</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Sculpted Entryway Reveal</h4><span>Iconic Interiors</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="1"><div class="reel-card__frame"><img src="public/brand/portfolio/video-02.jpg" alt="Ceiling & Lighting Cut" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">02</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Ceiling &amp; Lighting Cut</h4><span>Interior Reel</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="2"><div class="reel-card__frame"><img src="public/brand/portfolio/video-03.jpg" alt="Geometric LED Walkthrough" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">03</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Geometric LED Walkthrough</h4><span>Cinematic Edit</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="3"><div class="reel-card__frame"><img src="public/brand/portfolio/video-04.jpg" alt="Site Progress Transition" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">04</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Site Progress Transition</h4><span>Short-Form Edit</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="4"><div class="reel-card__frame"><img src="public/brand/portfolio/video-05.jpg" alt="Clinic Elevation Feature" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">05</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Clinic Elevation Feature</h4><span>Sunita’s Clinic</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="5"><div class="reel-card__frame"><img src="public/brand/portfolio/video-06.jpg" alt="Animated Storyboard Film" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">06</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Animated Storyboard Film</h4><span>Iconic Interiors</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="6"><div class="reel-card__frame"><img src="public/brand/portfolio/video-07.jpg" alt="Interior Before / After" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">07</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Interior Before / After</h4><span>Short-Form Cut</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="7"><div class="reel-card__frame"><img src="public/brand/portfolio/video-08.jpg" alt="Exterior Approach Cut" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">08</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Exterior Approach Cut</h4><span>Promotional Video</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="8"><div class="reel-card__frame"><img src="public/brand/portfolio/video-09.jpg" alt="Lounge Lighting Reveal" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">09</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Lounge Lighting Reveal</h4><span>Cinematic Edit</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="9"><div class="reel-card__frame"><img src="public/brand/portfolio/video-10.jpg" alt="Modern Suite Reveal" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">10</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Modern Suite Reveal</h4><span>Instagram Reel</span></div></div></button>
+            <button class="reel-card" type="button" data-video-idx="10"><div class="reel-card__frame"><img src="public/brand/portfolio/video-11.jpg" alt="Corporate Identity Reel" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">11</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Corporate Identity Reel</h4><span>KD Infratech Pvt. Ltd.</span></div></div></button>
+          </div>
+        </div>
+
+        <!-- 3 · Video Testimonials (separate category block) -->
+        <div class="wblock" id="cat-testimonials" data-wblock="testimonials">
+          <div class="wblock__head">
+            <div>
+              <span class="wblock__kicker">03 — Client Voices</span>
+              <h3 class="wblock__title">Video Testimonials</h3>
+            </div>
+            <span class="wblock__meta">Verified Client Clips</span>
+          </div>
+          <!-- TODO(owner): Add Video Testimonial Drive IDs and cover images from public/brand/MEDIA.md -->
+          <div class="testi-box">
+            <div>
+              <h4>Client Video Testimonials — Ready to Plug In</h4>
+              <p>This category is wired to the same lazy Google Drive modal player used by the reel slider. Supply testimonial Drive IDs and cover images in <code>MEDIA.md</code> to publish them here.</p>
+            </div>
+            <a class="pill why__cta" href="#contact"><span>Request References</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg></a>
+          </div>
+        </div>
+
+        <!-- 4 · Digital Experiences -->
+        <div class="wblock" id="cat-websites" data-wblock="websites">
+          <div class="wblock__head">
+            <div>
+              <span class="wblock__kicker">04 — Digital Experiences</span>
+              <h3 class="wblock__title">Interfaces Engineered for Clarity &amp; Speed</h3>
+            </div>
+            <span class="wblock__meta">2 Flagship Builds · Responsive</span>
+          </div>
+          <div class="sites-grid">
+            <article class="site-card">
+              <div class="site-card__mock">
+                <div class="site-card__chrome"><i></i><i></i><i></i><span>https://sargnexus.digital</span></div>
+                <div class="site-card__screen">
+                  <img src="public/brand/portfolio/sargnexus-site-scroll.jpg" alt="sargnexus.digital desktop preview" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <div class="site-card__body">
+                <div>
+                  <h4>SARGNEXUS Digital Flagship</h4>
+                  <p>Full-stack agency website balancing bold hero storytelling with structured services, fast load times, and responsive design.</p>
+                </div>
+                <a class="pill site-card__btn" href="https://sargnexus.digital" target="_blank" rel="noopener"><span>Visit live ↗</span></a>
+              </div>
+            </article>
+            <article class="site-card">
+              <div class="site-card__mock">
+                <div class="site-card__chrome"><i></i><i></i><i></i><span>sargnexus-digital-portfolio.embarko.app</span></div>
+                <div class="site-card__screen">
+                  <img src="public/brand/portfolio/sargnexus-site-hero.png" alt="Interactive 3D portfolio preview" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <div class="site-card__body">
+                <div>
+                  <h4>Interactive 3D Portfolio</h4>
+                  <p>Custom WebGL-powered interactive showcase engineered for fluid spatial exploration across desktop and mobile.</p>
+                </div>
+                <a class="pill site-card__btn" href="https://sargnexus-digital-portfolio.embarko.app" target="_blank" rel="noopener"><span>Visit live ↗</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 5 · Campaign Case Studies (4 concepts) -->
+        <div class="wblock" id="cat-campaigns" data-wblock="campaigns">
+          <div class="wblock__head">
+            <div>
+              <span class="wblock__kicker">05 — Campaigns &amp; Concepts</span>
+              <h3 class="wblock__title">The Thinking Behind Every Visual</h3>
+            </div>
+            <span class="wblock__meta">4 Campaign Studies</span>
+          </div>
+          <div class="campaigns-grid">
+            <button class="camp-card" type="button" data-camp-idx="0">
+              <div class="camp-card__thumb"><img src="public/brand/portfolio/poster-01.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div>
+                <span class="camp-card__num">Concept 01 · PureSpace Studio</span>
+                <h4>Blueprint Unrolled Into Reality</h4>
+                <p>Visualizes end-to-end execution by unrolling architectural linework directly into a warmly lit bedroom space.</p>
+                <span class="camp-card__more">Open Case Study →</span>
+              </div>
+            </button>
+            <button class="camp-card" type="button" data-camp-idx="1">
+              <div class="camp-card__thumb"><img src="public/brand/portfolio/poster-04.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div>
+                <span class="camp-card__num">Concept 02 · PureSpace Studio</span>
+                <h4>The Times of Bhubaneswar Broadsheet</h4>
+                <p>Anchors regional credibility across Odisha using a playful front-page newspaper delivery metaphor paired with finished living room work.</p>
+                <span class="camp-card__more">Open Case Study →</span>
+              </div>
+            </button>
+            <button class="camp-card" type="button" data-camp-idx="2">
+              <div class="camp-card__thumb"><img src="public/brand/portfolio/poster-02.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div>
+                <span class="camp-card__num">Concept 03 · PureSpace Studio</span>
+                <h4>Culinary Cloche Metaphor</h4>
+                <p>Positions modular kitchen craft under a sculpted gold serving cloche to create an unmistakable visual hook in crowded social feeds.</p>
+                <span class="camp-card__more">Open Case Study →</span>
+              </div>
+            </button>
+            <button class="camp-card" type="button" data-camp-idx="3">
+              <div class="camp-card__thumb"><img src="public/brand/portfolio/video-06.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div>
+                <span class="camp-card__num">Concept 04 · Iconic Interiors</span>
+                <h4>Animated Pre-Build Consultation</h4>
+                <p>Uses expressive animated character storytelling to communicate design collaboration before construction begins.</p>
+                <span class="camp-card__more">Open Case Study →</span>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-    <section id="work" aria-label="Our Work"></section>
-    <section id="team" aria-label="Team"></section>
-    <section id="contact" aria-label="Contact"></section>
+
+      <!-- 6 · Clients Wordmark Marquee & Tools Marquee -->
+      <div class="marquees" aria-label="Clients and tools">
+        <div class="mq-row">
+          <span class="mq-label">Clients</span>
+          <div class="mq-viewport">
+            <div class="mq-track">
+              <span class="mq-item">Iconic Interiors</span>
+              <span class="mq-item">KD Infratech</span>
+              <span class="mq-item">Sunita’s Clinic</span>
+              <span class="mq-item">PureSpace Studio</span>
+              <span class="mq-item">Iconic Interiors</span>
+              <span class="mq-item">KD Infratech</span>
+              <span class="mq-item">Sunita’s Clinic</span>
+              <span class="mq-item">PureSpace Studio</span>
+              <span class="mq-item">Iconic Interiors</span>
+              <span class="mq-item">KD Infratech</span>
+              <span class="mq-item">Sunita’s Clinic</span>
+              <span class="mq-item">PureSpace Studio</span>
+            </div>
+          </div>
+        </div>
+        <div class="mq-row">
+          <span class="mq-label">Stack</span>
+          <div class="mq-viewport">
+            <div class="mq-track mq-track--slow">
+              <span class="mq-item mq-item--tool">Figma</span>
+              <span class="mq-item mq-item--tool">Photoshop</span>
+              <span class="mq-item mq-item--tool">Illustrator</span>
+              <span class="mq-item mq-item--tool">After Effects</span>
+              <span class="mq-item mq-item--tool">Premiere Pro</span>
+              <span class="mq-item mq-item--tool">DaVinci Resolve</span>
+              <span class="mq-item mq-item--tool">React</span>
+              <span class="mq-item mq-item--tool">Next.js</span>
+              <span class="mq-item mq-item--tool">TypeScript</span>
+              <span class="mq-item mq-item--tool">Three.js</span>
+              <span class="mq-item mq-item--tool">Tailwind</span>
+              <span class="mq-item mq-item--tool">Meta Ads Manager</span>
+              <span class="mq-item mq-item--tool">Google Ads</span>
+              <span class="mq-item mq-item--tool">GA4</span>
+              <span class="mq-item mq-item--tool">Google Business Profile</span>
+              <span class="mq-item mq-item--tool">Figma</span>
+              <span class="mq-item mq-item--tool">Photoshop</span>
+              <span class="mq-item mq-item--tool">Illustrator</span>
+              <span class="mq-item mq-item--tool">After Effects</span>
+              <span class="mq-item mq-item--tool">Premiere Pro</span>
+              <span class="mq-item mq-item--tool">DaVinci Resolve</span>
+              <span class="mq-item mq-item--tool">React</span>
+              <span class="mq-item mq-item--tool">Next.js</span>
+              <span class="mq-item mq-item--tool">TypeScript</span>
+              <span class="mq-item mq-item--tool">Three.js</span>
+              <span class="mq-item mq-item--tool">Tailwind</span>
+              <span class="mq-item mq-item--tool">Meta Ads Manager</span>
+              <span class="mq-item mq-item--tool">Google Ads</span>
+              <span class="mq-item mq-item--tool">GA4</span>
+              <span class="mq-item mq-item--tool">Google Business Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CONTACT ══════════════════════════════════════════════════════ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__wrap">
+        <div class="contact__head">
+          <p class="contact__kicker"><i></i><span>Direct Studio Inquiry</span></p>
+          <h2 class="contact__title" id="contact-title">Tell us what you are <em>building.</em></h2>
+          <p class="contact__sub">Share your goals and scope—send your brief straight to our email or WhatsApp in one click.</p>
+        </div>
+
+        <div class="contact__grid">
+          <form class="cform" id="inquiry-form" novalidate>
+            <div class="cform__row">
+              <div class="cform__field">
+                <label for="f-name">Name *</label>
+                <input id="f-name" name="name" type="text" placeholder="Your name" required>
+              </div>
+              <div class="cform__field">
+                <label for="f-company">Company / Brand</label>
+                <input id="f-company" name="company" type="text" placeholder="Your company or brand">
+              </div>
+            </div>
+
+            <div class="cform__row">
+              <div class="cform__field">
+                <label for="f-contact">Email or WhatsApp *</label>
+                <input id="f-contact" name="contact" type="text" placeholder="you@company.com or +91..." required>
+              </div>
+              <div class="cform__field">
+                <label for="f-scope">Scope</label>
+                <select id="f-scope" name="scope">
+                  <option value="Monthly Retainer">Monthly Retainer</option>
+                  <option value="Website + Brand Launch">Website + Brand Launch</option>
+                  <option value="Performance Ads Scaling">Performance Ads Scaling</option>
+                  <option value="Full 360° Digital Partnership">Full 360° Digital Partnership</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cform__field">
+              <span class="cform__label">Services Needed</span>
+              <div class="cform__chips" role="group" aria-label="Select services">
+                <button class="schip" type="button" aria-pressed="false">Social Media Management</button>
+                <button class="schip" type="button" aria-pressed="false">Website Development</button>
+                <button class="schip" type="button" aria-pressed="false">Performance Marketing</button>
+                <button class="schip" type="button" aria-pressed="false">Branding &amp; Graphic Design</button>
+                <button class="schip" type="button" aria-pressed="false">Video Editing &amp; Motion</button>
+                <button class="schip" type="button" aria-pressed="false">SEO &amp; Google Business Profile</button>
+              </div>
+            </div>
+
+            <div class="cform__field">
+              <label for="f-goals">Goals &amp; Timeline</label>
+              <textarea id="f-goals" name="goals" placeholder="Tell us about your brand, target audience, and timeline..."></textarea>
+            </div>
+
+            <div class="cform__err" data-form-err role="alert" aria-live="polite"></div>
+
+            <div class="cform__actions">
+              <button class="cform__btn cform__btn--primary" type="button" data-send-email>Send via Email →</button>
+              <button class="pill cform__btn" type="button" data-send-wa><span>Send via WhatsApp</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg></button>
+            </div>
+          </form>
+
+          <aside class="cdirect" aria-label="Direct contact details">
+            <p class="cdirect__kicker">Direct Channels</p>
+            <div class="cdirect__list">
+              <div class="cdirect__item">
+                <span>Email</span>
+                <a href="mailto:partners@sargnexus.digital">partners@sargnexus.digital</a>
+              </div>
+              <div class="cdirect__item">
+                <span>Phone</span>
+                <a href="tel:+918763585769">+91 87635 85769</a>
+              </div>
+              <div class="cdirect__item">
+                <span>WhatsApp</span>
+                <a href="https://wa.me/918917237415" target="_blank" rel="noopener">+91 89172 37415</a>
+              </div>
+              <div class="cdirect__item">
+                <span>Studio Address</span>
+                <p>Sreekhetra Vihar, Patrapada, Bhubaneswar, Odisha - 751019</p>
+              </div>
+              <div class="cdirect__item">
+                <span>Websites</span>
+                <a href="https://sargnexus.digital" target="_blank" rel="noopener">sargnexus.digital</a>
+                <a href="https://sargnexus.com" target="_blank" rel="noopener">Parent: sargnexus.com</a>
+              </div>
+            </div>
+            <div class="cdirect__socials">
+              <a class="cdirect__soc" href="https://www.instagram.com/sargnexus.digital" target="_blank" rel="noopener">Instagram ↗</a>
+              <a class="cdirect__soc" href="https://www.linkedin.com/in/sargnexus-digital-1b83a2447" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="cdirect__soc" href="https://www.youtube.com/sargnexus" target="_blank" rel="noopener">YouTube ↗</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FINAL CTA ════════════════════════════════════════════════════ -->
+    <section class="cta-final" aria-label="Call to action">
+      <div class="cta-final__wrap">
+        <div>
+          <span class="cta-final__kicker">Ready to collaborate?</span>
+          <h2 class="cta-final__title">Let’s create something <em>meaningful.</em></h2>
+        </div>
+        <a class="pill cta-final__btn" href="#contact"><span>Start a Conversation</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4.4 4-4.4 4"/></svg></a>
+      </div>
+    </section>
   </main>
 
+  <!-- ══ FOOTER ═════════════════════════════════════════════════════════ -->
   <footer class="foot c-foot" data-foot>
-    <a class="c-brand" href="#hero"><!-- TODO: replace with public/brand/logo-mark.* --><svg viewBox="0 0 411 402" width="40" height="40" aria-hidden="true"><rect x="20" y="18" width="371" height="366" rx="88" fill="var(--blue-primary)"/><path d="M170 134L286 201L170 268Z" fill="var(--white)"/></svg><span><b>SARGNEXUS <em>DIGITAL</em></b><small>[TAGLINE]</small></span><span class="u-sr">SARGNEXUS Digital — home</span></a>
-    <p class="c-foot__line c-rail"><i class="c-foot__rule"></i><span>People</span><i></i><span>Ideas</span><i></i><span>Brands</span><i></i><span>Growth</span><i class="c-foot__rule"></i></p>
-    <a class="c-go" href="#hero"><span class="c-go__ring" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 12V3M3 6.5 7 3l4 3.5"/></svg></span><span>Back to Top</span></a>
+    <a class="c-brand" href="#hero">
+      <img class="foot__logo" src="public/brand/sargnexus_digital_logo.png" alt="SARGNEXUS Digital" loading="lazy" decoding="async">
+      <span class="u-sr">SARGNEXUS Digital (SARGNEXUS PRIVATE LIMITED) — Grow Your Business Online.</span>
+    </a>
+    <nav class="foot__nav" aria-label="Footer navigation">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Capabilities</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="foot__meta">
+      <span>© 2026 SARGNEXUS PRIVATE LIMITED · Bhubaneswar · Odisha · India</span>
+      <a class="c-go" href="#hero"><span class="c-go__ring" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 12V3M3 6.5 7 3l4 3.5"/></svg></span><span>Top</span></a>
+    </div>
   </footer>
 
-  <a class="wa" href="#contact" data-placeholder="[WHATSAPP]" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-1.9c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9S23.2 3 16 3zm0 23.5c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.1 1.1-3.6-.3-.4A10.5 10.5 0 0 1 5.4 15.8C5.4 10 10.2 5.4 16 5.4s10.6 4.7 10.6 10.4S21.8 26.5 16 26.5zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.2 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+  <!-- ══ FLOATING WHATSAPP (blue-themed) ════════════════════════════════ -->
+  <a class="wa" href="https://wa.me/918917237415?text=Hi%20SARGNEXUS%20Digital%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with SARGNEXUS Digital on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-1.9c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9S23.2 3 16 3zm0 23.5c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.1 1.1-3.6-.3-.4A10.5 10.5 0 0 1 5.4 15.8C5.4 10 10.2 5.4 16 5.4s10.6 4.7 10.6 10.4S21.8 26.5 16 26.5zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.2 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
-  <!-- Contact placeholders awaiting values: [PHONE] | [EMAIL] | [ADDRESS] | [WHATSAPP] | [SOCIAL / STORY LINK] -->
+  <!-- ══ ACCESSIBLE MODALS & LIGHTBOX ═══════════════════════════════════ -->
+  <div class="snx-modal" id="poster-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="p-modal-title">
+    <div class="snx-modal__dialog">
+      <div class="snx-modal__head">
+        <div>
+          <h3 class="snx-modal__title" id="p-modal-title" data-p-title>Poster</h3>
+          <p class="snx-modal__sub" data-p-sub></p>
+        </div>
+        <button class="snx-modal__close" type="button" data-modal-close aria-label="Close lightbox">×</button>
+      </div>
+      <div class="snx-modal__poster-frame"><img data-p-img src="" alt=""></div>
+      <div class="snx-modal__foot">
+        <div class="reel-nav">
+          <button class="icon-btn" type="button" data-p-prev aria-label="Previous poster"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button class="icon-btn" type="button" data-p-next aria-label="Next poster"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+        <a class="snx-modal__link" data-p-link href="#" target="_blank" rel="noopener">Open full file ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="snx-modal" id="video-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="v-modal-title">
+    <div class="snx-modal__dialog snx-modal__dialog--video">
+      <div class="snx-modal__head">
+        <div>
+          <h3 class="snx-modal__title" id="v-modal-title" data-v-title>Video Reel</h3>
+          <p class="snx-modal__sub" data-v-sub></p>
+        </div>
+        <button class="snx-modal__close" type="button" data-modal-close aria-label="Close video player">×</button>
+      </div>
+      <div class="snx-modal__video-frame" data-v-host></div>
+      <div class="snx-modal__foot">
+        <a class="snx-modal__link" data-v-link href="#" target="_blank" rel="noopener">Open in Google Drive ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="snx-modal" id="case-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="c-modal-title">
+    <div class="snx-modal__dialog snx-modal__dialog--light">
+      <div class="snx-modal__head">
+        <div>
+          <h3 class="snx-modal__title" id="c-modal-title" data-c-title>Case Study</h3>
+          <p class="snx-modal__sub" data-c-sub></p>
+        </div>
+        <button class="snx-modal__close" type="button" data-modal-close aria-label="Close case study">×</button>
+      </div>
+      <div class="case-grid">
+        <div class="case-cell"><b>Idea</b><p data-c-idea></p></div>
+        <div class="case-cell"><b>Approach</b><p data-c-approach></p></div>
+        <div class="case-cell"><b>Execution</b><p data-c-exec></p></div>
+        <div class="case-cell"><b>Deliverables</b><p data-c-deliv></p></div>
+      </div>
+      <div class="case-cell" style="margin-top: 14px;"><b>Outcome</b><p data-c-out></p></div>
+    </div>
+  </div>
+
   <script src="js/main.js" type="module"></script>
 </body>
 </html>

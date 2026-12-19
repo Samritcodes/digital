@@ -134,10 +134,22 @@
   --serif-2: "InstrumentSerif", "Instrument Serif", "PlayfairVar", Georgia, serif;
   --display: "AntonSAN", "Anton", Impact, sans-serif;
 
-  /* Baked-in green asset recoloring filter (handwritten ink, glows, snakes, path) */
-  --recolor-green-to-blue: hue-rotate(128deg) saturate(1.15);
-  --recolor-ink: hue-rotate(132deg) saturate(1.35) brightness(0.88);
-  --recolor-band: hue-rotate(118deg) saturate(1.1) brightness(0.92);
+  /* Clean SARGNEXUS Brand Accent & Overlay Tokens */
+  --overlay-scrim: linear-gradient(180deg, rgba(6, 13, 27, 0) 0%, rgba(6, 13, 27, .78) 100%);
+  --overlay-modal: rgba(6, 13, 27, .82);
+  --surface-chip: #f1f5fb;
+  --surface-chip-hover: #e2ecfc;
+  --surface-input: #f6f9fd;
+  --border-input: #d5e0f0;
+  --focus-ring: rgba(11, 95, 255, .24);
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --success: #0b5fff;
+
+  /* Baked-in green asset recoloring filter (removed: no original green assets remain) */
+  --recolor-green-to-blue: none;
+  --recolor-ink: none;
+  --recolor-band: none;
 
   /* Hero gradients & light sweep */
   --hero-paper-grad: radial-gradient(120% 78% at 50% 6%, #ffffff 0%, #fafcff 48%, #edf3fc 100%);
