@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Shared Reveal Utility (IntersectionObserver + WAAPI)
+   SARGNEXUS Digital — Shared Reveal Utility (IntersectionObserver + WAAPI)
    Reusable across future sections. Zero dependencies.
    ========================================================================== */
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Foundation Entry Module
+   SARGNEXUS Digital — Foundation Entry Module
    Wires header/overture, back-to-top pill, and shared reveal utility.
    ========================================================================== */
 

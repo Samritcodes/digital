@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Section 2 · The Founder & The Group
+   SARGNEXUS Digital — Section 2 · The Founder & The Group
    Uses EASINGS, clamp, calmQuery, and observeReveal from ./reveal.js.
    Mixes one-shot WAAPI entrances (photo + 4 venture cards) with scroll-driven
    inertial reveals (founder copy, quote, rail, group copy).

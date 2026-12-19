@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Deck Slide 3 · Growth System / Our Approach (6 steps)
+   SARGNEXUS Digital — Deck Slide 3 · Growth System / Our Approach (6 steps)
    Scroll-scrubbed timeline driven by `--story` (from deck.js on desktop) or
    per-element arrival (on mobile <= 1080px). Reuses clamp & calmQuery.
    ========================================================================== */

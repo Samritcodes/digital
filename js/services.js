@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Deck Slide 1 · Services (11 items)
+   SARGNEXUS Digital — Deck Slide 1 · Services (11 items)
    Reuses EASINGS, calmQuery, and observeReveal from ./reveal.js.
    ========================================================================== */
 

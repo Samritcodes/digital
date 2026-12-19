@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Back-to-Top Floating Pill
+   SARGNEXUS Digital — Back-to-Top Floating Pill
    Matches the original hints.js upward pill behavior exactly.
    ========================================================================== */
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Header, Overture Intro, Scroll-Spy & Mobile Drawer
+   SARGNEXUS Digital — Header, Overture Intro, Scroll-Spy & Mobile Drawer
    Mirrors the original hero.js overture + navigation choreography exactly.
    ========================================================================== */
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Deck Slide 2 · AI Snake Marketing (3 packages)
+   SARGNEXUS Digital — Deck Slide 2 · AI Snake Marketing (3 packages)
    Reuses EASINGS, calmQuery, and observeReveal from ./reveal.js.
    ========================================================================== */
 

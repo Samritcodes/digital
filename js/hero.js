@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Section 1 / Hero Choreography
+   SARGNEXUS Digital — Section 1 / Hero Choreography
    Reuses EASINGS, clamp, lerp, expoOut, calmQuery, animate, settleAnimations,
    and observeReveal from ./reveal.js. Does not duplicate header/overture logic.
    ========================================================================== */

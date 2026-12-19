@@ -1,6 +1,6 @@
 @charset "utf-8";
 /* ==========================================================================
-   SAN Media Solution — Footer & Empty Section Placeholders
+   SARGNEXUS Digital — Footer & Empty Section Placeholders
    ========================================================================== */
 
 /* ── empty section placeholders (foundation stage only) ───────────────── */
@@ -51,7 +51,7 @@
   text-decoration: none;
   color: var(--ink-light);
 }
-.c-brand img { display: block; height: auto; }
+.c-brand img, .c-brand svg { display: block; height: auto; flex: none; }
 .c-brand b {
   display: block;
   font-weight: 800;
@@ -124,7 +124,7 @@
 
 /* footer proportional metrics */
 .foot .c-brand { gap: calc(7 * var(--q)); }
-.foot .c-brand img { width: calc(40 * var(--q)); }
+.foot .c-brand img, .foot .c-brand svg { width: calc(40 * var(--q)); }
 .foot .c-brand b { font-size: max(calc(10 * var(--q)), 9px); }
 .foot .c-brand small {
   margin-top: calc(4 * var(--q));
@@ -178,7 +178,7 @@
     gap: 16px 24px;
   }
   .foot .c-brand { gap: 9px; }
-  .foot .c-brand img { width: 40px; }
+  .foot .c-brand img, .foot .c-brand svg { width: 40px; }
   .foot .c-brand b { font-size: 13px; }
   .foot .c-brand small { margin-top: 4px; font-size: 7px; }
   .foot .c-foot__line {

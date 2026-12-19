@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAN Media Solution — Section 3 · Services
+   SARGNEXUS Digital — Section 3 · Services
    Built to `section 3 refrence  services.PNG`. `--s` is one pixel of that
    1536px artboard. Every frame in this section is static; the entrances only
    move what sits inside a frame (services.js).
@@ -364,3 +364,9 @@
 /* baked-in green recoloring (SARGNEXUS blue theme) */
 .tail__ink { filter: var(--recolor-ink); }
 .svc-card__frame img[src*='s01.jpg'], .svc-card__frame img[src*='s02.jpg'], .svc-card__frame img[src*='s08.jpg'], .svc-card__frame img[src*='s09.jpg'], .svc-card__frame img[src*='s11.jpg'] { filter: var(--recolor-green-to-blue); }
+.svc__placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-800) 48%, var(--blue-deep) 100%);
+  border: 1px solid var(--rule-dark);
+}

@@ -1,6 +1,6 @@
 @charset "utf-8";
 /* ==========================================================================
-   SAN Media Solution — Section 1 / Hero
+   SARGNEXUS Digital — Section 1 / Hero
    Uses tokens & reset from css/tokens.css; header/nav/pill from header.css & cta.css.
    No duplicated @font-face, :root, header, or pill styles.
    ========================================================================== */
@@ -129,6 +129,17 @@
   transform-origin: 50% 100%;
 }
 .team__layer img { display: block; width: 100%; height: auto; }
+.team__placeholder {
+  width: 68%;
+  height: 76%;
+  left: 50%;
+  top: 22%;
+  translate: -50% 0;
+  border-radius: calc(28 * var(--u));
+  background: radial-gradient(70% 80% at 50% 60%, var(--glow-soft) 0%, var(--blue-tint) 58%, transparent 100%);
+  box-shadow: inset 0 0 0 1px var(--blue-rule-soft);
+  pointer-events: none;
+}
 .team__light {
   position: absolute;
   inset: 0;
