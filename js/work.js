@@ -73,24 +73,24 @@ const POSTERS = [
 // Move reviews to the front of VIDEOS to feature them.
 const SHOW_COMPILATIONS = true;
 const VIDEOS = [
-  { num: '01', title: 'Sculpted Entryway Reveal', client: 'Iconic Interiors', cover: 'public/brand/portfolio/video-01.jpg', driveId: '1kszHgjICS4rBsm5jeo8cYhqETERSEfwt' },
-  { num: '02', title: 'Ceiling & Lighting Cut', client: 'Interior Reel', cover: 'public/brand/portfolio/video-02.jpg', driveId: '1r7_mHPkSl-SmPIeFCRc5Ngvgxf_YMT6T' },
-  { num: '03', title: 'Geometric LED Walkthrough', client: 'Cinematic Edit', cover: 'public/brand/portfolio/video-03.jpg', driveId: '1csWEETWRDjf2EE1bTQeFcwLajwfvv66y' },
-  { num: '04', title: 'Site Progress Transition', client: 'Short-Form Edit', cover: 'public/brand/portfolio/video-04.jpg', driveId: '17TuopZefywOtKI2AAUq6Vq1t9xgu97jL' },
-  { num: '05', title: 'Clinic Elevation Feature', client: "Sunita's Clinic", cover: 'public/brand/portfolio/video-05.jpg', driveId: '1UqtC3b74eiOCQ7_62SPjLLIyNQDJUEU5' },
-  { num: '06', title: 'Animated Storyboard Film', client: 'Iconic Interiors', cover: 'public/brand/portfolio/video-06.jpg', driveId: '1CF1i07JP6fpd1IgLbT55lYxAO2F_MR9a' },
-  { num: '07', title: 'Interior Before / After', client: 'Short-Form Cut', cover: 'public/brand/portfolio/video-07.jpg', driveId: '1Fljj5Eei-wHMjPhNnAc5CqdbgQqznKAN' },
-  { num: '08', title: 'Exterior Approach Cut', client: 'Promotional Video', cover: 'public/brand/portfolio/video-08.jpg', driveId: '1FspFos1zr5BHfkfIVkU94hDqTIySbwGc' },
-  { num: '09', title: 'Lounge Lighting Reveal', client: 'Cinematic Edit', cover: 'public/brand/portfolio/video-09.jpg', driveId: '13Ec41MHoJ5qyRBbzS1gymVmA_4A99ofn' },
-  { num: '10', title: 'Modern Suite Reveal', client: 'Instagram Reel', cover: 'public/brand/portfolio/video-10.jpg', driveId: '1Yx22K3bNOLc48F3tAhSgrTf83kP-fbtX' },
-  { num: '11', title: 'Corporate Identity Reel', client: 'KD Infratech Pvt. Ltd.', cover: 'public/brand/portfolio/video-11.jpg', driveId: '15MwRreBnPgEXigYBf2Omr1JOBmQfKFn9' },
-  { num: '12', title: 'Client Review 01', client: '', /* TODO(owner): add company name */ group: 'review', cover: 'public/brand/portfolio/new-01.jpg', width: 900, height: 1600, driveId: '123676b2Ucp0Od6GCuLN5nlAqew_Y_4DP' },
-  { num: '13', title: 'Ad + Client Review Compilation 01', client: '', /* TODO(owner): add company name */ group: 'compilation', cover: 'public/brand/portfolio/new-02.jpg', width: 900, height: 1600, driveId: '1V1WZK7iTCRe8u3ZtVm5aGdDDLKyED-m_' },
-  { num: '14', title: 'Ad + Client Review Compilation 02', client: '', /* TODO(owner): add company name */ group: 'compilation', cover: 'public/brand/portfolio/new-03.jpg', width: 900, height: 1600, driveId: '1_TJjCinm7rHFhpFYCHELxhzrd9dI7TQ0' },
-  { num: '15', title: 'Ad + Client Review Compilation 03', client: '', /* TODO(owner): add company name */ group: 'compilation', cover: 'public/brand/portfolio/new-04.jpg', width: 720, height: 1280, driveId: '1uxdMgUIILjWioQv6aUj5PLh35wOL1s8S' },
-  { num: '16', title: 'Client Review 02', client: '', /* TODO(owner): add company name */ group: 'review', cover: 'public/brand/portfolio/new-05.jpg', width: 720, height: 1280, driveId: '1L4Y8myY1zeMbaV62Og8M24nf9hlWz0-r' },
-  { num: '17', title: 'Ad + Client Review Compilation 04', client: '', /* TODO(owner): add company name */ group: 'compilation', cover: 'public/brand/portfolio/new-06.jpg', width: 900, height: 1600, driveId: '1S_QYm-pKI051rs3avkoJRnOlgrlhUkG7' },
-  { num: '18', title: 'Ad + Client Review Compilation 05', client: '', /* TODO(owner): add company name */ group: 'compilation', cover: 'public/brand/portfolio/new-07.jpg', width: 900, height: 1600, driveId: '1Pq1xXqPZx47JtYUwOG0urZlpHreXOFKe' }
+  { num: '01', title: "A Client's Experience", client: 'Pure Space Studio', group: 'review', cover: 'public/brand/portfolio/new-01.jpg', width: 900, height: 1600, driveId: '123676b2Ucp0Od6GCuLN5nlAqew_Y_4DP' },
+  { num: '02', title: "A Homeowner's Perspective", client: 'Residential Interior Project', group: 'review', cover: 'public/brand/portfolio/new-05.jpg', width: 720, height: 1280, driveId: '1L4Y8myY1zeMbaV62Og8M24nf9hlWz0-r' },
+  { num: '03', title: 'BTali Equipment Showcase', client: 'Retail Promotional Reel', group: 'creative-edit', cover: 'public/brand/portfolio/new-02.jpg', width: 900, height: 1600, driveId: '1V1WZK7iTCRe8u3ZtVm5aGdDDLKyED-m_' },
+  { num: '04', title: 'Pressure Washer Range Showcase', client: 'Product Showcase', group: 'creative-edit', cover: 'public/brand/portfolio/new-03.jpg', width: 900, height: 1600, driveId: '1_TJjCinm7rHFhpFYCHELxhzrd9dI7TQ0' },
+  { num: '05', title: 'Patient Ward Walkthrough', client: 'Healthcare Facility Reel', group: 'creative-edit', cover: 'public/brand/portfolio/new-04.jpg', width: 720, height: 1280, driveId: '1uxdMgUIILjWioQv6aUj5PLh35wOL1s8S' },
+  { num: '06', title: 'Back Pain Awareness', client: 'Healthcare Advertising Creative', group: 'creative-edit', cover: 'public/brand/portfolio/new-06.jpg', width: 900, height: 1600, driveId: '1S_QYm-pKI051rs3avkoJRnOlgrlhUkG7' },
+  { num: '07', title: 'Modular Kitchen Craft Reveal', client: 'Interior Promotional Reel', group: 'creative-edit', cover: 'public/brand/portfolio/new-07.jpg', width: 900, height: 1600, driveId: '1Pq1xXqPZx47JtYUwOG0urZlpHreXOFKe' },
+  { num: '08', title: 'Sculpted Entryway Reveal', client: 'Iconic Interiors', cover: 'public/brand/portfolio/video-01.jpg', driveId: '1kszHgjICS4rBsm5jeo8cYhqETERSEfwt' },
+  { num: '09', title: 'Ceiling & Lighting Cut', client: 'Interior Reel', cover: 'public/brand/portfolio/video-02.jpg', driveId: '1r7_mHPkSl-SmPIeFCRc5Ngvgxf_YMT6T' },
+  { num: '10', title: 'Geometric LED Walkthrough', client: 'Cinematic Edit', cover: 'public/brand/portfolio/video-03.jpg', driveId: '1csWEETWRDjf2EE1bTQeFcwLajwfvv66y' },
+  { num: '11', title: 'Site Progress Transition', client: 'Short-Form Edit', cover: 'public/brand/portfolio/video-04.jpg', driveId: '17TuopZefywOtKI2AAUq6Vq1t9xgu97jL' },
+  { num: '12', title: 'Clinic Elevation Feature', client: "Sunita's Clinic", cover: 'public/brand/portfolio/video-05.jpg', driveId: '1UqtC3b74eiOCQ7_62SPjLLIyNQDJUEU5' },
+  { num: '13', title: 'Animated Storyboard Film', client: 'Iconic Interiors', cover: 'public/brand/portfolio/video-06.jpg', driveId: '1CF1i07JP6fpd1IgLbT55lYxAO2F_MR9a' },
+  { num: '14', title: 'Interior Before / After', client: 'Short-Form Cut', cover: 'public/brand/portfolio/video-07.jpg', driveId: '1Fljj5Eei-wHMjPhNnAc5CqdbgQqznKAN' },
+  { num: '15', title: 'Exterior Approach Cut', client: 'Promotional Video', cover: 'public/brand/portfolio/video-08.jpg', driveId: '1FspFos1zr5BHfkfIVkU94hDqTIySbwGc' },
+  { num: '16', title: 'Lounge Lighting Reveal', client: 'Cinematic Edit', cover: 'public/brand/portfolio/video-09.jpg', driveId: '13Ec41MHoJ5qyRBbzS1gymVmA_4A99ofn' },
+  { num: '17', title: 'Modern Suite Reveal', client: 'Instagram Reel', cover: 'public/brand/portfolio/video-10.jpg', driveId: '1Yx22K3bNOLc48F3tAhSgrTf83kP-fbtX' },
+  { num: '18', title: 'Corporate Identity Reel', client: 'KD Infratech Pvt. Ltd.', cover: 'public/brand/portfolio/video-11.jpg', driveId: '15MwRreBnPgEXigYBf2Omr1JOBmQfKFn9' }
 ];
 
 const CAMPAIGNS = [
