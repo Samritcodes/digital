@@ -244,6 +244,24 @@
   text-align: left;
   font: inherit;
 }
+.reel-card[hidden] { display: none; }
+.reel-card__badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.reel-card__badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--blue-primary);
+  border: 1px solid var(--glow-ring-dim);
+  color: var(--white);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 
 .reel-card__frame {
   position: relative;
