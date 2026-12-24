@@ -107,14 +107,11 @@ const SHOWCASE_ITEMS = [
   { kind: 'video', index: 16 }   // Modern Suite Reel
 ];
 
-/* Set BRANDS_LOOP = false to show a static centered row (5 desktop, 2-col mobile). */
-const BRANDS_LOOP = true;
-
 /* HOW TO ADD A BRAND:
    1. Save trimmed logo image (<=600px wide) to public/brand/clients/<slug>.(png|jpg|webp|svg)
    2. Append { name, sector, logo, width, height, bg? } to BRANDS[] below.
-   `sector` is kept as optional data only and is intentionally hidden (not rendered).
-   CSS uses tokens only; `bg` hex values below are data sampled from each dark logo file; update if the logo changes. */
+   With < 6 brands, renders a static centered row; with >= 6 brands, switches automatically
+   to a seamless 38s horizontal marquee with edge fade masks. */
 const BRANDS = [
   // sampled from the logo file; update if the logo changes
   { name: 'Iconic Interiors', sector: 'Interior Design', logo: 'public/brand/clients/iconic-interiors.jpg', width: 514, height: 501, bg: '#0A0A0A' },
@@ -328,12 +325,11 @@ export function initWork() {
     });
   }
 
-  // ── Render Brands We Work With (circular logo badges; seamless loop if BRANDS_LOOP) ──
+  // ── Render Brands We Work With (static centered row when < 6; marquee when >= 6) ──
   const brandsMount = document.querySelector('[data-brands-mount]');
   if (brandsMount && BRANDS.length) {
     const primary = BRANDS.map(b => renderBrandBadge(b, { clone: false })).join('');
-    if (BRANDS_LOOP) {
-      // Repeat enough copies so one half of the track exceeds wide viewports (1920px+) with zero gap
+    if (BRANDS.length >= 6) {
       const cloneSet = BRANDS.map(b => renderBrandBadge(b, { clone: true })).join('');
       const halfSets = Math.max(2, Math.ceil(2200 / (BRANDS.length * 256)));
       const halfHtml = primary + cloneSet.repeat(halfSets - 1);
