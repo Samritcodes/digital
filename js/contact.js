@@ -1,6 +1,6 @@
 /* ==========================================================================
    SARGNEXUS Digital — Contact Form Validation + Endpoint POST / WhatsApp / Email
-   partners@sargnexus.digital | wa.me/918917237415
+   partners@sargnexus.digital | wa.me/918763585769
    ========================================================================== */
 
 // TODO(owner): Paste your Formspree or Web3Forms endpoint URL below (leave empty to show fallback links).
@@ -26,7 +26,7 @@ export function initContact() {
   }
 
   const showFallbackError = (prefix, body) => {
-    const waHref = `https://wa.me/918917237415?text=${encodeURIComponent(body || 'Hi SARGNEXUS Digital, I would like to discuss a project.')}`;
+    const waHref = `https://wa.me/918763585769?text=${encodeURIComponent(body || 'Hi SARGNEXUS Digital, I would like to discuss a project.')}`;
     const mailHref = `mailto:partners@sargnexus.digital?subject=${encodeURIComponent('New Project Inquiry')}&body=${encodeURIComponent(body || '')}`;
     errBox.innerHTML = `${prefix} You can still reach us via <a href="${waHref}" target="_blank" rel="noopener">WhatsApp</a> or <a href="${mailHref}">email (partners@sargnexus.digital)</a>.`;
   };
@@ -93,7 +93,7 @@ export function initContact() {
   btnWa?.addEventListener('click', () => {
     const data = collect();
     if (!data) return;
-    const url = `https://wa.me/918917237415?text=${encodeURIComponent(data.body)}`;
+    const url = `https://wa.me/918763585769?text=${encodeURIComponent(data.body)}`;
     window.open(url, '_blank', 'noopener');
   });
 
