@@ -232,15 +232,14 @@ export function initHero() {
       }
     })(performance.now());
 
-    // Team plate blur-rise (desktop) + mobile poster stack depth-rise
+    // Team plate depth-rise (transform + opacity only, zero heavy blur)
     const people = [...hero.querySelectorAll('[data-person]')];
     people.forEach((layer, i) => {
       const order = layer.dataset.order !== undefined ? +layer.dataset.order : i;
       A(layer, [
-        { opacity: 0, transform: `translateY(${U(84)}) scale(1.018)`, filter: `blur(${U(14)})` },
-        { opacity: 0.5, filter: `blur(${U(6)})`, offset: 0.34 },
-        { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0px)' }
-      ], { duration: 2700, delay: H + 40 + order * 110, easing: EASINGS.GLIDE });
+        { opacity: 0, transform: `translate3d(0,${U(64)},0) scale(1.02)` },
+        { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' }
+      ], { duration: 1350, delay: H + 40 + order * 90, easing: EASINGS.GLIDE });
     });
 
     if (mobileWm) {
@@ -302,17 +301,14 @@ export function initHero() {
       [{ opacity: 0, transform: `translateX(${U(-22)})` }, { opacity: 1, transform: 'none' }],
       { duration: 1400 }, 110, H + 60);
 
-    // Headline lines clipped + lifted + tracking tighten
+    // Headline lines clipped + lifted (transform + opacity only, zero letter-spacing reflow)
     [...hero.querySelectorAll('.h1 .line')].forEach((line, i) => {
       const inner = line.querySelector('.line__in');
-      const delay = H + 180 + i * 105;
+      const delay = H + 120 + i * 95;
       A(inner, [{ transform: 'translate3d(0,105%,0)' }, { transform: 'translate3d(0,0,0)' }],
-        { duration: 1180, delay });
+        { duration: 1080, delay });
       A(inner, [{ opacity: 0 }, { opacity: 1 }],
-        { duration: 900, delay, easing: EASINGS.SOFT });
-      const track = getComputedStyle(line).letterSpacing;
-      A(inner, [{ letterSpacing: `${parseFloat(track) - 2.2}px` }, { letterSpacing: track }],
-        { duration: 1300, delay, easing: EASINGS.SOFT, fill: 'backwards' });
+        { duration: 820, delay, easing: EASINGS.SOFT });
     });
 
     // Lede & right rail
@@ -363,9 +359,6 @@ export function initHero() {
       [{ opacity: 0, transform: `translate3d(0,${U(30)},0) scale(1.06)` }, { opacity: 1, transform: 'none' }],
       { duration: 1500, easing: EASINGS.GLIDE }, 120, H + 1340);
 
-    counters(H + 1160);
-    setTimeout(bindScroll, 400);
-
     settleAnimations(cast).then(() => {
       if (sanType) sanType.style.filter = '';
       for (const layer of people) {
@@ -381,6 +374,8 @@ export function initHero() {
         card.style.transform = '';
       }
       hero.classList.add('is-settled');
+      hero.classList.remove('is-playing');
+      bindScroll();
     });
   }
 
@@ -433,7 +428,6 @@ export function initHero() {
         lightEl.style.webkitMaskImage = u;
         lightEl.style.maskImage = u;
       }
-      bindScroll();
       return onscreen();
     }).then(() => {
       if (hero.classList.contains('is-settled')) return;

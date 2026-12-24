@@ -216,7 +216,7 @@ export function initHeader() {
     backdrop = null;
   }
 
-  function finishIntroInstantly({ skipHashScroll = false } = {}) {
+  function finishIntroInstantly({ skipHashScroll = false, cancelHero = true } = {}) {
     if (introFinished) return;
     introFinished = true;
     introActive = false;
@@ -239,8 +239,13 @@ export function initHeader() {
     });
     morphSym(1);
     document.body.classList.add('is-ready', 'is-landed', 'is-done');
-    if (hero) hero.classList.add('is-ready', 'is-landed', 'is-done', 'is-settled');
-    window.dispatchEvent(new CustomEvent('overture:skip'));
+    if (hero) {
+      hero.classList.add('is-ready', 'is-landed', 'is-done');
+      if (cancelHero) {
+        hero.classList.add('is-settled');
+        window.dispatchEvent(new CustomEvent('overture:skip'));
+      }
+    }
     markCurrent(document.querySelector('.nav a.is-current') || navLinks[0]);
     readScroll();
     if (!skipHashScroll && pendingHash && pendingHash.length > 1) {
@@ -285,11 +290,11 @@ export function initHeader() {
         const f = flight;
         const at = (x, y, s) => `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
 
-        // 1 — mark resolves out of the white
+        // 1 — mark resolves cleanly (capped at 8px blur, ending at filter: none)
         A(brand, [
-          { opacity: 0, filter: `blur(${(11 * f.scale).toFixed(1)}px)` },
-          { opacity: 1, filter: 'blur(0px)' }
-        ], { duration: 780, delay: BEAT.logo, easing: EASINGS.SOFT });
+          { opacity: 0, filter: 'blur(8px)' },
+          { opacity: 1, filter: 'none' }
+        ], { duration: 760, delay: BEAT.logo, easing: EASINGS.SOFT });
         A(brand, [
           { transform: at(f.ax, f.ay, f.scale * 0.88) },
           { transform: at(f.ax, f.ay, f.scale) }
@@ -305,14 +310,8 @@ export function initHeader() {
           { transform: 'translate3d(0,0,0)' }
         ], { duration: 840, delay: BEAT.word });
 
-        // 3 — pause morphs into play with blue glow pulse (reads RGB from tokens.css)
-        const glowRgb = getComputedStyle(document.documentElement).getPropertyValue('--brand-glow-rgb').trim() || '11, 95, 255';
+        // 3 — pause morphs into play (no expensive filter blur/shadow loop)
         morphRun(BEAT.morph, 640);
-        A(mark, [
-          { filter: `drop-shadow(0 0 0 rgba(${glowRgb},0))` },
-          { filter: `drop-shadow(0 0 ${(7 * f.scale).toFixed(0)}px rgba(${glowRgb},.8))`, offset: 0.45 },
-          { filter: `drop-shadow(0 0 0 rgba(${glowRgb},0))` }
-        ], { duration: 1040, delay: BEAT.morph, easing: EASINGS.SOFT });
 
         // 4 — lockup arcs into header position with slight left overshoot
         const past = Math.max(26, Math.min(52, f.bx * 0.09));
@@ -352,7 +351,7 @@ export function initHeader() {
 
       settleAnimations(cast).then(() => {
         if (introFinished) return;
-        finishIntroInstantly();
+        finishIntroInstantly({ cancelHero: false });
       });
     } catch {
       finishIntroInstantly();
@@ -381,8 +380,18 @@ export function initHeader() {
   if (shouldSkipIntro()) {
     finishIntroInstantly();
   } else {
-    const ready = document.fonts ? document.fonts.ready : Promise.resolve();
-    const failsafe = new Promise(r => setTimeout(r, 2600));
+    const ready = Promise.all([
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+      ...[mark, ...document.querySelectorAll('[data-team] img')].filter(Boolean).map(img =>
+        img.complete && img.naturalWidth
+          ? img.decode().catch(() => {})
+          : new Promise(r => {
+              img.addEventListener('load', () => img.decode().catch(() => {}).then(r), { once: true });
+              img.addEventListener('error', r, { once: true });
+            })
+      )
+    ]);
+    const failsafe = new Promise(r => setTimeout(r, 2000));
     const onscreen = () => document.hidden
       ? new Promise(r => document.addEventListener('visibilitychange', function seen() {
           if (document.hidden) return;

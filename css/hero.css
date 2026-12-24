@@ -19,6 +19,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  contain: layout paint;
   perspective: calc(1400 * var(--u));
   perspective-origin: 50% 46%;
 }
@@ -36,8 +37,8 @@
   transform: translate3d(0, 0, calc(var(--d) * var(--u)))
              scale(calc((1400 - var(--d)) / 1400));
   transform-style: preserve-3d;
-  will-change: transform;
 }
+[data-hero].is-playing .plane { will-change: transform; }
 .plane--back   { --d: -260; z-index: 0; }
 .plane--san    { --d: -168; z-index: 1; pointer-events: none; }
 .plane--ink    { --d: -132; z-index: 2; }
