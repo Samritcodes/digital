@@ -298,24 +298,35 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 48px;
+  gap: 40px;
 }
 .brands__marquee {
+  --badge-sz: 168px;
+  --badge-pad: 40px;
+  --visible-count: 4;
+  width: calc(var(--visible-count) * (var(--badge-sz) + var(--badge-pad)));
+  max-width: 100%;
+  margin: 0 auto;
   overflow: hidden;
   padding: 20px 0;
-  mask-image: linear-gradient(90deg, transparent 0%, var(--black) 8%, var(--black) 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--black) 8%, var(--black) 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, var(--black) 10%, var(--black) 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, var(--black) 10%, var(--black) 90%, transparent 100%);
 }
 .brands__track {
   display: flex;
-  gap: 48px;
-  padding-right: 48px;
+  gap: 0;
   width: max-content;
   will-change: transform;
-  animation: brandsLoop 38s linear infinite;
+  animation: brandsLoop var(--brands-dur, 35s) linear infinite;
+  animation-play-state: paused;
 }
-.brands__marquee:hover .brands__track,
-.brands__marquee:focus-within .brands__track {
+.brands__marquee.is-loop-ready:not(.is-offscreen) .brands__track {
+  animation-play-state: running;
+}
+.brands__marquee.is-loop-ready:hover .brands__track,
+.brands__marquee.is-loop-ready:focus-within .brands__track,
+.brands__marquee.is-loop-ready:not(.is-offscreen):hover .brands__track,
+.brands__marquee.is-loop-ready:not(.is-offscreen):focus-within .brands__track {
   animation-play-state: paused;
 }
 @keyframes brandsLoop {
@@ -328,13 +339,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-right: var(--badge-pad, 40px);
+  box-sizing: content-box;
   outline: none;
 }
 .brand-badge__circle {
   display: grid;
   place-items: center;
-  width: 208px;
-  height: 208px;
+  width: var(--badge-sz, 168px);
+  height: var(--badge-sz, 168px);
   box-sizing: border-box;
   border-radius: 50%;
   background: var(--white);
@@ -535,16 +548,30 @@
   .brands__row .brand-badge:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
-  .brand-badge__circle { width: 148px; height: 148px; }
-  .brands__track { gap: 32px; padding-right: 32px; }
+  .brands__marquee {
+    --badge-sz: 124px;
+    --badge-pad: 24px;
+    --visible-count: 2;
+  }
   .mq-row { flex-direction: column; align-items: flex-start; gap: 10px; padding-right: 0; }
   .mq-viewport { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mq-track, .brands__track { animation: none; will-change: auto; }
-  .brands__marquee { mask-image: none; -webkit-mask-image: none; }
-  .brands__track { flex-wrap: wrap; justify-content: center; width: auto; padding-right: 0; }
+  .mq-track, .brands__track { animation: none !important; will-change: auto; }
+  .brands__marquee {
+    width: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .brands__track {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    width: auto;
+  }
+  .brands__track .brand-badge { padding-right: 0; }
   .brands__track [aria-hidden="true"] { display: none; }
   .sc-card, .sc-card__play, .brand-badge__circle, .snx-modal { transition: none; }
 }

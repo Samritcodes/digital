@@ -107,11 +107,14 @@ const SHOWCASE_ITEMS = [
   { kind: 'video', index: 16 }   // Modern Suite Reel
 ];
 
+/* 4-badge window marquee config (loops when BRANDS.length > visible count) */
+const BRANDS_VISIBLE_DESKTOP = 4;
+const BRANDS_VISIBLE_MOBILE = 2;
+const BRANDS_SEC_PER_BADGE = 7;
+
 /* HOW TO ADD A BRAND:
    1. Save trimmed logo image (<=600px wide) to public/brand/clients/<slug>.(png|jpg|webp|svg)
-   2. Append { name, sector, logo, width, height, bg? } to BRANDS[] below.
-   With < 6 brands, renders a static centered row; with >= 6 brands, switches automatically
-   to a seamless 38s horizontal marquee with edge fade masks. */
+   2. Append { name, sector, logo, width, height, bg? } to BRANDS[] below. */
 const BRANDS = [
   // sampled from the logo file; update if the logo changes
   { name: 'Iconic Interiors', sector: 'Interior Design', logo: 'public/brand/clients/iconic-interiors.jpg', width: 514, height: 501, bg: '#0A0A0A' },
@@ -325,16 +328,33 @@ export function initWork() {
     });
   }
 
-  // ── Render Brands We Work With (static centered row when < 6; marquee when >= 6) ──
+  // ── Render Brands We Work With (4-badge desktop / 2-badge mobile window loop) ──
   const brandsMount = document.querySelector('[data-brands-mount]');
+  const brandsSection = document.getElementById('brands');
   if (brandsMount && BRANDS.length) {
+    const isMobile = matchMedia('(max-width: 720px)').matches;
+    const visible = isMobile ? BRANDS_VISIBLE_MOBILE : BRANDS_VISIBLE_DESKTOP;
     const primary = BRANDS.map(b => renderBrandBadge(b, { clone: false })).join('');
-    if (BRANDS.length >= 6) {
+    if (BRANDS.length > visible) {
       const cloneSet = BRANDS.map(b => renderBrandBadge(b, { clone: true })).join('');
-      const halfSets = Math.max(2, Math.ceil(2200 / (BRANDS.length * 256)));
-      const halfHtml = primary + cloneSet.repeat(halfSets - 1);
-      const dupHalfHtml = cloneSet.repeat(halfSets);
-      brandsMount.innerHTML = `<div class="brands__marquee"><div class="brands__track">${halfHtml}${dupHalfHtml}</div></div>`;
+      const dur = BRANDS.length * BRANDS_SEC_PER_BADGE;
+      brandsMount.innerHTML = `<div class="brands__marquee" style="--brands-dur:${dur}s"><div class="brands__track">${primary}${cloneSet}</div></div>`;
+      const marquee = brandsMount.querySelector('.brands__marquee');
+      if (brandsSection && marquee && 'IntersectionObserver' in window) {
+        let entered = false;
+        const io = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            marquee.classList.toggle('is-offscreen', !entry.isIntersecting);
+            if (entry.isIntersecting && !entered) {
+              entered = true;
+              setTimeout(() => marquee.classList.add('is-loop-ready'), 900);
+            }
+          }
+        }, { threshold: 0.05 });
+        io.observe(brandsSection);
+      } else if (marquee) {
+        marquee.classList.add('is-loop-ready');
+      }
     } else {
       brandsMount.innerHTML = `<div class="brands__row">${primary}</div>`;
     }
