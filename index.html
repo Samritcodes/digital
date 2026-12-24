@@ -446,94 +446,15 @@
           <button class="wchip" type="button" data-filter="posters">Posters</button>
           <button class="wchip" type="button" data-filter="videos">Videos</button>
           <button class="wchip" type="button" data-filter="reviews">Reviews</button>
+          <button class="wchip" type="button" data-filter="websites" data-chip-websites hidden>Websites</button>
         </div>
 
-        <!-- 1 · Posters (original aspect ratios, no cropping) -->
-        <div class="wblock" id="cat-posters" data-wblock="posters" data-reveal-root data-reveal-stagger="70" data-reveal-threshold="0.08">
-          <div class="wblock__head" data-reveal-item>
-            <div>
-              <span class="wblock__kicker">01 — Posters &amp; Ad Creatives</span>
-              <h3 class="wblock__title">PureSpace Studio Campaign</h3>
-            </div>
-            <span class="wblock__meta">5 Posters · Click for Lightbox</span>
-          </div>
-          <div class="posters-grid">
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="0" data-reveal-item aria-label="Open Blueprint Unrolled Into Reality poster">
-              <div class="poster-card__media"><img src="public/brand/portfolio/poster-01.jpg" alt="Split architectural wireframe-to-finished bedroom render" loading="lazy" decoding="async"></div>
-              <div class="poster-card__meta"><b>Blueprint Into Reality</b><span>PureSpace Studio · Poster</span></div>
-            </article>
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="1" data-reveal-item aria-label="Open Culinary Cloche Metaphor poster">
-              <div class="poster-card__media"><img src="public/brand/portfolio/poster-02.jpg" alt="Lit modular kitchen served under a gold cloche" loading="lazy" decoding="async"></div>
-              <div class="poster-card__meta"><b>Culinary Cloche</b><span>PureSpace Studio · Ad Graphic</span></div>
-            </article>
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="2" data-reveal-item aria-label="Open Bedroom Showcase Creative poster">
-              <div class="poster-card__media"><img src="public/brand/portfolio/poster-03.jpg" alt="Styled bedroom interior framed on white backdrop" loading="lazy" decoding="async"></div>
-              <div class="poster-card__meta"><b>Bedroom Showcase</b><span>PureSpace Studio · Social</span></div>
-            </article>
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="3" data-reveal-item aria-label="Open The Times of Bhubaneswar Broadsheet poster">
-              <div class="poster-card__media"><img src="public/brand/portfolio/poster-04.jpg" alt="Illustrated cyclist holding The Times of Bhubaneswar broadsheet" loading="lazy" decoding="async"></div>
-              <div class="poster-card__meta"><b>Bhubaneswar Broadsheet</b><span>PureSpace Studio · Poster</span></div>
-            </article>
-            <article class="poster-card" tabindex="0" role="button" data-poster-idx="4" data-reveal-item aria-label="Open Living Room Cutaway Showcase poster">
-              <div class="poster-card__media"><img src="public/brand/portfolio/poster-05.jpg" alt="Living room cutaway showcase with pendant lights" loading="lazy" decoding="async"></div>
-              <div class="poster-card__meta"><b>Living Room Cutaway</b><span>PureSpace Studio · Poster</span></div>
-            </article>
-          </div>
-          <!-- TODO(owner): Add Google Drive full-file URLs from MEDIA.md into POSTERS[] in js/work.js -->
-        </div>
-
-        <!-- 2 · Videos (horizontal 9:16 reel slider + lazy Drive embed modal) -->
-        <div class="wblock" id="cat-videos" data-wblock="videos" data-reveal-root data-reveal-stagger="65" data-reveal-threshold="0.08">
-          <div class="wblock__head" data-reveal-item>
-            <div>
-              <span class="wblock__kicker">02 — Short-Form Video Reels</span>
-              <h3 class="wblock__title">Reels &amp; Brand Films</h3>
-            </div>
-            <div class="reel-bar">
-              <span class="reel-count" data-reel-count>01/11</span>
-              <div class="reel-nav">
-                <button class="icon-btn" type="button" data-reel-prev aria-label="Previous video"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
-                <button class="icon-btn" type="button" data-reel-next aria-label="Next video"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
-              </div>
-            </div>
-          </div>
-          <div class="reel-track" data-reel-track data-reveal-item>
-            <button class="reel-card" type="button" data-video-idx="0"><div class="reel-card__frame"><img src="public/brand/portfolio/video-01.jpg" alt="Sculpted Entryway Reveal" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">01</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Sculpted Entryway Reveal</h4><span>Iconic Interiors</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="1"><div class="reel-card__frame"><img src="public/brand/portfolio/video-02.jpg" alt="Ceiling & Lighting Cut" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">02</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Ceiling &amp; Lighting Cut</h4><span>Interior Reel</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="2"><div class="reel-card__frame"><img src="public/brand/portfolio/video-03.jpg" alt="Geometric LED Walkthrough" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">03</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Geometric LED Walkthrough</h4><span>Cinematic Edit</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="3"><div class="reel-card__frame"><img src="public/brand/portfolio/video-04.jpg" alt="Site Progress Transition" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">04</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Site Progress Transition</h4><span>Short-Form Edit</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="4"><div class="reel-card__frame"><img src="public/brand/portfolio/video-05.jpg" alt="Clinic Elevation Feature" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">05</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Clinic Elevation Feature</h4><span>Sunita’s Clinic</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="5"><div class="reel-card__frame"><img src="public/brand/portfolio/video-06.jpg" alt="Animated Storyboard Film" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">06</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Animated Storyboard Film</h4><span>Iconic Interiors</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="6"><div class="reel-card__frame"><img src="public/brand/portfolio/video-07.jpg" alt="Interior Before / After" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">07</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Interior Before / After</h4><span>Short-Form Cut</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="7"><div class="reel-card__frame"><img src="public/brand/portfolio/video-08.jpg" alt="Exterior Approach Cut" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">08</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Exterior Approach Cut</h4><span>Promotional Video</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="8"><div class="reel-card__frame"><img src="public/brand/portfolio/video-09.jpg" alt="Lounge Lighting Reveal" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">09</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Lounge Lighting Reveal</h4><span>Cinematic Edit</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="9"><div class="reel-card__frame"><img src="public/brand/portfolio/video-10.jpg" alt="Modern Suite Reveal" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">10</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Modern Suite Reveal</h4><span>Instagram Reel</span></div></div></button>
-            <button class="reel-card" type="button" data-video-idx="10"><div class="reel-card__frame"><img src="public/brand/portfolio/video-11.jpg" alt="Corporate Identity Reel" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top"><span class="reel-card__num">11</span><span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>Corporate Identity Reel</h4><span>KD Infratech Pvt. Ltd.</span></div></div></button>
-          </div>
-        </div>
+        <!-- Unified Creative Showcase (image-only masonry; ordered from SHOWCASE_ITEMS in js/work.js) -->
+        <div class="showcase-masonry" id="showcase-grid" data-showcase-grid data-reveal-root data-reveal-stagger="45" data-reveal-threshold="0.04"></div>
       </div>
 
-      <!-- 6 · Clients Wordmark Marquee & Tools Marquee -->
-      <div class="marquees" aria-label="Clients and tools">
-        <div class="mq-row">
-          <span class="mq-label">Clients</span>
-          <div class="mq-viewport">
-            <div class="mq-track">
-              <span class="mq-item">Iconic Interiors</span>
-              <span class="mq-item">KD Infratech</span>
-              <span class="mq-item">Sunita’s Clinic</span>
-              <span class="mq-item">PureSpace Studio</span>
-              <span class="mq-item">Iconic Interiors</span>
-              <span class="mq-item">KD Infratech</span>
-              <span class="mq-item">Sunita’s Clinic</span>
-              <span class="mq-item">PureSpace Studio</span>
-              <span class="mq-item">Iconic Interiors</span>
-              <span class="mq-item">KD Infratech</span>
-              <span class="mq-item">Sunita’s Clinic</span>
-              <span class="mq-item">PureSpace Studio</span>
-            </div>
-          </div>
-        </div>
+      <!-- Tools Marquee (client-names marquee replaced by Brands We Work With section below) -->
+      <div class="marquees" aria-label="Tools and stack">
         <div class="mq-row">
           <span class="mq-label">Stack</span>
           <div class="mq-viewport">
@@ -570,6 +491,36 @@
               <span class="mq-item mq-item--tool">Google Business Profile</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BRANDS WE WORK WITH ══════════════════════════════════════════ -->
+    <!-- HOW TO ADD A BRAND:
+         1. Optional logo: save PNG in public/brand/clients/<slug>.png
+         2. Add an <article class="brand-card" data-reveal-item> below with name and sector. -->
+    <section class="brands" id="brands" aria-labelledby="brands-title" data-reveal-root data-reveal-stagger="75" data-reveal-threshold="0.1">
+      <div class="brands__wrap">
+        <div class="brands__head" data-reveal-item>
+          <p class="brands__kicker"><i></i><span>Client Partnerships</span></p>
+          <h2 class="brands__title" id="brands-title">Brands We <em>Work With.</em></h2>
+        </div>
+        <div class="brands__grid">
+          <article class="brand-card" data-reveal-item>
+            <span class="brand-card__wordmark">Iconic Interiors</span>
+            <span class="brand-card__sector">Interior Design</span>
+          </article>
+          <article class="brand-card" data-reveal-item>
+            <span class="brand-card__wordmark">KD Infratech</span>
+            <span class="brand-card__sector">Infrastructure</span>
+          </article>
+          <article class="brand-card" data-reveal-item>
+            <span class="brand-card__wordmark">Sunita’s Clinic</span>
+            <span class="brand-card__sector">Healthcare</span>
+          </article>
+          <article class="brand-card" data-reveal-item>
+            <span class="brand-card__wordmark">PureSpace Studio</span>
+          </article>
         </div>
       </div>
     </section>
@@ -734,16 +685,11 @@
   <!-- ══ FLOATING WHATSAPP (blue-themed) ════════════════════════════════ -->
   <a class="wa" href="https://wa.me/918763585769?text=Hi%20SARGNEXUS%20Digital%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with SARGNEXUS Digital on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-1.9c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9S23.2 3 16 3zm0 23.5c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.1 1.1-3.6-.3-.4A10.5 10.5 0 0 1 5.4 15.8C5.4 10 10.2 5.4 16 5.4s10.6 4.7 10.6 10.4S21.8 26.5 16 26.5zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.2 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
-  <!-- ══ ACCESSIBLE MODALS & LIGHTBOX ═══════════════════════════════════ -->
+  <!-- ══ ACCESSIBLE MODALS & LIGHTBOX (image/video only — no visible captions) ══ -->
   <div class="snx-modal" id="poster-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="p-modal-title">
-    <div class="snx-modal__dialog">
-      <div class="snx-modal__head">
-        <div>
-          <h3 class="snx-modal__title" id="p-modal-title" data-p-title>Poster</h3>
-          <p class="snx-modal__sub" data-p-sub></p>
-        </div>
-        <button class="snx-modal__close" type="button" data-modal-close aria-label="Close lightbox">×</button>
-      </div>
+    <div class="snx-modal__dialog snx-modal__dialog--media">
+      <h3 class="u-sr" id="p-modal-title" data-p-title>Poster preview</h3>
+      <button class="snx-modal__close snx-modal__close--float" type="button" data-modal-close aria-label="Close lightbox">×</button>
       <div class="snx-modal__poster-frame"><img data-p-img src="" alt=""></div>
       <div class="snx-modal__foot">
         <div class="reel-nav">
@@ -756,14 +702,9 @@
   </div>
 
   <div class="snx-modal" id="video-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="v-modal-title">
-    <div class="snx-modal__dialog snx-modal__dialog--video">
-      <div class="snx-modal__head">
-        <div>
-          <h3 class="snx-modal__title" id="v-modal-title" data-v-title>Video Reel</h3>
-          <p class="snx-modal__sub" data-v-sub></p>
-        </div>
-        <button class="snx-modal__close" type="button" data-modal-close aria-label="Close video player">×</button>
-      </div>
+    <div class="snx-modal__dialog snx-modal__dialog--video snx-modal__dialog--media">
+      <h3 class="u-sr" id="v-modal-title" data-v-title>Video preview</h3>
+      <button class="snx-modal__close snx-modal__close--float" type="button" data-modal-close aria-label="Close video player">×</button>
       <div class="snx-modal__video-frame" data-v-host></div>
       <div class="snx-modal__foot">
         <a class="snx-modal__link" data-v-link target="_blank" rel="noopener" hidden>Open in Google Drive ↗</a>

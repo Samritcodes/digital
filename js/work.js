@@ -1,106 +1,118 @@
 /* ==========================================================================
-   SARGNEXUS Digital — Work Section Interactive Modules
-   Filter chips · Posters lightbox · 11-video 9:16 slider & lazy Drive modal
-   4 Campaign Case Study modal · Accessible focus trap & Esc close
+   SARGNEXUS Digital — Creative Showcase Interactive Module
+   Single editable ordering list (SHOWCASE_ITEMS) · Image-only masonry cards
+   Posters lightbox (natural aspect ratio + Arrow/Esc keys) · Lazy Drive video modal
    ========================================================================== */
 
 /* HOW TO ADD A POSTER:
-   Append one object to POSTERS[] below with:
-   { id, src, width, height, title, brand, type, driveUrl, alt }
-   The Posters grid and lightbox update automatically. */
+   Append one object to POSTERS[] below and add { kind: 'poster', index: <idx> } to SHOWCASE_ITEMS. */
 const POSTERS = [
   {
     id: 'poster-01',
     src: 'public/brand/portfolio/poster-01.jpg',
     width: 1600,
     height: 2000,
-    title: 'Blueprint Unrolled Into Reality',
-    brand: 'PureSpace Studio',
-    type: 'Promotional poster',
-    driveUrl: '', // TODO(owner): Add Google Drive file URL from MEDIA.md for poster-01
-    alt: 'Split architectural wireframe-to-finished bedroom render with PureSpace Studio branding'
+    driveUrl: '', // TODO(owner): Add Google Drive file URL if available
+    alt: 'Architectural wireframe unrolled into a finished bedroom render'
   },
   {
     id: 'poster-02',
     src: 'public/brand/portfolio/poster-02.jpg',
     width: 1280,
     height: 1600,
-    title: 'Culinary Cloche Metaphor',
-    brand: 'PureSpace Studio',
-    type: 'Ad graphic',
-    driveUrl: '', // TODO(owner): Add Google Drive file URL from MEDIA.md for poster-02
-    alt: 'Lit modular kitchen served under a gold cloche on a plate with PureSpace Studio logo'
+    driveUrl: '',
+    alt: 'Lit modular kitchen served under a gold cloche'
   },
   {
     id: 'poster-03',
     src: 'public/brand/portfolio/poster-03.jpg',
     width: 1280,
     height: 1600,
-    title: 'Bedroom Showcase Creative',
-    brand: 'PureSpace Studio',
-    type: 'Social creative',
-    driveUrl: '', // TODO(owner): Add Google Drive file URL from MEDIA.md for poster-03
-    alt: 'Styled green-and-tan bedroom interior framed on white backdrop with PureSpace Studio logo'
+    driveUrl: '',
+    alt: 'Styled green-and-tan bedroom interior framed on white backdrop'
   },
   {
     id: 'poster-04',
     src: 'public/brand/portfolio/poster-04.jpg',
     width: 1280,
     height: 1600,
-    title: 'The Times of Bhubaneswar Broadsheet',
-    brand: 'PureSpace Studio',
-    type: 'Promotional poster',
-    driveUrl: '', // TODO(owner): Add Google Drive file URL from MEDIA.md for poster-04
-    alt: 'Illustrated cyclist holding The Times of Bhubaneswar broadsheet featuring a living room photo'
+    driveUrl: '',
+    alt: 'Illustrated cyclist holding The Times of Bhubaneswar broadsheet'
   },
   {
     id: 'poster-05',
     src: 'public/brand/portfolio/poster-05.jpg',
     width: 1280,
     height: 1600,
-    title: 'Living Room Cutaway Showcase',
-    brand: 'PureSpace Studio',
-    type: 'Promotional poster',
-    driveUrl: '', // TODO(owner): Add Google Drive file URL from MEDIA.md for poster-05
+    driveUrl: '',
     alt: 'Interior showcase displaying a framed living room cutaway and pendant lights'
   }
 ];
 
 /* HOW TO ADD A VIDEO:
-   Append one object to VIDEOS[] below with:
-   { num, title, client, cover, driveId, group?, width?, height? }
-   The horizontal reel slider, counter, and Drive embed modal update automatically. */
-// Move reviews to the front of VIDEOS to feature them.
+   Append one object to VIDEOS[] below and add { kind: 'video', index: <idx> } to SHOWCASE_ITEMS. */
+// Move reviews to the front of SHOWCASE_ITEMS to feature them.
 const SHOW_COMPILATIONS = true;
 const VIDEOS = [
-  { num: '01', title: "A Client's Experience", client: 'Pure Space Studio', group: 'review', cover: 'public/brand/portfolio/new-01.jpg', width: 900, height: 1600, driveId: '123676b2Ucp0Od6GCuLN5nlAqew_Y_4DP' },
-  { num: '02', title: "A Homeowner's Perspective", client: 'Residential Interior Project', group: 'review', cover: 'public/brand/portfolio/new-05.jpg', width: 720, height: 1280, driveId: '1L4Y8myY1zeMbaV62Og8M24nf9hlWz0-r' },
-  { num: '03', title: 'BTali Equipment Showcase', client: 'Retail Promotional Reel', group: 'creative-edit', cover: 'public/brand/portfolio/new-02.jpg', width: 900, height: 1600, driveId: '1V1WZK7iTCRe8u3ZtVm5aGdDDLKyED-m_' },
-  { num: '04', title: 'Pressure Washer Range Showcase', client: 'Product Showcase', group: 'creative-edit', cover: 'public/brand/portfolio/new-03.jpg', width: 900, height: 1600, driveId: '1_TJjCinm7rHFhpFYCHELxhzrd9dI7TQ0' },
-  { num: '05', title: 'Patient Ward Walkthrough', client: 'Healthcare Facility Reel', group: 'creative-edit', cover: 'public/brand/portfolio/new-04.jpg', width: 720, height: 1280, driveId: '1uxdMgUIILjWioQv6aUj5PLh35wOL1s8S' },
-  { num: '06', title: 'Back Pain Awareness', client: 'Healthcare Advertising Creative', group: 'creative-edit', cover: 'public/brand/portfolio/new-06.jpg', width: 900, height: 1600, driveId: '1S_QYm-pKI051rs3avkoJRnOlgrlhUkG7' },
-  { num: '07', title: 'Modular Kitchen Craft Reveal', client: 'Interior Promotional Reel', group: 'creative-edit', cover: 'public/brand/portfolio/new-07.jpg', width: 900, height: 1600, driveId: '1Pq1xXqPZx47JtYUwOG0urZlpHreXOFKe' },
-  { num: '08', title: 'Sculpted Entryway Reveal', client: 'Iconic Interiors', cover: 'public/brand/portfolio/video-01.jpg', driveId: '1kszHgjICS4rBsm5jeo8cYhqETERSEfwt' },
-  { num: '09', title: 'Ceiling & Lighting Cut', client: 'Interior Reel', cover: 'public/brand/portfolio/video-02.jpg', driveId: '1r7_mHPkSl-SmPIeFCRc5Ngvgxf_YMT6T' },
-  { num: '10', title: 'Geometric LED Walkthrough', client: 'Cinematic Edit', cover: 'public/brand/portfolio/video-03.jpg', driveId: '1csWEETWRDjf2EE1bTQeFcwLajwfvv66y' },
-  { num: '11', title: 'Site Progress Transition', client: 'Short-Form Edit', cover: 'public/brand/portfolio/video-04.jpg', driveId: '17TuopZefywOtKI2AAUq6Vq1t9xgu97jL' },
-  { num: '12', title: 'Clinic Elevation Feature', client: "Sunita's Clinic", cover: 'public/brand/portfolio/video-05.jpg', driveId: '1UqtC3b74eiOCQ7_62SPjLLIyNQDJUEU5' },
-  { num: '13', title: 'Animated Storyboard Film', client: 'Iconic Interiors', cover: 'public/brand/portfolio/video-06.jpg', driveId: '1CF1i07JP6fpd1IgLbT55lYxAO2F_MR9a' },
-  { num: '14', title: 'Interior Before / After', client: 'Short-Form Cut', cover: 'public/brand/portfolio/video-07.jpg', driveId: '1Fljj5Eei-wHMjPhNnAc5CqdbgQqznKAN' },
-  { num: '15', title: 'Exterior Approach Cut', client: 'Promotional Video', cover: 'public/brand/portfolio/video-08.jpg', driveId: '1FspFos1zr5BHfkfIVkU94hDqTIySbwGc' },
-  { num: '16', title: 'Lounge Lighting Reveal', client: 'Cinematic Edit', cover: 'public/brand/portfolio/video-09.jpg', driveId: '13Ec41MHoJ5qyRBbzS1gymVmA_4A99ofn' },
-  { num: '17', title: 'Modern Suite Reveal', client: 'Instagram Reel', cover: 'public/brand/portfolio/video-10.jpg', driveId: '1Yx22K3bNOLc48F3tAhSgrTf83kP-fbtX' },
-  { num: '18', title: 'Corporate Identity Reel', client: 'KD Infratech Pvt. Ltd.', cover: 'public/brand/portfolio/video-11.jpg', driveId: '15MwRreBnPgEXigYBf2Omr1JOBmQfKFn9' }
+  { num: '01', group: 'review', cover: 'public/brand/portfolio/new-01.jpg', width: 900, height: 1600, driveId: '123676b2Ucp0Od6GCuLN5nlAqew_Y_4DP', alt: 'Client review video for Pure Space Studio' },
+  { num: '02', group: 'review', cover: 'public/brand/portfolio/new-05.jpg', width: 720, height: 1280, driveId: '1L4Y8myY1zeMbaV62Og8M24nf9hlWz0-r', alt: 'Homeowner client review video for a residential interior project' },
+  { num: '03', group: 'creative-edit', cover: 'public/brand/portfolio/new-02.jpg', width: 900, height: 1600, driveId: '1V1WZK7iTCRe8u3ZtVm5aGdDDLKyED-m_', alt: 'BTali equipment retail promotional reel' },
+  { num: '04', group: 'creative-edit', cover: 'public/brand/portfolio/new-03.jpg', width: 900, height: 1600, driveId: '1_TJjCinm7rHFhpFYCHELxhzrd9dI7TQ0', alt: 'Pressure washer range product showcase reel' },
+  { num: '05', group: 'creative-edit', cover: 'public/brand/portfolio/new-04.jpg', width: 720, height: 1280, driveId: '1uxdMgUIILjWioQv6aUj5PLh35wOL1s8S', alt: 'Healthcare facility patient ward walkthrough reel' },
+  { num: '06', group: 'creative-edit', cover: 'public/brand/portfolio/new-06.jpg', width: 900, height: 1600, driveId: '1S_QYm-pKI051rs3avkoJRnOlgrlhUkG7', alt: 'Back pain awareness healthcare advertising reel' },
+  { num: '07', group: 'creative-edit', cover: 'public/brand/portfolio/new-07.jpg', width: 900, height: 1600, driveId: '1Pq1xXqPZx47JtYUwOG0urZlpHreXOFKe', alt: 'Modular kitchen interior promotional reel' },
+  { num: '08', group: 'reel', cover: 'public/brand/portfolio/video-01.jpg', width: 1080, height: 1920, driveId: '1kszHgjICS4rBsm5jeo8cYhqETERSEfwt', alt: 'Sculpted entryway reveal reel' },
+  { num: '09', group: 'reel', cover: 'public/brand/portfolio/video-02.jpg', width: 1080, height: 1920, driveId: '1r7_mHPkSl-SmPIeFCRc5Ngvgxf_YMT6T', alt: 'Ceiling and lighting interior reel' },
+  { num: '10', group: 'reel', cover: 'public/brand/portfolio/video-03.jpg', width: 1080, height: 1920, driveId: '1csWEETWRDjf2EE1bTQeFcwLajwfvv66y', alt: 'Geometric LED walkthrough reel' },
+  { num: '11', group: 'reel', cover: 'public/brand/portfolio/video-04.jpg', width: 1080, height: 1920, driveId: '17TuopZefywOtKI2AAUq6Vq1t9xgu97jL', alt: 'Site progress transition short-form reel' },
+  { num: '12', group: 'reel', cover: 'public/brand/portfolio/video-05.jpg', width: 1080, height: 1920, driveId: '1UqtC3b74eiOCQ7_62SPjLLIyNQDJUEU5', alt: 'Clinic elevation feature reel' },
+  { num: '13', group: 'reel', cover: 'public/brand/portfolio/video-06.jpg', width: 1080, height: 1920, driveId: '1CF1i07JP6fpd1IgLbT55lYxAO2F_MR9a', alt: 'Animated storyboard film reel' },
+  { num: '14', group: 'reel', cover: 'public/brand/portfolio/video-07.jpg', width: 1080, height: 1920, driveId: '1Fljj5Eei-wHMjPhNnAc5CqdbgQqznKAN', alt: 'Interior before and after reel' },
+  { num: '15', group: 'reel', cover: 'public/brand/portfolio/video-08.jpg', width: 1080, height: 1920, driveId: '1FspFos1zr5BHfkfIVkU94hDqTIySbwGc', alt: 'Exterior approach promotional video' },
+  { num: '16', group: 'reel', cover: 'public/brand/portfolio/video-09.jpg', width: 1080, height: 1920, driveId: '13Ec41MHoJ5qyRBbzS1gymVmA_4A99ofn', alt: 'Lounge lighting reveal cinematic edit' },
+  { num: '17', group: 'reel', cover: 'public/brand/portfolio/video-10.jpg', width: 1080, height: 1920, driveId: '1Yx22K3bNOLc48F3tAhSgrTf83kP-fbtX', alt: 'Modern suite reveal reel' },
+  { num: '18', group: 'reel', cover: 'public/brand/portfolio/video-11.jpg', width: 1080, height: 1920, driveId: '15MwRreBnPgEXigYBf2Omr1JOBmQfKFn9', alt: 'Corporate identity reel for KD Infratech' }
 ];
 
+/* HOW TO ADD A WEBSITE:
+   Append { cover, width, height, url, alt } to WEBSITES[] below.
+   The "Websites" filter chip appears automatically once WEBSITES[] has at least 1 entry. */
+const WEBSITES = [];
 
+/* SINGLE EDITABLE SHOWCASE ORDER:
+   Balanced mix alternating between posters, client reviews, creative edits, and reels across clients. */
+const SHOWCASE_ITEMS = [
+  { kind: 'video', index: 0 },   // Client Review 01 (Pure Space Studio)
+  { kind: 'poster', index: 0 },  // Poster 01 (PureSpace)
+  { kind: 'video', index: 1 },   // Client Review 02 (Residential Interior)
+  { kind: 'video', index: 17 },  // KD Infratech Reel
+  { kind: 'poster', index: 3 },  // Poster 04 (PureSpace)
+  { kind: 'video', index: 2 },   // Creative Edit: BTali Equipment
+  { kind: 'video', index: 11 },  // Sunita's Clinic Reel
+  { kind: 'poster', index: 1 },  // Poster 02 (PureSpace)
+  { kind: 'video', index: 7 },   // Iconic Interiors Reel
+  { kind: 'video', index: 4 },   // Creative Edit: Patient Ward
+  { kind: 'poster', index: 2 },  // Poster 03 (PureSpace)
+  { kind: 'video', index: 6 },   // Creative Edit: Modular Kitchen
+  { kind: 'video', index: 12 },  // Iconic Interiors Animated
+  { kind: 'poster', index: 4 },  // Poster 05 (PureSpace)
+  { kind: 'video', index: 3 },   // Creative Edit: Pressure Washer
+  { kind: 'video', index: 8 },   // Ceiling & Lighting Reel
+  { kind: 'video', index: 5 },   // Creative Edit: Back Pain Awareness
+  { kind: 'video', index: 9 },   // Geometric LED Reel
+  { kind: 'video', index: 10 },  // Site Progress Reel
+  { kind: 'video', index: 13 },  // Before / After Reel
+  { kind: 'video', index: 14 },  // Exterior Approach Reel
+  { kind: 'video', index: 15 },  // Lounge Lighting Reel
+  { kind: 'video', index: 16 }   // Modern Suite Reel
+];
 
 function getFocusable(root) {
   return [...root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
     .filter(el => el.offsetParent !== null);
 }
 
-function bindModalA11y(modal, onClose) {
+function bindModalA11y(modal, { onClose, onKey } = {}) {
   let prevFocus = null;
   const open = trigger => {
     prevFocus = trigger || document.activeElement;
@@ -124,6 +136,7 @@ function bindModalA11y(modal, onClose) {
   document.addEventListener('keydown', e => {
     if (!modal.classList.contains('is-open')) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (onKey) onKey(e);
     if (e.key === 'Tab') {
       const nodes = getFocusable(modal);
       if (!nodes.length) return;
@@ -140,62 +153,62 @@ export function initWork() {
   const work = document.querySelector('[data-work]');
   if (!work) return;
 
-  const activeVideos = VIDEOS.filter(v => SHOW_COMPILATIONS || v.group !== 'compilation');
+  const grid = work.querySelector('[data-showcase-grid]');
+  const webChip = work.querySelector('[data-chip-websites]');
+  if (webChip) webChip.hidden = WEBSITES.length === 0;
+
+  if (grid) {
+    const cards = [];
+    for (const entry of SHOWCASE_ITEMS) {
+      if (entry.kind === 'poster') {
+        const p = POSTERS[entry.index];
+        if (!p) continue;
+        cards.push(`
+          <button class="sc-card sc-card--poster" type="button" data-sc-cat="posters" data-poster-idx="${entry.index}" data-reveal-item aria-label="View poster: ${p.alt}">
+            <img src="${p.src}" width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async">
+          </button>`);
+      } else if (entry.kind === 'video') {
+        const v = VIDEOS[entry.index];
+        if (!v || (!SHOW_COMPILATIONS && v.group === 'compilation')) continue;
+        const badge = v.group === 'review' ? `<span class="sc-card__badge">Client Review</span>` : '';
+        cards.push(`
+          <button class="sc-card sc-card--video" type="button" data-sc-cat="videos" data-video-group="${v.group}" data-video-idx="${entry.index}" data-reveal-item aria-label="Play video: ${v.alt}">
+            <img src="${v.cover}" width="${v.width || 1080}" height="${v.height || 1920}" alt="${v.alt}" loading="lazy" decoding="async">
+            ${badge}
+            <span class="sc-card__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span>
+          </button>`);
+      } else if (entry.kind === 'website') {
+        const w = WEBSITES[entry.index];
+        if (!w) continue;
+        cards.push(`
+          <a class="sc-card sc-card--website" href="${w.url}" target="_blank" rel="noopener" data-sc-cat="websites" data-reveal-item aria-label="Visit website: ${w.alt}">
+            <img src="${w.cover}" width="${w.width}" height="${w.height}" alt="${w.alt}" loading="lazy" decoding="async">
+          </a>`);
+      }
+    }
+    grid.innerHTML = cards.join('');
+  }
 
   // ── Filter chips ──
   const chips = [...work.querySelectorAll('.wchip')];
-  const blocks = [...work.querySelectorAll('[data-wblock]')];
-
-  // ── Render Posters & Videos from arrays (single source of truth) ──
-  const postersGrid = work.querySelector('.posters-grid');
-  if (postersGrid) {
-    postersGrid.innerHTML = POSTERS.map((p, i) => `
-      <article class="poster-card" tabindex="0" role="button" data-poster-idx="${i}" data-reveal-item aria-label="Open ${p.title} poster">
-        <div class="poster-card__media"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async"></div>
-        <div class="poster-card__meta"><b>${p.title}</b><span>${p.brand} · ${p.type}</span></div>
-      </article>`).join('');
-  }
-  const reelTrack = work.querySelector('[data-reel-track]');
-  if (reelTrack) {
-    reelTrack.innerHTML = activeVideos.map((v, i) => {
-      const badge = v.group === 'review'
-        ? `<span class="reel-card__badge">Client Review</span>`
-        : `<span class="reel-card__num">${v.num}</span>`;
-      const clientLine = v.client && v.client.trim() ? `<span>${v.client.trim()}</span>` : '';
-      return `
-      <button class="reel-card" type="button" data-video-idx="${i}" data-video-group="${v.group || 'video'}"><div class="reel-card__frame"><img src="${v.cover}" width="${v.width || 1080}" height="${v.height || 1920}" alt="${v.title}" loading="lazy" decoding="async"><div class="reel-card__scrim"></div><div class="reel-card__top">${badge}<span class="reel-card__play"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span></div><div class="reel-card__bottom"><h4>${v.title}</h4>${clientLine}</div></div></button>`;
-    }).join('');
-  }
-
-  let updateCounter = () => {};
+  const allCards = [...work.querySelectorAll('[data-sc-cat]')];
   chips.forEach(chip => {
     chip.addEventListener('click', () => {
       const cat = chip.dataset.filter;
       chips.forEach(c => c.classList.toggle('is-active', c === chip));
-      if (cat === 'reviews') {
-        blocks.forEach(b => { b.hidden = b.dataset.wblock !== 'videos'; });
-        reelTrack?.querySelectorAll('.reel-card').forEach(card => {
-          card.hidden = card.dataset.videoGroup !== 'review';
-        });
-      } else {
-        blocks.forEach(b => {
-          b.hidden = !(cat === 'all' || b.dataset.wblock === cat);
-        });
-        reelTrack?.querySelectorAll('.reel-card').forEach(card => {
-          card.hidden = false;
-        });
-      }
-      if (reelTrack) reelTrack.scrollLeft = 0;
-      updateCounter();
+      allCards.forEach(card => {
+        if (cat === 'all') card.hidden = false;
+        else if (cat === 'reviews') card.hidden = card.dataset.videoGroup !== 'review';
+        else card.hidden = card.dataset.scCat !== cat;
+      });
     });
   });
 
-  // ── Posters Lightbox ──
+  // ── Posters Lightbox (image-only, natural aspect ratio, Arrow keys) ──
   const pModal = document.getElementById('poster-modal');
   if (pModal) {
     const pImg = pModal.querySelector('[data-p-img]');
     const pTitle = pModal.querySelector('[data-p-title]');
-    const pSub = pModal.querySelector('[data-p-sub]');
     const pLink = pModal.querySelector('[data-p-link]');
     let pIdx = 0;
 
@@ -204,11 +217,9 @@ export function initWork() {
       const item = POSTERS[pIdx];
       pImg.src = item.src;
       pImg.alt = item.alt;
-      pTitle.textContent = item.title;
-      pSub.textContent = `${item.brand} · ${item.type} (${pIdx + 1}/${POSTERS.length})`;
+      if (pTitle) pTitle.textContent = `Poster ${pIdx + 1} of ${POSTERS.length}`;
       if (item.driveUrl && /^https?:\/\//i.test(item.driveUrl)) {
         pLink.href = item.driveUrl;
-        pLink.textContent = 'Open full file ↗';
         pLink.hidden = false;
       } else {
         pLink.removeAttribute('href');
@@ -216,7 +227,12 @@ export function initWork() {
       }
     };
 
-    const pCtrl = bindModalA11y(pModal);
+    const pCtrl = bindModalA11y(pModal, {
+      onKey: e => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); showPoster(pIdx - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); showPoster(pIdx + 1); }
+      }
+    });
     work.querySelectorAll('[data-poster-idx]').forEach(el => {
       el.addEventListener('click', () => {
         showPoster(Number(el.dataset.posterIdx));
@@ -227,47 +243,22 @@ export function initWork() {
     pModal.querySelector('[data-p-next]')?.addEventListener('click', () => showPoster(pIdx + 1));
   }
 
-  // ── Videos Horizontal Reel Slider & Lazy Drive Modal ──
-  const track = work.querySelector('[data-reel-track]');
-  const counter = work.querySelector('[data-reel-count]');
-  const prevBtn = work.querySelector('[data-reel-prev]');
-  const nextBtn = work.querySelector('[data-reel-next]');
-  if (track && counter) {
-    updateCounter = () => {
-      const visible = [...track.querySelectorAll('.reel-card')].filter(el => !el.hidden);
-      const total = visible.length;
-      if (!total) {
-        counter.textContent = '00/00';
-        return;
-      }
-      const card = visible[0];
-      const step = card ? card.offsetWidth + 16 : 264;
-      const idx = Math.min(total, Math.max(1, Math.round(track.scrollLeft / step) + 1));
-      counter.textContent = `${String(idx).padStart(2, '0')}/${String(total).padStart(2, '0')}`;
-    };
-    track.addEventListener('scroll', updateCounter, { passive: true });
-    prevBtn?.addEventListener('click', () => track.scrollBy({ left: -280, behavior: 'smooth' }));
-    nextBtn?.addEventListener('click', () => track.scrollBy({ left: 280, behavior: 'smooth' }));
-    updateCounter();
-  }
-
+  // ── Video Modal (image/video only, lazy Drive iframe destroyed on close) ──
   const vModal = document.getElementById('video-modal');
   if (vModal) {
     const vHost = vModal.querySelector('[data-v-host]');
     const vTitle = vModal.querySelector('[data-v-title]');
-    const vSub = vModal.querySelector('[data-v-sub]');
     const vLink = vModal.querySelector('[data-v-link]');
 
-    // Destroy iframe on close so zero background video/audio keeps running
-    const vCtrl = bindModalA11y(vModal, () => { vHost.innerHTML = ''; });
+    const vCtrl = bindModalA11y(vModal, {
+      onClose: () => { vHost.innerHTML = ''; }
+    });
 
     work.querySelectorAll('[data-video-idx]').forEach(el => {
       el.addEventListener('click', () => {
-        const item = activeVideos[Number(el.dataset.videoIdx)];
+        const item = VIDEOS[Number(el.dataset.videoIdx)];
         if (!item) return;
-        vTitle.textContent = item.title;
-        const suffix = item.client && item.client.trim() ? ` · ${item.client.trim()}` : '';
-        vSub.textContent = `Video ${item.num}/${String(activeVideos.length).padStart(2, '0')}${suffix}`;
+        if (vTitle) vTitle.textContent = item.alt;
         if (item.driveId) {
           vLink.href = `https://drive.google.com/file/d/${item.driveId}/view`;
           vLink.hidden = false;
@@ -275,10 +266,9 @@ export function initWork() {
           vLink.removeAttribute('href');
           vLink.hidden = true;
         }
-        // Lazy-create Drive embed iframe only when user clicks play
         const iframe = document.createElement('iframe');
         iframe.src = `https://drive.google.com/file/d/${item.driveId}/preview`;
-        iframe.title = item.title;
+        iframe.title = item.alt;
         iframe.allow = 'autoplay; fullscreen';
         iframe.allowFullscreen = true;
         vHost.innerHTML = '';
