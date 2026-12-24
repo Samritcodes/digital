@@ -4,7 +4,17 @@
    & Overture Pre-roll States
    ========================================================================== */
 
-/* ── fixed header bar ─────────────────────────────────────────────────── */
+/* ── fixed header bar & overture backdrop ─────────────────────────────── */
+.overture-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: var(--paper);
+  pointer-events: none;
+}
+.is-overture-playing .bar {
+  z-index: 120;
+}
 .bar {
   position: fixed;
   z-index: 60;

@@ -223,8 +223,8 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, var(--black) 8%, var(--black) 92%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, var(--black) 8%, var(--black) 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
 }
 .mq-track {
   display: flex;
@@ -304,13 +304,14 @@
   --badge-sz: 168px;
   --badge-pad: 40px;
   --visible-count: 4;
+  position: relative;
   width: calc(var(--visible-count) * (var(--badge-sz) + var(--badge-pad)));
   max-width: 100%;
   margin: 0 auto;
   overflow: hidden;
   padding: 20px 0;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, var(--black) 10%, var(--black) 90%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, var(--black) 10%, var(--black) 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 .brands__track {
   display: flex;
@@ -383,8 +384,8 @@
 }
 .brand-badge__img--feather {
   mix-blend-mode: normal;
-  mask-image: radial-gradient(closest-side, var(--black) 88%, transparent 100%);
-  -webkit-mask-image: radial-gradient(closest-side, var(--black) 88%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
 }
 .brand-badge__initials {
   font-family: var(--sans);

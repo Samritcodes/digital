@@ -179,122 +179,207 @@ export function initHeader() {
     morphSym(0);
   }
 
-  function settle() {
+  const shouldSkipIntro = () =>
+    calmQuery.matches || still || Boolean(location.hash) || window.scrollY > 8;
+
+  let introFinished = false;
+  let introActive = false;
+  let failsafeTimer = 0;
+  let landedTimer = 0;
+  let backdrop = null;
+
+  function removeBackdrop() {
+    if (!backdrop) return;
+    backdrop.style.pointerEvents = 'none';
+    backdrop.remove();
+    backdrop = null;
+  }
+
+  function finishIntroInstantly() {
+    if (introFinished) return;
+    introFinished = true;
+    introActive = false;
+    clearTimeout(failsafeTimer);
+    clearTimeout(landedTimer);
+    for (const a of cast) {
+      try { a.cancel(); } catch { /* already finished */ }
+    }
+    cast.length = 0;
+    removeBackdrop();
+    document.documentElement.style.overflow = '';
+    document.documentElement.classList.remove('is-overture-playing', 'js');
     if (brand) brand.style.cssText = '';
+    if (word) word.style.cssText = '';
+    if (mark) mark.style.cssText = '';
+    if (ulRule) ulRule.style.cssText = '';
+    document.querySelectorAll('[data-reveal="bar"]').forEach(el => {
+      el.style.opacity = '';
+      el.style.transform = '';
+    });
     morphSym(1);
     document.body.classList.add('is-ready', 'is-landed', 'is-done');
     if (hero) hero.classList.add('is-ready', 'is-landed', 'is-done', 'is-settled');
-    document.documentElement.classList.remove('js');
+    window.dispatchEvent(new CustomEvent('overture:skip'));
     markCurrent(document.querySelector('.nav a.is-current') || navLinks[0]);
     readScroll();
+  }
+
+  function settle() {
+    finishIntroInstantly();
   }
 
   function playOverture() {
-    const unit = readUnit();
-    const A = (el, frames, opts) => {
-      if (!el) return null;
-      const a = el.animate(frames, { fill: 'both', easing: EASINGS.EXPO, ...opts });
-      cast.push(a);
-      return a;
-    };
+    if (shouldSkipIntro() || introFinished) return finishIntroInstantly();
+    introActive = true;
+    document.documentElement.classList.add('is-overture-playing');
+    document.documentElement.style.overflow = 'hidden';
 
-    if (brand && flight) {
-      const f = flight;
-      const at = (x, y, s) => `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+    backdrop = document.createElement('div');
+    backdrop.className = 'overture-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(backdrop);
 
-      // 1 — mark resolves out of the white
-      A(brand, [
-        { opacity: 0, filter: `blur(${(11 * f.scale).toFixed(1)}px)` },
-        { opacity: 1, filter: 'blur(0px)' }
-      ], { duration: 780, delay: BEAT.logo, easing: EASINGS.SOFT });
-      A(brand, [
-        { transform: at(f.ax, f.ay, f.scale * 0.88) },
-        { transform: at(f.ax, f.ay, f.scale) }
-      ], { duration: 940, delay: BEAT.logo });
+    // 8-second failsafe so the page can never stay locked or covered
+    failsafeTimer = setTimeout(finishIntroInstantly, 8000);
 
-      // 2 — wordmark slides in from behind the mark
-      A(brand, [
-        { transform: at(f.ax, f.ay, f.scale) },
-        { transform: at(f.bx, f.by, f.scale) }
-      ], { duration: 780, delay: BEAT.word });
-      A(word, [
-        { transform: 'translate3d(104%,0,0)' },
-        { transform: 'translate3d(0,0,0)' }
-      ], { duration: 840, delay: BEAT.word });
+    try {
+      const unit = readUnit();
+      const A = (el, frames, opts) => {
+        if (!el) return null;
+        const a = el.animate(frames, { fill: 'both', easing: EASINGS.EXPO, ...opts });
+        cast.push(a);
+        return a;
+      };
 
-      // 3 — pause morphs into play with blue glow pulse (reads RGB from tokens.css)
-      const glowRgb = getComputedStyle(document.documentElement).getPropertyValue('--brand-glow-rgb').trim() || '11, 95, 255';
-      morphRun(BEAT.morph, 640);
-      A(mark, [
-        { filter: `drop-shadow(0 0 0 rgba(${glowRgb},0))` },
-        { filter: `drop-shadow(0 0 ${(7 * f.scale).toFixed(0)}px rgba(${glowRgb},.8))`, offset: 0.45 },
-        { filter: `drop-shadow(0 0 0 rgba(${glowRgb},0))` }
-      ], { duration: 1040, delay: BEAT.morph, easing: EASINGS.SOFT });
+      if (brand && flight) {
+        const f = flight;
+        const at = (x, y, s) => `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
 
-      // 4 — lockup arcs into header position with slight left overshoot
-      const past = Math.max(26, Math.min(52, f.bx * 0.09));
-      A(brand, [
-        { transform: at(f.bx, f.by, f.scale) },
-        { transform: at(f.bx * 0.40, f.by * 0.62, 1 + (f.scale - 1) * 0.40), offset: 0.40 },
-        { transform: at(-past, 5, 1), offset: 0.72 },
-        { transform: 'translate3d(0,0,0) scale(1)' }
-      ], { duration: 1360, delay: BEAT.fly, easing: EASINGS.CAMERA });
-      setTimeout(() => {
-        document.body.classList.add('is-landed');
-        if (hero) hero.classList.add('is-landed');
-      }, BEAT.fly + 1360);
-    }
+        // 1 — mark resolves out of the white
+        A(brand, [
+          { opacity: 0, filter: `blur(${(11 * f.scale).toFixed(1)}px)` },
+          { opacity: 1, filter: 'blur(0px)' }
+        ], { duration: 780, delay: BEAT.logo, easing: EASINGS.SOFT });
+        A(brand, [
+          { transform: at(f.ax, f.ay, f.scale * 0.88) },
+          { transform: at(f.ax, f.ay, f.scale) }
+        ], { duration: 940, delay: BEAT.logo });
 
-    // 5 — nav links & header CTA arrive as lockup settles
-    [...document.querySelectorAll('[data-reveal="bar"]')].forEach((el, i) => {
-      A(el, [
-        { opacity: 0, transform: `translate3d(0, ${(12 * unit).toFixed(1)}px, 0)` },
-        { opacity: 1, transform: 'translate3d(0, 0, 0)' }
-      ], { duration: 980, delay: BEAT.nav + i * 68, easing: EASINGS.EXPO });
-    });
+        // 2 — wordmark slides in from behind the mark
+        A(brand, [
+          { transform: at(f.ax, f.ay, f.scale) },
+          { transform: at(f.bx, f.by, f.scale) }
+        ], { duration: 780, delay: BEAT.word });
+        A(word, [
+          { transform: 'translate3d(104%,0,0)' },
+          { transform: 'translate3d(0,0,0)' }
+        ], { duration: 840, delay: BEAT.word });
 
-    // 6 — lime active underline draws in
-    A(ulRule, [
-      { transform: 'scaleX(0)' },
-      { transform: 'scaleX(1)' }
-    ], { duration: 700, delay: BEAT.nav + 420, easing: EASINGS.EXPO });
+        // 3 — pause morphs into play with blue glow pulse (reads RGB from tokens.css)
+        const glowRgb = getComputedStyle(document.documentElement).getPropertyValue('--brand-glow-rgb').trim() || '11, 95, 255';
+        morphRun(BEAT.morph, 640);
+        A(mark, [
+          { filter: `drop-shadow(0 0 0 rgba(${glowRgb},0))` },
+          { filter: `drop-shadow(0 0 ${(7 * f.scale).toFixed(0)}px rgba(${glowRgb},.8))`, offset: 0.45 },
+          { filter: `drop-shadow(0 0 0 rgba(${glowRgb},0))` }
+        ], { duration: 1040, delay: BEAT.morph, easing: EASINGS.SOFT });
 
-    settleAnimations(cast).then(() => {
-      if (brand) {
-        brand.style.filter = '';
-        brand.style.transform = '';
-        brand.style.transformOrigin = '';
+        // 4 — lockup arcs into header position with slight left overshoot
+        const past = Math.max(26, Math.min(52, f.bx * 0.09));
+        A(brand, [
+          { transform: at(f.bx, f.by, f.scale) },
+          { transform: at(f.bx * 0.40, f.by * 0.62, 1 + (f.scale - 1) * 0.40), offset: 0.40 },
+          { transform: at(-past, 5, 1), offset: 0.72 },
+          { transform: 'translate3d(0,0,0) scale(1)' }
+        ], { duration: 1360, delay: BEAT.fly, easing: EASINGS.CAMERA });
+        landedTimer = setTimeout(() => {
+          document.body.classList.add('is-landed');
+          if (hero) hero.classList.add('is-landed');
+        }, BEAT.fly + 1360);
       }
-      document.documentElement.classList.remove('js');
-      document.body.classList.add('is-done');
-      if (hero) hero.classList.add('is-done', 'is-settled');
-    });
+
+      // 5 — nav links & header CTA arrive as lockup settles
+      [...document.querySelectorAll('[data-reveal="bar"]')].forEach((el, i) => {
+        A(el, [
+          { opacity: 0, transform: `translate3d(0, ${(12 * unit).toFixed(1)}px, 0)` },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ], { duration: 980, delay: BEAT.nav + i * 68, easing: EASINGS.EXPO });
+      });
+
+      // 6 — blue active underline draws in
+      A(ulRule, [
+        { transform: 'scaleX(0)' },
+        { transform: 'scaleX(1)' }
+      ], { duration: 700, delay: BEAT.nav + 420, easing: EASINGS.EXPO });
+
+      // Fade out backdrop overlay smoothly as lockup lands
+      if (backdrop) {
+        A(backdrop, [
+          { opacity: 1 },
+          { opacity: 0 }
+        ], { duration: 480, delay: BEAT.fly + 220, easing: EASINGS.SOFT });
+      }
+
+      settleAnimations(cast).then(() => {
+        if (introFinished) return;
+        finishIntroInstantly();
+      });
+    } catch {
+      finishIntroInstantly();
+    }
   }
 
-  /* ── gate: fonts ready + visible tab (with 2600ms failsafe) ────────── */
-  const ready = document.fonts ? document.fonts.ready : Promise.resolve();
-  const failsafe = new Promise(r => setTimeout(r, 2600));
-  const onscreen = () => document.hidden
-    ? new Promise(r => document.addEventListener('visibilitychange', function seen() {
-        if (document.hidden) return;
-        document.removeEventListener('visibilitychange', seen);
-        r();
-      }))
-    : Promise.resolve();
-
-  Promise.race([ready, failsafe]).then(() => {
-    markCurrent(document.querySelector('.nav a.is-current') || navLinks[0]);
-    readScroll();
-    return onscreen();
-  }).then(() => {
-    if (!(calmQuery.matches || still)) stageBrand();
-    document.body.classList.add('is-ready');
-    if (hero) hero.classList.add('is-ready');
-    requestAnimationFrame(() => {
-      if (calmQuery.matches || still) return settle();
-      playOverture();
-    });
+  /* ── cancel immediately if scrolled before intro finishes ──────────── */
+  const cancelIfScrolled = () => {
+    if (!introFinished && (window.scrollY > 8 || Boolean(location.hash))) {
+      finishIntroInstantly();
+    }
+  };
+  addEventListener('scroll', cancelIfScrolled, { passive: true });
+  addEventListener('load', () => {
+    cancelIfScrolled();
+    requestAnimationFrame(cancelIfScrolled);
+  }, { once: true });
+  addEventListener('pageshow', e => {
+    if (e.persisted || window.scrollY > 8 || Boolean(location.hash)) {
+      finishIntroInstantly();
+    }
   });
+
+  /* ── gate: skip immediately when scrolled/hash/reduced-motion ──────── */
+  if (shouldSkipIntro()) {
+    finishIntroInstantly();
+  } else {
+    const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+    const failsafe = new Promise(r => setTimeout(r, 2600));
+    const onscreen = () => document.hidden
+      ? new Promise(r => document.addEventListener('visibilitychange', function seen() {
+          if (document.hidden) return;
+          document.removeEventListener('visibilitychange', seen);
+          r();
+        }))
+      : Promise.resolve();
+
+    Promise.race([ready, failsafe]).then(() => {
+      if (shouldSkipIntro()) {
+        finishIntroInstantly();
+        return null;
+      }
+      markCurrent(document.querySelector('.nav a.is-current') || navLinks[0]);
+      readScroll();
+      return onscreen();
+    }).then(res => {
+      if (res === null || introFinished) return;
+      if (shouldSkipIntro()) return finishIntroInstantly();
+      stageBrand();
+      document.body.classList.add('is-ready');
+      if (hero) hero.classList.add('is-ready');
+      requestAnimationFrame(() => {
+        if (introFinished || shouldSkipIntro()) return finishIntroInstantly();
+        playOverture();
+      });
+    });
+  }
 
   let rz;
   addEventListener('resize', () => {
@@ -305,5 +390,5 @@ export function initHeader() {
     }, 90);
   }, { passive: true });
 
-  calmQuery.addEventListener('change', e => { if (e.matches) settle(); });
+  calmQuery.addEventListener('change', e => { if (e.matches) finishIntroInstantly(); });
 }

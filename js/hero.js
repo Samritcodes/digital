@@ -142,11 +142,20 @@ export function initHero() {
     : Promise.resolve();
 
   function settle() {
+    for (const a of cast) {
+      try { a.cancel(); } catch { /* already finished */ }
+    }
+    cast.length = 0;
     state.push = 1;
+    state.live = false;
     paint();
+    if (mobileWm) { mobileWm.style.opacity = ''; mobileWm.style.transform = ''; }
+    for (const card of mobileCards) { card.style.opacity = ''; card.style.transform = ''; }
     hero.classList.add('is-ready', 'is-landed', 'is-done', 'is-settled');
+    hero.classList.remove('is-playing');
     bindScroll();
   }
+  addEventListener('overture:skip', settle, { once: true });
 
   function writeInk(box, delay, duration) {
     if (!box) return;
@@ -412,24 +421,29 @@ export function initHero() {
     read();
   }
 
-  Promise.race([ready, failsafe]).then(() => {
-    fitStack();
-    const plateImg = hero.querySelector('[data-team] img');
-    const lightEl = hero.querySelector('[data-light]');
-    if (plateImg && lightEl) {
-      const u = `url("${plateImg.currentSrc || plateImg.src}")`;
-      lightEl.style.webkitMaskImage = u;
-      lightEl.style.maskImage = u;
-    }
-    bindScroll();
-    return onscreen();
-  }).then(() => {
-    hero.classList.add('is-ready');
-    requestAnimationFrame(() => {
-      if (calmQuery.matches || still) return settle();
-      play();
+  if (calmQuery.matches || still || Boolean(location.hash) || window.scrollY > 8) {
+    settle();
+  } else {
+    Promise.race([ready, failsafe]).then(() => {
+      fitStack();
+      const plateImg = hero.querySelector('[data-team] img');
+      const lightEl = hero.querySelector('[data-light]');
+      if (plateImg && lightEl) {
+        const u = `url("${plateImg.currentSrc || plateImg.src}")`;
+        lightEl.style.webkitMaskImage = u;
+        lightEl.style.maskImage = u;
+      }
+      bindScroll();
+      return onscreen();
+    }).then(() => {
+      if (hero.classList.contains('is-settled')) return;
+      hero.classList.add('is-ready');
+      requestAnimationFrame(() => {
+        if (calmQuery.matches || still || Boolean(location.hash) || window.scrollY > 8 || hero.classList.contains('is-settled')) return settle();
+        play();
+      });
     });
-  });
+  }
 
   let rz;
   addEventListener('resize', () => {
