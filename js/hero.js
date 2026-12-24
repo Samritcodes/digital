@@ -281,13 +281,12 @@ export function initHero() {
       });
     }
 
-    // Giant SAN watermark rise
+    // Giant SARGNEXUS watermark rise (capped at subtle .07 opacity behind content)
     const sanType = hero.querySelector('[data-san] span');
     A(sanType, [
-      { opacity: 0, transform: `translateY(${U(126)}) scale(1.075)`, filter: `blur(${U(15)})` },
-      { opacity: 0.35, offset: 0.42 },
-      { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0px)' }
-    ], { duration: 1700, delay: H + 330, easing: EASINGS.GLIDE });
+      { opacity: 0, transform: `translateY(${U(72)}) scale(1.04)` },
+      { opacity: 0.07, transform: 'translateY(0) scale(1)' }
+    ], { duration: 1500, delay: H + 280, easing: EASINGS.GLIDE });
 
     // Backdrop arc & lime frame card
     all(hero.querySelectorAll('.arc, .frame-card'),

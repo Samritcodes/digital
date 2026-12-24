@@ -18,6 +18,7 @@
 .stage {
   position: absolute;
   inset: 0;
+  z-index: 0;
   perspective: calc(1400 * var(--u));
   perspective-origin: 50% 46%;
 }
@@ -37,11 +38,11 @@
   transform-style: preserve-3d;
   will-change: transform;
 }
-.plane--back   { --d: -260; }
-.plane--san    { --d: -168; }
-.plane--ink    { --d: -132; }
-.plane--team   { --d: 0; }
-.plane--fronds { --d: 150; }
+.plane--back   { --d: -260; z-index: 0; }
+.plane--san    { --d: -168; z-index: 1; pointer-events: none; }
+.plane--ink    { --d: -132; z-index: 2; }
+.plane--team   { --d: 0; z-index: 3; }
+.plane--fronds { --d: 150; z-index: 4; pointer-events: none; }
 
 /* ── backdrop ─────────────────────────────────────────────────────────── */
 .paper {
@@ -60,17 +61,18 @@
   border-radius: calc(30 * var(--u));
 }
 
-/* ── oversized SARGNEXUS watermark ────────────────────────────────────── */
+/* ── oversized SARGNEXUS watermark (strictly behind headings & cards) ─── */
 .san {
   position: absolute;
   left: 50%;
-  top: calc(250 * var(--u));
+  top: calc(116 * var(--u));
   translate: -50% 0;
   font-family: var(--display);
-  font-size: calc(268 * var(--u));
+  font-size: calc(204 * var(--u));
   line-height: .94;
   letter-spacing: calc(6 * var(--u));
   white-space: nowrap;
+  pointer-events: none;
   user-select: none;
   text-align: center;
 }
@@ -80,7 +82,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  opacity: .22;
+  opacity: .07;
 }
 
 /* ── subtle floating accent tag (replaces handwritten green ink) ──────── */
@@ -211,6 +213,7 @@
 .ui {
   position: absolute;
   inset: 0;
+  z-index: 5;
   transform: translateZ(0);
 }
 .ui > * { position: absolute; }
