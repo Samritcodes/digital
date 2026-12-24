@@ -179,7 +179,14 @@ export function initHeader() {
     morphSym(0);
   }
 
-  const pendingHash = location.hash;
+  const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+  const isReloadOrBack = Boolean(navEntry && (navEntry.type === 'reload' || navEntry.type === 'back_forward'));
+  let pendingHash = location.hash;
+  if (isReloadOrBack && pendingHash) {
+    // On reload or back/forward, ignore & strip any stale hash so the page always stays at the top
+    history.replaceState(null, '', location.pathname + location.search);
+    pendingHash = '';
+  }
   const forceTop = () => {
     const html = document.documentElement;
     const prev = html.style.scrollBehavior;
@@ -355,10 +362,14 @@ export function initHeader() {
   /* ── always start at top (including bfcache restore) ──────────────── */
   addEventListener('pageshow', e => {
     if (e.persisted) {
+      if (location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      pendingHash = '';
       forceTop();
       introFinished = false;
       removeBackdrop();
-      if (shouldSkipIntro()) finishIntroInstantly();
+      if (shouldSkipIntro()) finishIntroInstantly({ skipHashScroll: true });
       else {
         stageBrand();
         playOverture();

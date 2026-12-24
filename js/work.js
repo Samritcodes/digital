@@ -161,7 +161,7 @@ function bindModalA11y(modal, { onClose, onKey } = {}) {
     modal.setAttribute('aria-hidden', 'false');
     document.documentElement.style.overflow = 'hidden';
     const closeBtn = modal.querySelector('[data-modal-close]');
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   };
   const close = () => {
     if (!modal.classList.contains('is-open')) return;
@@ -169,7 +169,7 @@ function bindModalA11y(modal, { onClose, onKey } = {}) {
     modal.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = '';
     if (onClose) onClose();
-    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus({ preventScroll: true });
   };
 
   modal.querySelectorAll('[data-modal-close]').forEach(btn => btn.addEventListener('click', close));
@@ -183,8 +183,8 @@ function bindModalA11y(modal, { onClose, onKey } = {}) {
       if (!nodes.length) return;
       const first = nodes[0];
       const last = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus({ preventScroll: true }); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
     }
   });
   return { open, close };
