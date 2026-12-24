@@ -60,7 +60,7 @@ const VIDEOS = [
   { num: '04', group: 'creative-edit', cover: 'public/brand/portfolio/new-03.jpg', width: 900, height: 1600, driveId: '1_TJjCinm7rHFhpFYCHELxhzrd9dI7TQ0', alt: 'Pressure washer range product showcase reel' },
   { num: '05', group: 'creative-edit', cover: 'public/brand/portfolio/new-04.jpg', width: 720, height: 1280, driveId: '1uxdMgUIILjWioQv6aUj5PLh35wOL1s8S', alt: 'Healthcare facility patient ward walkthrough reel' },
   { num: '06', group: 'creative-edit', cover: 'public/brand/portfolio/new-06.jpg', width: 900, height: 1600, driveId: '1S_QYm-pKI051rs3avkoJRnOlgrlhUkG7', alt: 'Back pain awareness healthcare advertising reel' },
-  { num: '07', group: 'creative-edit', cover: 'public/brand/portfolio/new-07.jpg', width: 900, height: 1600, driveId: '1Pq1xXqPZx47JtYUwOG0urZlpHreXOFKe', alt: 'Modular kitchen interior promotional reel' },
+  { num: '07', group: 'creative-edit', cover: 'public/brand/portfolio/new-07.jpg', designedCover: true, width: 900, height: 1600, driveId: '1Pq1xXqPZx47JtYUwOG0urZlpHreXOFKe', alt: 'Modular kitchen interior promotional reel' },
   { num: '08', group: 'reel', cover: 'public/brand/portfolio/video-01.jpg', width: 1080, height: 1920, driveId: '1kszHgjICS4rBsm5jeo8cYhqETERSEfwt', alt: 'Sculpted entryway reveal reel' },
   { num: '09', group: 'reel', cover: 'public/brand/portfolio/video-02.jpg', width: 1080, height: 1920, driveId: '1r7_mHPkSl-SmPIeFCRc5Ngvgxf_YMT6T', alt: 'Ceiling and lighting interior reel' },
   { num: '10', group: 'reel', cover: 'public/brand/portfolio/video-03.jpg', width: 1080, height: 1920, driveId: '1csWEETWRDjf2EE1bTQeFcwLajwfvv66y', alt: 'Geometric LED walkthrough reel' },
@@ -106,6 +106,36 @@ const SHOWCASE_ITEMS = [
   { kind: 'video', index: 15 },  // Lounge Lighting Reel
   { kind: 'video', index: 16 }   // Modern Suite Reel
 ];
+
+/* HOW TO ADD A BRAND:
+   1. Save trimmed logo image (<=600px wide) to public/brand/clients/<slug>.(png|jpg|webp|svg)
+   2. Append { name, sector, logo, width, height, dark? } to BRANDS[] below.
+   With < 6 brands, renders a centered static row; with >= 6 brands, switches automatically
+   to a seamless 40s horizontal marquee (paused on hover/focus; static grid on reduced motion). */
+const BRANDS = [
+  { name: 'Iconic Interiors', sector: 'Interior Design', logo: 'public/brand/clients/iconic-interiors.jpg', width: 600, height: 590, dark: true },
+  { name: 'KD Infratech', sector: 'Infrastructure', logo: 'public/brand/clients/kd-infratech.jpg', width: 600, height: 319, dark: true },
+  { name: "Sunita’s Clinic", sector: 'Healthcare', logo: 'public/brand/clients/sunitas-clinic.png', width: 600, height: 489 },
+  { name: 'Patel Machine Tools', sector: 'Machine Tools', logo: 'public/brand/clients/patel-machine-tools.png', width: 600, height: 242 },
+  { name: 'PureSpace Studio', sector: '', logo: 'public/brand/clients/purespace-studio.jpg', width: 600, height: 464 }
+];
+
+function initialsOf(name) {
+  return String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+}
+
+function renderBrandBadge(b) {
+  const circleCls = b.dark ? 'brand-badge__circle brand-badge__circle--dark' : 'brand-badge__circle';
+  const inner = b.logo
+    ? `<img src="${b.logo}" width="${b.width}" height="${b.height}" alt="${b.name}" loading="lazy" decoding="async">`
+    : `<span class="brand-badge__initials" aria-label="${b.name}">${initialsOf(b.name)}</span>`;
+  const sector = b.sector ? b.sector : '&nbsp;';
+  return `
+    <div class="brand-badge" data-reveal-item tabindex="0" aria-label="${b.name}${b.sector ? ' — ' + b.sector : ''}">
+      <div class="${circleCls}">${inner}</div>
+      <span class="brand-badge__sector">${sector}</span>
+    </div>`;
+}
 
 function getFocusable(root) {
   return [...root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
@@ -171,12 +201,21 @@ export function initWork() {
         const v = VIDEOS[entry.index];
         if (!v || (!SHOW_COMPILATIONS && v.group === 'compilation')) continue;
         const badge = v.group === 'review' ? `<span class="sc-card__badge">Client Review</span>` : '';
-        cards.push(`
-          <button class="sc-card sc-card--video" type="button" data-sc-cat="videos" data-video-group="${v.group}" data-video-idx="${entry.index}" data-reveal-item aria-label="Play video: ${v.alt}">
-            <img src="${v.cover}" width="${v.width || 1080}" height="${v.height || 1920}" alt="${v.alt}" loading="lazy" decoding="async">
-            ${badge}
-            <span class="sc-card__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span>
-          </button>`);
+        if (v.designedCover) {
+          cards.push(`
+            <button class="sc-card sc-card--video sc-card--designed" type="button" data-sc-cat="videos" data-video-group="${v.group}" data-video-idx="${entry.index}" data-reveal-item aria-label="Play video: ${v.alt}">
+              <img class="sc-card__wm" src="public/brand/sargnexus_digital_icon.png" width="205" height="173" alt="" loading="lazy" decoding="async">
+              ${badge}
+              <span class="sc-card__play sc-card__play--center" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span>
+            </button>`);
+        } else {
+          cards.push(`
+            <button class="sc-card sc-card--video" type="button" data-sc-cat="videos" data-video-group="${v.group}" data-video-idx="${entry.index}" data-reveal-item aria-label="Play video: ${v.alt}">
+              <img src="${v.cover}" width="${v.width || 1080}" height="${v.height || 1920}" alt="${v.alt}" loading="lazy" decoding="async">
+              ${badge}
+              <span class="sc-card__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5 13 8l-9 5.5z"/></svg></span>
+            </button>`);
+        }
       } else if (entry.kind === 'website') {
         const w = WEBSITES[entry.index];
         if (!w) continue;
@@ -276,5 +315,16 @@ export function initWork() {
         vCtrl.open(el);
       });
     });
+  }
+
+  // ── Render Brands We Work With (circular logo badges; marquee if >= 6) ──
+  const brandsMount = document.querySelector('[data-brands-mount]');
+  if (brandsMount && BRANDS.length) {
+    const html = BRANDS.map(renderBrandBadge).join('');
+    if (BRANDS.length >= 6) {
+      brandsMount.innerHTML = `<div class="brands__marquee"><div class="brands__track">${html}${html}</div></div>`;
+    } else {
+      brandsMount.innerHTML = `<div class="brands__row">${html}</div>`;
+    }
   }
 }

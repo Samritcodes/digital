@@ -496,32 +496,14 @@
     </section>
 
     <!-- ══ BRANDS WE WORK WITH ══════════════════════════════════════════ -->
-    <!-- HOW TO ADD A BRAND:
-         1. Optional logo: save PNG in public/brand/clients/<slug>.png
-         2. Add an <article class="brand-card" data-reveal-item> below with name and sector. -->
-    <section class="brands" id="brands" aria-labelledby="brands-title" data-reveal-root data-reveal-stagger="75" data-reveal-threshold="0.1">
+    <!-- Rendered dynamically from BRANDS[] in js/work.js (see HOW TO ADD comment there). -->
+    <section class="brands" id="brands" aria-labelledby="brands-title" data-reveal-root data-reveal-stagger="80" data-reveal-threshold="0.1">
       <div class="brands__wrap">
         <div class="brands__head" data-reveal-item>
           <p class="brands__kicker"><i></i><span>Client Partnerships</span></p>
           <h2 class="brands__title" id="brands-title">Brands We <em>Work With.</em></h2>
         </div>
-        <div class="brands__grid">
-          <article class="brand-card" data-reveal-item>
-            <span class="brand-card__wordmark">Iconic Interiors</span>
-            <span class="brand-card__sector">Interior Design</span>
-          </article>
-          <article class="brand-card" data-reveal-item>
-            <span class="brand-card__wordmark">KD Infratech</span>
-            <span class="brand-card__sector">Infrastructure</span>
-          </article>
-          <article class="brand-card" data-reveal-item>
-            <span class="brand-card__wordmark">Sunita’s Clinic</span>
-            <span class="brand-card__sector">Healthcare</span>
-          </article>
-          <article class="brand-card" data-reveal-item>
-            <span class="brand-card__wordmark">PureSpace Studio</span>
-          </article>
-        </div>
+        <div data-brands-mount></div>
       </div>
     </section>
 

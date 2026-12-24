@@ -38,6 +38,17 @@ export function initContact() {
     });
   });
 
+  // Clear field errors live as soon as the user edits the field
+  form.querySelectorAll('input, textarea, select').forEach(input => {
+    input.addEventListener('input', () => {
+      const field = input.closest('.cform__field');
+      if (field && field.classList.contains('is-error') && input.value.trim()) {
+        field.classList.remove('is-error');
+        if (!form.querySelector('.cform__field.is-error')) errBox.textContent = '';
+      }
+    });
+  });
+
   function collect() {
     const name = form.elements.name.value.trim();
     const company = form.elements.company.value.trim();

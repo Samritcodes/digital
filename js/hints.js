@@ -38,15 +38,23 @@ export function initBackToTop() {
     const y = scrollY;
     const dy = y - last;
     last = y;
+    const foot = document.querySelector('footer');
+    const inFooter = foot ? foot.getBoundingClientRect().top < innerHeight - 20 : false;
+    const inHero = y < Math.min(260, innerHeight * 0.35);
+    const brands = document.getElementById('brands');
+    const br = brands ? brands.getBoundingClientRect() : null;
+    const inBrands = br ? (br.top < innerHeight * 0.85 && br.bottom > innerHeight * 0.15) : false;
+    document.documentElement.classList.toggle('is-wa-hidden', inHero || inFooter || inBrands);
     if (going) {
       if (y < 8) going = false;
       return;
     }
     const far = y > innerHeight * 1.2;
     const end = y + innerHeight > document.documentElement.scrollHeight - 220;
-    if (!far || end || dy < -2) set(false);
+    if (!far || end || inFooter || inBrands || dy < -2) set(false);
     else if (dy > 2) set(true);
   };
+  judge();
 
   addEventListener('scroll', () => {
     if (!raf) raf = requestAnimationFrame(judge);

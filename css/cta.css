@@ -128,7 +128,8 @@
   box-shadow: 0 12px 28px var(--shadow-lg), 0 0 0 8px var(--wa-ring-hover);
 }
 .wa:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
-.is-deck-pinned .wa {
+.is-deck-pinned .wa,
+.is-wa-hidden .wa {
   opacity: 0;
   transform: translateY(24px);
   pointer-events: none;
