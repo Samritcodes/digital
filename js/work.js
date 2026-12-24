@@ -107,32 +107,43 @@ const SHOWCASE_ITEMS = [
   { kind: 'video', index: 16 }   // Modern Suite Reel
 ];
 
+/* Set BRANDS_LOOP = false to show a static centered row (5 desktop, 2-col mobile). */
+const BRANDS_LOOP = true;
+
 /* HOW TO ADD A BRAND:
    1. Save trimmed logo image (<=600px wide) to public/brand/clients/<slug>.(png|jpg|webp|svg)
-   2. Append { name, sector, logo, width, height, dark? } to BRANDS[] below.
-   With < 6 brands, renders a centered static row; with >= 6 brands, switches automatically
-   to a seamless 40s horizontal marquee (paused on hover/focus; static grid on reduced motion). */
+   2. Append { name, sector, logo, width, height, bg? } to BRANDS[] below.
+   CSS uses tokens only; `bg` hex values below are data sampled from each dark logo file; update if the logo changes. */
 const BRANDS = [
-  { name: 'Iconic Interiors', sector: 'Interior Design', logo: 'public/brand/clients/iconic-interiors.jpg', width: 600, height: 590, dark: true },
-  { name: 'KD Infratech', sector: 'Infrastructure', logo: 'public/brand/clients/kd-infratech.jpg', width: 600, height: 319, dark: true },
+  // sampled from the logo file; update if the logo changes
+  { name: 'Iconic Interiors', sector: 'Interior Design', logo: 'public/brand/clients/iconic-interiors.jpg', width: 514, height: 501, bg: '#0A0A0A' },
+  // sampled from the logo file; update if the logo changes
+  { name: 'KD Infratech', sector: 'Infrastructure', logo: 'public/brand/clients/kd-infratech.jpg', width: 600, height: 319, bg: '#181B24' },
   { name: "Sunita’s Clinic", sector: 'Healthcare', logo: 'public/brand/clients/sunitas-clinic.png', width: 600, height: 489 },
-  { name: 'Patel Machine Tools', sector: 'Machine Tools', logo: 'public/brand/clients/patel-machine-tools.png', width: 600, height: 242 },
-  { name: 'PureSpace Studio', sector: '', logo: 'public/brand/clients/purespace-studio.jpg', width: 600, height: 464 }
+  { name: 'Patel Machine Tools', sector: 'Machine Tools', logo: 'public/brand/clients/patel-machine-tools.png', width: 596, height: 242 },
+  // PureSpace Studio sector intentionally left blank until owner confirms
+  { name: 'PureSpace Studio', sector: '', logo: 'public/brand/clients/purespace-studio.png', width: 600, height: 464 }
 ];
 
 function initialsOf(name) {
   return String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 }
 
-function renderBrandBadge(b) {
-  const circleCls = b.dark ? 'brand-badge__circle brand-badge__circle--dark' : 'brand-badge__circle';
+function renderBrandBadge(b, { clone = false } = {}) {
+  const isDark = Boolean(b.bg);
+  const circleCls = isDark ? 'brand-badge__circle brand-badge__circle--dark' : 'brand-badge__circle';
+  const circleStyle = isDark ? ` style="background:${b.bg}"` : '';
+  const ratio = b.width && b.height ? b.width / b.height : 1;
+  const imgCls = ratio >= 1.6 ? 'brand-badge__img brand-badge__img--wide' : 'brand-badge__img brand-badge__img--square';
+  const featherCls = isDark ? ' brand-badge__img--feather' : '';
   const inner = b.logo
-    ? `<img src="${b.logo}" width="${b.width}" height="${b.height}" alt="${b.name}" loading="lazy" decoding="async">`
-    : `<span class="brand-badge__initials" aria-label="${b.name}">${initialsOf(b.name)}</span>`;
+    ? `<img class="${imgCls}${featherCls}" src="${b.logo}" width="${b.width}" height="${b.height}" alt="${clone ? '' : b.name}" loading="lazy" decoding="async">`
+    : `<span class="brand-badge__initials">${initialsOf(b.name)}</span>`;
   const sector = b.sector ? b.sector : '&nbsp;';
+  const aria = clone ? 'aria-hidden="true" tabindex="-1"' : `tabindex="0" aria-label="${b.name}${b.sector ? ' — ' + b.sector : ''}"`;
   return `
-    <div class="brand-badge" data-reveal-item tabindex="0" aria-label="${b.name}${b.sector ? ' — ' + b.sector : ''}">
-      <div class="${circleCls}">${inner}</div>
+    <div class="brand-badge"${clone ? '' : ' data-reveal-item'} ${aria}>
+      <div class="${circleCls}"${circleStyle}>${inner}</div>
       <span class="brand-badge__sector">${sector}</span>
     </div>`;
 }
@@ -317,14 +328,19 @@ export function initWork() {
     });
   }
 
-  // ── Render Brands We Work With (circular logo badges; marquee if >= 6) ──
+  // ── Render Brands We Work With (circular logo badges; seamless loop if BRANDS_LOOP) ──
   const brandsMount = document.querySelector('[data-brands-mount]');
   if (brandsMount && BRANDS.length) {
-    const html = BRANDS.map(renderBrandBadge).join('');
-    if (BRANDS.length >= 6) {
-      brandsMount.innerHTML = `<div class="brands__marquee"><div class="brands__track">${html}${html}</div></div>`;
+    const primary = BRANDS.map(b => renderBrandBadge(b, { clone: false })).join('');
+    if (BRANDS_LOOP) {
+      // Repeat enough copies so one half of the track exceeds wide viewports (1920px+) with zero gap
+      const cloneSet = BRANDS.map(b => renderBrandBadge(b, { clone: true })).join('');
+      const halfSets = Math.max(2, Math.ceil(2200 / (BRANDS.length * 256)));
+      const halfHtml = primary + cloneSet.repeat(halfSets - 1);
+      const dupHalfHtml = cloneSet.repeat(halfSets);
+      brandsMount.innerHTML = `<div class="brands__marquee"><div class="brands__track">${halfHtml}${dupHalfHtml}</div></div>`;
     } else {
-      brandsMount.innerHTML = `<div class="brands__row">${html}</div>`;
+      brandsMount.innerHTML = `<div class="brands__row">${primary}</div>`;
     }
   }
 }
