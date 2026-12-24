@@ -113,13 +113,14 @@ const BRANDS_LOOP = true;
 /* HOW TO ADD A BRAND:
    1. Save trimmed logo image (<=600px wide) to public/brand/clients/<slug>.(png|jpg|webp|svg)
    2. Append { name, sector, logo, width, height, bg? } to BRANDS[] below.
+   `sector` is kept as optional data only and is intentionally hidden (not rendered).
    CSS uses tokens only; `bg` hex values below are data sampled from each dark logo file; update if the logo changes. */
 const BRANDS = [
   // sampled from the logo file; update if the logo changes
   { name: 'Iconic Interiors', sector: 'Interior Design', logo: 'public/brand/clients/iconic-interiors.jpg', width: 514, height: 501, bg: '#0A0A0A' },
   // sampled from the logo file; update if the logo changes
   { name: 'KD Infratech', sector: 'Infrastructure', logo: 'public/brand/clients/kd-infratech.jpg', width: 600, height: 319, bg: '#181B24' },
-  { name: "Sunita’s Clinic", sector: 'Healthcare', logo: 'public/brand/clients/sunitas-clinic.png', width: 600, height: 489 },
+  { name: "Sunita's Physiotherapy Clinic & Rehabilitation Center", sector: 'Healthcare', logo: 'public/brand/clients/sunitas-clinic.png', width: 600, height: 489 },
   { name: 'Patel Machine Tools', sector: 'Machine Tools', logo: 'public/brand/clients/patel-machine-tools.png', width: 596, height: 242 },
   // PureSpace Studio sector intentionally left blank until owner confirms
   { name: 'PureSpace Studio', sector: '', logo: 'public/brand/clients/purespace-studio.png', width: 600, height: 464 }
@@ -139,12 +140,11 @@ function renderBrandBadge(b, { clone = false } = {}) {
   const inner = b.logo
     ? `<img class="${imgCls}${featherCls}" src="${b.logo}" width="${b.width}" height="${b.height}" alt="${clone ? '' : b.name}" loading="lazy" decoding="async">`
     : `<span class="brand-badge__initials">${initialsOf(b.name)}</span>`;
-  const sector = b.sector ? b.sector : '&nbsp;';
-  const aria = clone ? 'aria-hidden="true" tabindex="-1"' : `tabindex="0" aria-label="${b.name}${b.sector ? ' — ' + b.sector : ''}"`;
+  // Note: `sector` is intentionally hidden — brand name stays only in alt / aria-label
+  const aria = clone ? 'aria-hidden="true" tabindex="-1"' : `tabindex="0" aria-label="${b.name}"`;
   return `
     <div class="brand-badge"${clone ? '' : ' data-reveal-item'} ${aria}>
       <div class="${circleCls}"${circleStyle}>${inner}</div>
-      <span class="brand-badge__sector">${sector}</span>
     </div>`;
 }
 
