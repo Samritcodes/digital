@@ -93,48 +93,7 @@ const VIDEOS = [
   { num: '18', title: 'Corporate Identity Reel', client: 'KD Infratech Pvt. Ltd.', cover: 'public/brand/portfolio/video-11.jpg', driveId: '15MwRreBnPgEXigYBf2Omr1JOBmQfKFn9' }
 ];
 
-const CAMPAIGNS = [
-  {
-    title: 'Blueprint Unrolled Into Reality',
-    brand: 'PureSpace Studio',
-    img: 'public/brand/portfolio/poster-01.jpg',
-    idea: 'Visualizes end-to-end execution by unrolling architectural linework directly into a warmly lit bedroom space.',
-    approach: '',     // TODO(owner): Add verified approach copy to show this section
-    execution: '',    // TODO(owner): Add verified execution copy to show this section
-    deliverables: '', // TODO(owner): Add verified deliverables list to show this section
-    outcome: ''       // TODO(owner): Add verified outcome / metric to show this section
-  },
-  {
-    title: 'The Times of Bhubaneswar Broadsheet',
-    brand: 'PureSpace Studio',
-    img: 'public/brand/portfolio/poster-04.jpg',
-    idea: 'Anchors regional credibility across Odisha using a playful front-page newspaper delivery metaphor paired with finished living room work.',
-    approach: '',     // TODO(owner): Add verified approach copy to show this section
-    execution: '',    // TODO(owner): Add verified execution copy to show this section
-    deliverables: '', // TODO(owner): Add verified deliverables list to show this section
-    outcome: ''       // TODO(owner): Add verified outcome / metric to show this section
-  },
-  {
-    title: 'Culinary Cloche Metaphor',
-    brand: 'PureSpace Studio',
-    img: 'public/brand/portfolio/poster-02.jpg',
-    idea: 'Positions modular kitchen craft under a sculpted gold serving cloche to create an unmistakable visual hook in crowded social feeds.',
-    approach: '',     // TODO(owner): Add verified approach copy to show this section
-    execution: '',    // TODO(owner): Add verified execution copy to show this section
-    deliverables: '', // TODO(owner): Add verified deliverables list to show this section
-    outcome: ''       // TODO(owner): Add verified outcome / metric to show this section
-  },
-  {
-    title: 'Animated Pre-Build Consultation',
-    brand: 'Iconic Interiors',
-    img: 'public/brand/portfolio/video-06.jpg',
-    idea: 'Uses expressive animated character storytelling to communicate design collaboration before construction begins.',
-    approach: '',     // TODO(owner): Add verified approach copy to show this section
-    execution: '',    // TODO(owner): Add verified execution copy to show this section
-    deliverables: '', // TODO(owner): Add verified deliverables list to show this section
-    outcome: ''       // TODO(owner): Add verified outcome / metric to show this section
-  }
-];
+
 
 function getFocusable(root) {
   return [...root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
@@ -325,46 +284,6 @@ export function initWork() {
         vHost.innerHTML = '';
         vHost.appendChild(iframe);
         vCtrl.open(el);
-      });
-    });
-  }
-
-  // ── Campaign Case Studies Modal ──
-  const cModal = document.getElementById('case-modal');
-  if (cModal) {
-    const cTitle = cModal.querySelector('[data-c-title]');
-    const cSub = cModal.querySelector('[data-c-sub]');
-    const cGrid = cModal.querySelector('.case-grid');
-    const cIdea = cModal.querySelector('[data-c-idea]');
-    const cApproach = cModal.querySelector('[data-c-approach]');
-    const cExec = cModal.querySelector('[data-c-exec]');
-    const cDeliv = cModal.querySelector('[data-c-deliv]');
-    const cOut = cModal.querySelector('[data-c-out]');
-
-    const setCell = (el, val) => {
-      if (!el) return false;
-      const cell = el.closest('.case-cell');
-      const hasVal = Boolean(val && String(val).trim());
-      if (cell) cell.hidden = !hasVal;
-      el.textContent = hasVal ? String(val).trim() : '';
-      return hasVal;
-    };
-
-    const cCtrl = bindModalA11y(cModal);
-    work.querySelectorAll('[data-camp-idx]').forEach(el => {
-      el.addEventListener('click', () => {
-        const item = CAMPAIGNS[Number(el.dataset.campIdx)];
-        if (!item) return;
-        cTitle.textContent = item.title;
-        cSub.textContent = item.brand;
-        let visibleCount = 0;
-        if (setCell(cIdea, item.idea)) visibleCount++;
-        if (setCell(cApproach, item.approach)) visibleCount++;
-        if (setCell(cExec, item.execution)) visibleCount++;
-        if (setCell(cDeliv, item.deliverables)) visibleCount++;
-        setCell(cOut, item.outcome);
-        if (cGrid) cGrid.classList.toggle('case-grid--single', visibleCount <= 1);
-        cCtrl.open(el);
       });
     });
   }
