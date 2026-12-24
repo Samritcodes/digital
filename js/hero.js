@@ -421,7 +421,7 @@ export function initHero() {
     read();
   }
 
-  if (calmQuery.matches || still || Boolean(location.hash) || window.scrollY > 8) {
+  if (calmQuery.matches || still) {
     settle();
   } else {
     Promise.race([ready, failsafe]).then(() => {
@@ -439,7 +439,7 @@ export function initHero() {
       if (hero.classList.contains('is-settled')) return;
       hero.classList.add('is-ready');
       requestAnimationFrame(() => {
-        if (calmQuery.matches || still || Boolean(location.hash) || window.scrollY > 8 || hero.classList.contains('is-settled')) return settle();
+        if (calmQuery.matches || still || hero.classList.contains('is-settled')) return settle();
         play();
       });
     });

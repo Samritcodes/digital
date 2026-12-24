@@ -48,7 +48,11 @@
   }
   </script>
   <link rel="preload" href="public/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.className += " js";</script>
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    document.documentElement.className += " js";
+    window.scrollTo(0, 0);
+  </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/hero.css">

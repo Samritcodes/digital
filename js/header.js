@@ -179,8 +179,22 @@ export function initHeader() {
     morphSym(0);
   }
 
-  const shouldSkipIntro = () =>
-    calmQuery.matches || still || Boolean(location.hash) || window.scrollY > 8;
+  const pendingHash = location.hash;
+  const forceTop = () => {
+    const html = document.documentElement;
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    html.style.scrollBehavior = prev;
+  };
+  forceTop();
+  addEventListener('DOMContentLoaded', forceTop, { once: true });
+  addEventListener('load', () => {
+    forceTop();
+    requestAnimationFrame(forceTop);
+  }, { once: true });
+
+  const shouldSkipIntro = () => calmQuery.matches || still;
 
   let introFinished = false;
   let introActive = false;
@@ -195,7 +209,7 @@ export function initHeader() {
     backdrop = null;
   }
 
-  function finishIntroInstantly() {
+  function finishIntroInstantly({ skipHashScroll = false } = {}) {
     if (introFinished) return;
     introFinished = true;
     introActive = false;
@@ -222,6 +236,14 @@ export function initHeader() {
     window.dispatchEvent(new CustomEvent('overture:skip'));
     markCurrent(document.querySelector('.nav a.is-current') || navLinks[0]);
     readScroll();
+    if (!skipHashScroll && pendingHash && pendingHash.length > 1) {
+      const target = document.getElementById(pendingHash.slice(1));
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: calmQuery.matches ? 'auto' : 'smooth', block: 'start' });
+        });
+      }
+    }
   }
 
   function settle() {
@@ -230,6 +252,7 @@ export function initHeader() {
 
   function playOverture() {
     if (shouldSkipIntro() || introFinished) return finishIntroInstantly();
+    forceTop();
     introActive = true;
     document.documentElement.classList.add('is-overture-playing');
     document.documentElement.style.overflow = 'hidden';
@@ -329,24 +352,21 @@ export function initHeader() {
     }
   }
 
-  /* ── cancel immediately if scrolled before intro finishes ──────────── */
-  const cancelIfScrolled = () => {
-    if (!introFinished && (window.scrollY > 8 || Boolean(location.hash))) {
-      finishIntroInstantly();
-    }
-  };
-  addEventListener('scroll', cancelIfScrolled, { passive: true });
-  addEventListener('load', () => {
-    cancelIfScrolled();
-    requestAnimationFrame(cancelIfScrolled);
-  }, { once: true });
+  /* ── always start at top (including bfcache restore) ──────────────── */
   addEventListener('pageshow', e => {
-    if (e.persisted || window.scrollY > 8 || Boolean(location.hash)) {
-      finishIntroInstantly();
+    if (e.persisted) {
+      forceTop();
+      introFinished = false;
+      removeBackdrop();
+      if (shouldSkipIntro()) finishIntroInstantly();
+      else {
+        stageBrand();
+        playOverture();
+      }
     }
   });
 
-  /* ── gate: skip immediately when scrolled/hash/reduced-motion ──────── */
+  /* ── gate: skip ONLY when prefers-reduced-motion or ?still ─────────── */
   if (shouldSkipIntro()) {
     finishIntroInstantly();
   } else {
@@ -361,15 +381,13 @@ export function initHeader() {
       : Promise.resolve();
 
     Promise.race([ready, failsafe]).then(() => {
-      if (shouldSkipIntro()) {
-        finishIntroInstantly();
-        return null;
-      }
+      forceTop();
       markCurrent(document.querySelector('.nav a.is-current') || navLinks[0]);
       readScroll();
       return onscreen();
-    }).then(res => {
-      if (res === null || introFinished) return;
+    }).then(() => {
+      if (introFinished) return;
+      forceTop();
       if (shouldSkipIntro()) return finishIntroInstantly();
       stageBrand();
       document.body.classList.add('is-ready');
